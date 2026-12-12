@@ -2780,12 +2780,33 @@ function onFail(){
   $('loading').innerHTML =
     '<p style="max-width:19em;line-height:1.7">자료를 불러오지 못했습니다.<br>잠시 뒤 새로고침해 주세요.</p>';
 }
+var DATA_CACHE_KEY = 'rc_map_data_v1', DATA_TS_KEY = 'rc_map_ts_v1', DATA_TTL_MS = 30 * 60 * 1000;
+function readDataCache(){
+  try {
+    var ts = +(localStorage.getItem(DATA_TS_KEY) || 0);
+    if (!ts || (Date.now() - ts) >= DATA_TTL_MS) return null;
+    return localStorage.getItem(DATA_CACHE_KEY) || null;
+  } catch (e) { return null; }
+}
+function writeDataCache(payload){
+  try {
+    if (payload && payload.length > 1000){
+      localStorage.setItem(DATA_CACHE_KEY, payload);
+      localStorage.setItem(DATA_TS_KEY, String(Date.now()));
+    }
+  } catch (e) {}
+}
 function boot(){
   var force = /(?:^|[?&])refresh=1(?:&|$)/.test(location.search);
+  if (!force){
+    var cached = readDataCache();
+    if (cached){ onData(cached); return; }
+  }
+  var handleData = function(payload){ writeDataCache(payload); onData(payload); };
   if (window.google && google.script && google.script.run){
-    google.script.run.withSuccessHandler(onData).withFailureHandler(onFail).getData(force);
+    google.script.run.withSuccessHandler(handleData).withFailureHandler(onFail).getData(force);
   } else {
-    fetch('nationwide_data.txt', {cache:'no-store'}).then(function(r){ return r.text(); }).then(onData).catch(onFail);
+    fetch('nationwide_data.txt', {cache: force ? 'no-store' : 'default'}).then(function(r){ return r.text(); }).then(handleData).catch(onFail);
   }
 }
 boot();
