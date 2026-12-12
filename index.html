@@ -393,6 +393,8 @@ table.sTable td .down{color:#b3261e;font-weight:800}
   box-shadow:0 4px 16px rgba(0,0,0,.16);display:flex;flex-direction:column;gap:4px;max-width:64vw;
 }
 .legend .li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend .li.ce,.legend .li.rmx{cursor:pointer;padding:2px 5px;border-radius:6px;transition:background .15s}
+.legend .li.ce.on,.legend .li.rmx.on{background:#e6f0fa;color:#0f3d63;font-weight:800}
 .legend .li .ct{font-weight:800;color:#5b7183}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px}
 .legend i.ic{width:15px;height:15px;flex:0 0 15px;border-radius:0;background:none;display:inline-flex;align-items:center;justify-content:center}
@@ -498,6 +500,7 @@ footer b{color:var(--ink2);font-weight:700}
   .bar .t{background:#22303b}
   .miniTable td{border-color:#22303b}
   .legend,.mapnote{background:rgba(21,31,40,.94);color:#c8d2db}
+  .legend .li.ce.on,.legend .li.rmx.on{background:#23384d;color:#cde4f8}
   .yrchips button{background:#151f28;border-color:#25313c}
   .whyBox{background:#151f28;border-color:#25313c;color:#c8d2db}
   .whyBox .wr+.wr{border-color:#22303b}
@@ -709,7 +712,7 @@ function parseRM(){
     var p = l.split('~');
     function nn(i){ var v=p[i]; return (v==null || v==='') ? null : +v; }
     return {g:p[0], n:p[1], pl:p[2]||'', a:p[3], tel:p[4], t:+p[5]||0, lat:+p[6], lng:+p[7], b:p[8],
-            ms:nn(10), gw:nn(11), tot:nn(12)};
+            ms:nn(10), gw:nn(11), tot:nn(12), bp:nn(13), cap:nn(14)};
   }).sort(function(x,y){ return (y.tot||0)-(x.tot||0) || y.t-x.t; });
 }
 function parseCE(){
@@ -741,7 +744,7 @@ function isBoundOutlier(x){
 }
 var TYPE_NAME = {rm:'레미콘 공장', ce:'시멘트 공장', tm:'시멘트 유통기지'};
 
-var state = { mapCe: null, view:'home', type:'rm', q:'', brand:'all', group:null};
+var state = { mapCe: null, mapRmx: true, view:'home', type:'rm', q:'', brand:'all', group:null};
 var homeScroll = 0, qTimer = null, listRendered = 0;
 var map = null, layer = null, markerIndex = [];
 
@@ -1018,13 +1021,14 @@ function listItems(){
 function cardOf(x, t){
   if (t==='rm'){
     var b = brandOf(x.n);
+    var bpText = (x.bp ? 'B/P <b>'+nf(x.bp)+'</b>기' : '') + (x.bp && x.cap ? ' · ' : '') + (x.cap ? (x.bp?'':'B/P 성능 ')+'<b>'+ni(x.cap)+'</b>㎥/h' : '');
     return '<article class="site">'+
       '<div class="site-nm"><span class="nm-t">'+esc(x.n)+(x.pl?' '+esc(x.pl):'')+'</span></div>'+
       '<div class="site-ad">'+esc(x.a)+'</div>'+
       '<div class="site-meta">'+(x.tot!=null
           ? '<span>2025 출하 <b>'+nf(x.tot)+'</b>㎥</span><i class="zsep"></i><span>민수 <b>'+nf(x.ms||0)+'</b> · 관수 <b>'+nf(x.gw||0)+'</b></span>'
           : '<span>2025 출하 자료 미확인</span>')+'</div>'+
-      '<div class="site-meta">'+(x.t?'<span>믹서트럭 <b>'+nf(x.t)+'</b>대</span>':'<span>믹서트럭 자료 없음</span>')+'</div>'+
+      '<div class="site-meta">'+(x.t?'<span>믹서트럭 <b>'+nf(x.t)+'</b>대</span>':'<span>믹서트럭 자료 없음</span>')+(bpText?'<i class="zsep"></i><span>'+bpText+'</span>':'')+'</div>'+
       '<div class="site-foot">'+
         (x.tel ? '<a class="site-tel" href="'+telHref(x.tel)+'">☎ '+esc(x.tel)+'</a>'
                : '<span class="site-tel dim">전화번호 없음</span>')+
@@ -1330,11 +1334,12 @@ function popupHtml(it, type){
       ? '<div class="pm"><span>2025 출하 <b>'+ni(it.tot)+'</b> ㎥</span></div>'+
         '<div class="pm"><span>민수 <b>'+ni(it.ms||0)+'</b> ㎥</span><span>관수 <b>'+ni(it.gw||0)+'</b> ㎥</span></div>'
       : '<div class="pm"><span class="dim">2025 출하 자료 미확인</span></div>';
+    var pbp = (it.bp ? 'B/P <b>'+nf(it.bp)+'</b>기' : '') + (it.bp && it.cap ? ' · ' : '') + (it.cap ? (it.bp?'':'B/P 성능 ')+'<b>'+ni(it.cap)+'</b> ㎥/h' : '');
     return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt rm">레미콘</span>'+esc(it.n)+(it.pl?' '+esc(it.pl):'')+'</div>'+
       (it.g?'<div class="pg">'+esc(it.g)+'</div>':'')+
       '<div class="pa">'+(it.a?esc(it.a):'주소 자료 없음')+'</div>'+
       ship+
-      '<div class="pm"><span>믹서트럭 <b>'+nv(it.t)+'</b> 대</span></div>'+
+      '<div class="pm"><span>믹서트럭 <b>'+nv(it.t)+'</b> 대</span>'+(pbp?'<span>'+pbp+'</span>':'')+'</div>'+
       '<div class="pm">'+(it.tel
         ? '<span>☎ <a href="'+telHref(it.tel)+'" style="font-weight:800;color:#0f3d63">'+esc(it.tel)+'</a></span>'
         : '<span class="dim">전화번호 없음</span>')+'</div>'+
@@ -1617,14 +1622,15 @@ function drawMarkers(type, groupFilter, noFit){
   clearLayer();
   var bounds = [];
 
-  if (type==='rm'){
-    var rmArr = groupFilter ? RM.filter(function(x){ return x.g===groupFilter; }) : RM;
+  var showRmx = (type==='rm') ? !!state.mapRmx : !!state.mapRmx;
+  if (showRmx){
+    var rmArr = (type==='rm' && groupFilter) ? RM.filter(function(x){ return x.g===groupFilter; }) : RM;
     rmArr.forEach(function(x){
       var m = mixerMarker(x);
       m.setMap(map);
       mapMarkers.push(m);
       markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'rm'});
-      if (!isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
+      if (type==='rm' && !isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
     });
   }
 
@@ -1736,9 +1742,10 @@ function renderLegend(type){
       '<i class="ic">'+svgFac(ceColorOf(g.key))+'</i><i class="ic">'+svgSilo(ceColorOf(g.key))+'</i>'+
       '<span>'+esc(g.name)+' <b class="ct">공장 '+g.plants.length+' · 물류기지 '+nTm+'</b></span></div>';
   }).join('');
+  var rmxOn = state.mapRmx ? ' on' : '';
   el.innerHTML = rows +
-    '<div class="li"><i class="ic">'+svgMixer(RMX_COLOR, 15, 15)+'</i>레미콘 공장</div>'+
-    '<div class="li dim">💡 각 회사를 탭하면 해당 업체만 보입니다</div>';
+    '<div class="li rmx'+rmxOn+'" role="button" tabindex="0"><i class="ic">'+svgMixer(RMX_COLOR, 15, 15)+'</i>레미콘 공장'+(type!=='rm' ? ' <b class="ct">'+(state.mapRmx?'표시 중':'눌러서 보기')+'</b>' : '')+'</div>'+
+    '<div class="li dim">💡 회사·레미콘을 탭하면 켜고 끌 수 있습니다</div>';
   el.querySelectorAll('.ce').forEach(function(d){
     var c = d.getAttribute('data-ce');
     d.onclick = function(){
@@ -1746,9 +1753,17 @@ function renderLegend(type){
       drawMarkers(state.type, state.type==='ce' ? null : (state.group||null), true);
     };
   });
+  var rmxBtn = el.querySelector('.rmx');
+  if (rmxBtn){
+    rmxBtn.onclick = function(){
+      state.mapRmx = !state.mapRmx;
+      drawMarkers(state.type, state.type==='ce' ? null : (state.group||null), true);
+    };
+  }
 }
 var lastMapFocus = null;
 function openMap(lat, lng, name, group){
+  state.mapRmx = (state.type === 'rm');
   lastMapFocus = (lat && lng) ? {lat:+lat, lng:+lng, name:name||''} : null;
   enterOverlay('mapView');
   setTimeout(function(){
@@ -2623,7 +2638,7 @@ $('types').addEventListener('click', function(e){
   var b = e.target.closest('button'); if (!b) return;
   var t = b.getAttribute('data-type');
   var mapOn = !$('mapView').classList.contains('hidden');
-  state.type = t; state.q = ''; state.brand = 'all'; state.mapCe = null;
+  state.type = t; state.q = ''; state.brand = 'all'; state.mapCe = null; state.mapRmx = (t === 'rm');
   if (mapOn){
     /* 지도를 보고 있는 중에 탭을 바꾸면 지도는 그대로, 마커만 새 탭으로 */
     state.view = 'home'; state.group = null;
@@ -2784,6 +2799,7 @@ function onData(txt){
     restoringUi = true;
     state.type = ui.type || 'rm';
     state.mapCe = ui.mapCe || null;
+    state.mapRmx = (state.type === 'rm');
     renderTypes();
     if (ui.view === 'list' && ui.group){
       state.brand = ui.brand || 'all';
