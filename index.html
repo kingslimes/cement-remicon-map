@@ -8,13 +8,13 @@
 <!-- V1.3 · 2026-12-11 · 구글 스프레드시트 연동 + 연도별 출하량(내수) 비교 -->
 <!-- V2.1 · 2026-12-11 · 시멘트 공장 탭 회사별 묶기(한일시멘트+한일현대) · 내수/OPC/SC 3칸 · 유통기지 소속 N개사 -->
 <!-- V2.9 · 2026-12-12 · 레미콘 공장 1,074곳(중복 12건·쌍용 광주 수치 보정, 합계 9,766만㎥ 일치) · 버전 통일 -->
+<!-- V3.0 · 2026-12-12 · 네이버 지도(Web Dynamic Map) + 네이버 길찾기(Directions 5) + 네이버 주소 검색(Geocoding) 전환 -->
 <!-- 아이콘 · 2026-12-11 · 새 파란 카드 아이콘(지도+공장+핀). 바깥 흰 여백은 투명 처리 -->
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="shortcut icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1IUzp0Zvklzi1eiVbSFvjNEi1mods5fRe">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{
   --ink:#111820; --ink2:#3a4652; --muted:#77828e; --line:#e3e7ec; --line2:#eef1f4;
@@ -417,7 +417,9 @@ table.sTable td .down{color:#b3261e;font-weight:800}
   box-shadow:0 3px 12px rgba(0,0,0,.12);
 }
 .pop{font-family:inherit;min-width:196px;max-width:250px}
-.pop .pn{font-size:13px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.pop{position:relative;background:#fff;border:1px solid #d8e1ea;border-radius:14px;padding:12px 13px;box-shadow:0 8px 26px rgba(15,35,55,.22);min-width:214px;max-width:280px;font-family:"Pretendard",sans-serif}
+.pop-x{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#f1f5f9;color:#475569;font-size:13px;font-weight:800;line-height:22px;text-align:center;cursor:pointer}
+.pop .pn{font-size:13px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px;padding-right:24px}
 .pop .pa{font-size:11px;color:#6b7682;margin-bottom:6px;line-height:1.45}
 .pop .pm{font-size:11px;color:#243441;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:7px}
 .pop .pm b{font-weight:800}
@@ -427,8 +429,6 @@ table.sTable td .down{color:#b3261e;font-weight:800}
 .pop .pg{display:inline-block;font-size:10.5px;font-weight:800;color:#0f3d63;background:#eef4f9;border:1px solid #dfe9f2;border-radius:5px;padding:1px 5px;margin-bottom:5px;white-space:nowrap}
 .pop .pm .dim{color:#8a95a1}
 .pop .lnk{display:flex;gap:6px;flex-wrap:wrap}
-.leaflet-popup-content{margin:11px 13px}
-.leaflet-container{font-family:inherit}
 
 footer{padding:6px var(--pad) calc(26px + env(safe-area-inset-bottom));color:var(--muted);font-size:10.5px;line-height:1.65;max-width:1100px;margin:0 auto}
 footer b{color:var(--ink2);font-weight:700}
@@ -660,12 +660,12 @@ footer b{color:var(--ink2);font-weight:700}
       <div class="legend" id="legend"></div>
       <button type="button" class="distFab" id="btnDist" title="두 거점 간 직선거리 및 네이버 지도 경로 확인">📏 거리 재기</button>
       <div class="distbar hidden" id="distBar"></div>
-      <div class="mapnote">타일 © OpenStreetMap</div>
+      <div class="mapnote">지도 © NAVER</div>
     </div>
   </div>
 </section>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=r96sah6xec"></script>
 <script>
 /* ================= data ================= */
 var RM_RAW = '', CE_RAW = '', TM_RAW = '', YR_RAW = '', YS_RAW = '', CR_RAW = '', CS_RAW = '', VER_RAW = '';
@@ -1278,49 +1278,60 @@ function svgMixer(c, w, h){
 }
 var SVG_MIXER = svgMixer(RMX_COLOR, 22, 17);
 
-function bindDistClick(m, x, t){
-  m.on('click', function(ev){
+var NAVER_API_BASE = 'https://script.google.com/macros/s/AKfycbwTixnpYNFAdOqXU5m5dJ5lF9UXZKA0GvKNTfKEAm9Cx0akL5AyqWzg5YhOf3Ucltm6/exec';
+var mapMarkers = [], openInfoWin = null;
+function closeInfoWin(){ if (openInfoWin){ openInfoWin.close(); openInfoWin = null; } }
+function openMarkerPopup(m, x, t){
+  if (!map || !window.naver) return;
+  closeInfoWin();
+  var py = m._isFocus ? -62 : -22;
+  openInfoWin = new naver.maps.InfoWindow({
+    content: popupHtml(x, t),
+    borderWidth: 0,
+    backgroundColor: 'transparent',
+    disableAnchor: true,
+    pixelOffset: new naver.maps.Point(0, py)
+  });
+  openInfoWin.open(map, m);
+}
+function makeNaverMarker(x, t, html, w, h, ax, ay, zIdx){
+  var m = new naver.maps.Marker({
+    position: new naver.maps.LatLng(x.lat, x.lng),
+    zIndex: zIdx,
+    icon: { content: html, size: new naver.maps.Size(w, h), anchor: new naver.maps.Point(ax, ay) }
+  });
+  m._anchorY = ay;
+  m._openPop = function(){ openMarkerPopup(m, x, t); };
+  naver.maps.Event.addListener(m, 'click', function(){
     if (distMode){
-      L.DomEvent.stopPropagation(ev);
-      if (m.closePopup) m.closePopup();
+      closeInfoWin();
       onDistPick(x, t);
+    } else {
+      openMarkerPopup(m, x, t);
     }
   });
   return m;
 }
 function mixerMarker(x){
-  return bindDistClick(L.marker([x.lat,x.lng], {
-    keyboard: false,
-    riseOnHover: true,
-    zIndexOffset: 300,
-    icon: L.divIcon({className:'mk-rmx', iconSize:[26,23], iconAnchor:[13,20], popupAnchor:[0,-17], html:SVG_MIXER})
-  }).bindPopup(popupHtml(x,'rm'), {closeButton:true, maxWidth:280, minWidth:214, autoPanPadding:[26,26]}), x, 'rm');
+  return makeNaverMarker(x, 'rm', '<div class="mk-rmx">'+SVG_MIXER+'</div>', 26, 23, 13, 20, 300);
 }
-
 function factoryMarker(x){
-  return bindDistClick(L.marker([x.lat,x.lng], {
-    zIndexOffset: 1400,
-    riseOnHover: true,
-    icon: L.divIcon({className:'mk-fac', iconSize:[28,26], iconAnchor:[14,24], popupAnchor:[0,-21], html:svgFac(ceColorOf(x.co))})
-  }).bindPopup(popupHtml(x,'ce'), {closeButton:true, maxWidth:280, minWidth:214, autoPanPadding:[26,26]}), x, 'ce');
+  return makeNaverMarker(x, 'ce', '<div class="mk-fac">'+svgFac(ceColorOf(x.co))+'</div>', 28, 26, 14, 24, 1400);
 }
 function siloMarker(x, colorOverride, dx, dy){
   var c = colorOverride || tmColorOf(x);
   var ox = dx || 0, oy = dy || 0;
-  return bindDistClick(L.marker([x.lat,x.lng], {
-    zIndexOffset: 1200,
-    riseOnHover: true,
-    icon: L.divIcon({className:'mk-silo', iconSize:[22,26], iconAnchor:[11-ox,24-oy], popupAnchor:[ox,-21+oy], html:svgSilo(c)})
-  }).bindPopup(popupHtml(x,'tm'), {closeButton:true, maxWidth:270}), x, 'tm');
+  return makeNaverMarker(x, 'tm', '<div class="mk-silo">'+svgSilo(c)+'</div>', 22, 26, 11-ox, 24-oy, 1200);
 }
 
 function popupHtml(it, type){
+  var xbtn = '<button type="button" class="pop-x" onclick="closeInfoWin()" aria-label="닫기">×</button>';
   if (type==='rm'){
     var ship = (it.tot!=null)
       ? '<div class="pm"><span>2025 출하 <b>'+ni(it.tot)+'</b> ㎥</span></div>'+
         '<div class="pm"><span>민수 <b>'+ni(it.ms||0)+'</b> ㎥</span><span>관수 <b>'+ni(it.gw||0)+'</b> ㎥</span></div>'
       : '<div class="pm"><span class="dim">2025 출하 자료 미확인</span></div>';
-    return '<div class="pop"><div class="pn"><span class="pt rm">레미콘</span>'+esc(it.n)+(it.pl?' '+esc(it.pl):'')+'</div>'+
+    return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt rm">레미콘</span>'+esc(it.n)+(it.pl?' '+esc(it.pl):'')+'</div>'+
       (it.g?'<div class="pg">'+esc(it.g)+'</div>':'')+
       '<div class="pa">'+(it.a?esc(it.a):'주소 자료 없음')+'</div>'+
       ship+
@@ -1337,20 +1348,20 @@ function popupHtml(it, type){
         '<div class="pm"><span>OPC <b>'+man(csx.opc)+'</b> · SC <b>'+man(csx.sc)+'</b> 만톤</span></div>'+
         '<div class="pm"><span class="dim">회사 기준(공장별 배분 미공개)</span></div>'
       : '<div class="pm"><span class="dim">회사 내수 자료 없음</span></div>';
-    return '<div class="pop"><div class="pn"><span class="pt" style="background:#5b3f8c">시멘트</span>'+esc(it.co)+' '+esc(it.pl)+'</div>'+
+    return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt" style="background:#5b3f8c">시멘트</span>'+esc(it.co)+' '+esc(it.pl)+'</div>'+
       (it.g?'<div class="pg">'+esc(it.g)+(ceGroupOf(it.co)!==String(it.co)?' ('+esc(ceGroupLabel(ceGroupOf(it.co)))+' 묶음)':'')+'</div>':'')+
       '<div class="pa">'+(it.a?esc(it.a):'주소 자료 없음')+'</div>'+
       ceShip+
       '<div class="lnk"><a class="pl" href="'+gmap(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.co+' '+it.pl).replace(/'/g,'')+'\')">📏 거리 재기</button></div></div>';
   }
-  return '<div class="pop"><div class="pn"><span class="pt" style="background:#b06d13">유통기지</span>'+esc(it.n)+'</div>'+
+  return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt" style="background:#b06d13">유통기지</span>'+esc(it.n)+'</div>'+
     '<div class="pa">'+esc(it.anchor)+' 기준</div>'+
     '<div class="pm"><span>소속 <b>'+nf(tmCos(it).length)+'개사</b>'+(tmCos(it).length?' · '+esc(tmCos(it).join(' · ')):'')+'</span></div>'+
     '<div class="pm"><span>저장 <b>'+nf(it.cap)+'</b> 톤</span><span>사일로 <b>'+nf(it.silo)+'</b> 기</span></div>'+
     '<div class="lnk"><a class="pl" href="'+gmap('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" data-nmap="'+gmapApp('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc('유통기지 '+it.n).replace(/'/g,'')+'\')">📏 거리 재기</button></div></div>';
 }
 
-/* ---- 두 거점 간 거리 재기 (OSRM 도로거리 + 직선거리 + 네이버 지도 길찾기) ---- */
+/* ---- 두 거점 간 거리 재기 (네이버 Directions 5 도로거리 + 직선거리 + 네이버 지도 길찾기) ---- */
 var distMode = false, distA = null, distB = null, distLine = null, distPinA = null, distPinB = null, distRoute = null;
 function haversineKm(a, b){
   var R = 6371, rad = Math.PI/180;
@@ -1396,32 +1407,32 @@ function renderDistBar(){
   var km = haversineKm(distA, distB).toFixed(1);
   var distTxt = '';
   if (distRoute && distRoute.loading){
-    distTxt = '도로거리 계산 중… <span style="color:#64748b;font-size:11.5px">(직선 '+km+' km)</span>';
+    distTxt = '네이버 도로거리 계산 중… <span style="color:#64748b;font-size:11.5px">(직선 '+km+' km)</span>';
   } else if (distRoute && distRoute.ok){
     var h = Math.floor(distRoute.min / 60), m = distRoute.min % 60;
     var dur = (h ? h+'시간 ' : '') + m + '분';
-    distTxt = '도로 약 <b style="font-size:13.5px;color:#1e40af">'+distRoute.km+' km</b> <span style="color:#64748b;font-size:11.5px">(약 '+dur+' · 직선 '+km+' km)</span>';
+    var tollTxt = distRoute.toll ? ' · 통행료 ' + nf(distRoute.toll) + '원' : '';
+    distTxt = '네이버 도로 <b style="font-size:13.5px;color:#1e40af">'+distRoute.km+' km</b> <span style="color:#64748b;font-size:11.5px">(약 '+dur+tollTxt+' · 직선 '+km+' km)</span>';
   } else {
     distTxt = '직선 약 <b>'+km+' km</b> <span style="color:#64748b;font-size:11.5px">(도로 경로 미지원 구간)</span>';
   }
   bar.innerHTML = '<div class="db-txt"><b>'+esc(distA.name)+'</b> → <b>'+esc(distB.name)+'</b> · '+distTxt+
     '<div style="margin-top:5px;padding:6px 9px;border-radius:7px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:11.5px;font-weight:700">💡 운송단가표를 제작자에게 전달하시면 이 거리를 기준으로 예상 운반비도 추정할 수 있습니다.</div>'+
-    '<div class="db-sub">※ 도로거리는 OSRM 기준이며, BCT 대형 화물차 전용 경로는 네이버 지도 앱 내비게이션(화물차 설정)으로 확인하세요.</div></div>'+
+    '<div class="db-sub">※ 도로거리는 네이버 지도(Directions 5) 기준이며, BCT 대형 화물차 전용 경로는 네이버 지도 앱 내비게이션(화물차 설정)으로 확인하세요.</div></div>'+
     '<div class="db-act"><a class="db-nav" href="'+naverRouteWeb(distA,distB)+'" data-nmap="'+naverRouteApp(distA,distB)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">🚛 네이버 지도 경로 보기</a>'+
     '<button type="button" class="db-btn" onclick="resetDist()">다시 재기</button><button type="button" class="db-btn" onclick="clearDist()">✕</button></div>';
 }
-function fetchOsrmRoute(a, b){
+function fetchNaverRoute(a, b){
   distRoute = {loading: true};
   renderDistBar();
-  var url = 'https://router.project-osrm.org/route/v1/driving/' + a.lng + ',' + a.lat + ';' + b.lng + ',' + b.lat + '?overview=full&geometries=geojson';
+  var url = NAVER_API_BASE + '?action=route&start=' + a.lng + ',' + a.lat + '&goal=' + b.lng + ',' + b.lat;
   fetch(url)
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (distA !== a || distB !== b) return;
-      if (d && d.routes && d.routes[0]){
-        var rt = d.routes[0];
-        var coords = (rt.geometry && rt.geometry.coordinates) ? rt.geometry.coordinates.map(function(c){ return [c[1], c[0]]; }) : null;
-        distRoute = {ok: true, km: (rt.distance/1000).toFixed(1), min: Math.round(rt.duration/60), coords: coords};
+      if (d && d.ok && d.distance != null){
+        var coords = (d.path && d.path.length) ? d.path.map(function(c){ return new naver.maps.LatLng(c[1], c[0]); }) : null;
+        distRoute = {ok: true, km: (d.distance/1000).toFixed(1), min: Math.round(d.duration/60), toll: d.tollFare || 0, coords: coords};
       } else {
         distRoute = {ok: false};
       }
@@ -1436,23 +1447,37 @@ function fetchOsrmRoute(a, b){
     });
 }
 function clearDistLayers(){
-  if (!map) return;
-  if (distLine){ map.removeLayer(distLine); distLine = null; }
-  if (distPinA){ map.removeLayer(distPinA); distPinA = null; }
-  if (distPinB){ map.removeLayer(distPinB); distPinB = null; }
+  if (distLine){ distLine.setMap(null); distLine = null; }
+  if (distPinA){ distPinA.setMap(null); distPinA = null; }
+  if (distPinB){ distPinB.setMap(null); distPinB = null; }
+}
+function makeDistDot(pt, color, title){
+  return new naver.maps.Marker({
+    position: new naver.maps.LatLng(pt.lat, pt.lng),
+    map: map,
+    zIndex: 4000,
+    title: title,
+    icon: {
+      content: '<div style="width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid '+color+';box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>',
+      size: new naver.maps.Size(14,14),
+      anchor: new naver.maps.Point(7,7)
+    }
+  });
 }
 function drawDistVisual(){
-  if (!map) return;
-  if (distLine){ map.removeLayer(distLine); distLine = null; }
-  if (distPinA){ map.removeLayer(distPinA); distPinA = null; }
-  if (distPinB){ map.removeLayer(distPinB); distPinB = null; }
-  if (distA) distPinA = L.circleMarker([distA.lat,distA.lng], {radius:7, color:'#1e40af', fillColor:'#fff', fillOpacity:1, weight:3}).bindTooltip('출발: '+distA.name).addTo(map);
-  if (distB) distPinB = L.circleMarker([distB.lat,distB.lng], {radius:7, color:'#c8102e', fillColor:'#fff', fillOpacity:1, weight:3}).bindTooltip('도착: '+distB.name).addTo(map);
+  if (!map || !window.naver) return;
+  clearDistLayers();
+  if (distA) distPinA = makeDistDot(distA, '#1e40af', '출발: '+distA.name);
+  if (distB) distPinB = makeDistDot(distB, '#c8102e', '도착: '+distB.name);
   if (distA && distB){
     if (distRoute && distRoute.ok && distRoute.coords){
-      distLine = L.polyline(distRoute.coords, {color:'#1e40af', weight:4, opacity:0.88}).addTo(map);
+      distLine = new naver.maps.Polyline({map:map, path:distRoute.coords, strokeColor:'#1e40af', strokeWeight:4, strokeOpacity:0.88});
     } else {
-      distLine = L.polyline([[distA.lat,distA.lng],[distB.lat,distB.lng]], {color:'#1e40af', weight:3, dashArray:'6,6'}).addTo(map);
+      distLine = new naver.maps.Polyline({
+        map:map,
+        path:[new naver.maps.LatLng(distA.lat,distA.lng), new naver.maps.LatLng(distB.lat,distB.lng)],
+        strokeColor:'#1e40af', strokeWeight:3, strokeStyle:'shortdash'
+      });
     }
   }
 }
@@ -1461,11 +1486,11 @@ function setDistPoint(lat, lng, name){
   if (!distA){ distA = pt; distB = null; distRoute = null; }
   else { distB = pt; }
   drawDistVisual();
-  if (distA && distB) fetchOsrmRoute(distA, distB);
+  if (distA && distB) fetchNaverRoute(distA, distB);
   else renderDistBar();
 }
 function startDistFrom(lat, lng, name){
-  if (map) map.closePopup();
+  closeInfoWin();
   distMode = true;
   distA = {lat:+lat, lng:+lng, name:name};
   distB = null;
@@ -1481,13 +1506,12 @@ function searchDistAddr(){
   var q = (inp ? inp.value : '').trim();
   if (!q) return;
   if (btn){ btn.disabled = true; btn.textContent = '찾는 중…'; }
-  fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=' + encodeURIComponent(q))
+  fetch(NAVER_API_BASE + '?action=geocode&query=' + encodeURIComponent(q))
     .then(function(r){ return r.json(); })
-    .then(function(arr){
-      if (arr && arr.length){
-        var lat = +arr[0].lat, lng = +arr[0].lon;
-        if (map) map.panTo([lat, lng]);
-        setDistPoint(lat, lng, q);
+    .then(function(d){
+      if (d && d.ok && d.lat && d.lng){
+        if (map && window.naver) map.panTo(new naver.maps.LatLng(d.lat, d.lng));
+        setDistPoint(d.lat, d.lng, d.address || q);
       } else {
         alert('주소를 찾지 못했어요. 시·군·구와 도로명/동 이름을 조금 더 구체적으로 입력해 주세요.');
         if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; }
@@ -1511,75 +1535,62 @@ function clearDist(){
 
 function ensureMap(){
   if (map) return true;
-  if (!window.L){ $('map').innerHTML =
-    '<div style="padding:28px 18px;font:14px/1.6 Pretendard,sans-serif;color:#33424f">지도를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 열어 주세요. 각 항목의 <b>길찾기</b>로도 이동할 수 있습니다.</div>'; return false; }
-  map = L.map('map', {zoomControl:true, attributionControl:true, zoomSnap:0.25, zoomDelta:0.5, wheelPxPerZoomLevel:90}).setView(GEO_CENTER, 7);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'&copy; OpenStreetMap'}).addTo(map);
-  map.on('zoomend', syncRmScale);
-  map.on('click', function(ev){
-    if (distMode) setDistPoint(ev.latlng.lat, ev.latlng.lng, '선택 위치 ('+ev.latlng.lat.toFixed(4)+', '+ev.latlng.lng.toFixed(4)+')');
+  if (!window.naver || !naver.maps){ $('map').innerHTML =
+    '<div style="padding:28px 18px;font:14px/1.6 Pretendard,sans-serif;color:#33424f">네이버 지도를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 열어 주세요. 각 항목의 <b>길찾기</b>로도 이동할 수 있습니다.</div>'; return false; }
+  map = new naver.maps.Map('map', {
+    center: new naver.maps.LatLng(GEO_CENTER[0], GEO_CENTER[1]),
+    zoom: 7,
+    zoomControl: true,
+    zoomControlOptions: { position: naver.maps.Position.TOP_LEFT }
+  });
+  naver.maps.Event.addListener(map, 'zoom_changed', syncRmScale);
+  naver.maps.Event.addListener(map, 'click', function(ev){
+    closeInfoWin();
+    if (distMode && ev && ev.coord){
+      setDistPoint(ev.coord.lat(), ev.coord.lng(), '선택 위치 ('+ev.coord.lat().toFixed(4)+', '+ev.coord.lng().toFixed(4)+')');
+    }
   });
   syncRmScale();
   return true;
 }
-/* 줌 단계에 맞춰 믹서트럭 아이콘 크기를 바꿔 전국 뷰에서 지도가 묻히지 않게 한다 */
 function syncRmScale(){
   if (!map) return;
-  var z = map.getZoom(), el = map.getContainer();
-  el.classList.toggle('zs1', z < 7.5);
-  el.classList.toggle('zs2', z >= 7.5 && z < 9);
+  var z = map.getZoom(), el = $('map');
+  el.classList.toggle('zs1', z < 8);
+  el.classList.toggle('zs2', z === 8);
 }
-/* 지도에 그린 마커만 지운다. 역삼각형(▼) 커서는 map 에 직접 붙은 별도 마커라
-   범례·칩으로 다시 그려도 남겨 둔다(내 레미콘 공장과 시멘트사 위치 비교용). */
-function clearLayer(){ if (layer){ map.removeLayer(layer); layer = null; } markerIndex = []; }
-/* ---- 리스트에서 📍 지도로 들어온 공장을 가리키는 역삼각형(▼) 커서 ---- */
-var focusMark = null;      /* 커서 마커 */
-var focusIcon = null;      /* 커서와 겹치지 않게 팝업 앵커를 위로 올린 대상 아이콘 */
-var CUR_TIP_Y = 24.9;      /* SVG(30×28) 안에서 역삼각형 꼭짓점의 y좌표 */
-var CUR_HEAD_GAP = 2;      /* 꼭짓점과 핀 머리(아이콘 위쪽) 사이 간격(px) — 1~3px로 바짝 */
-var CUR_POPUP_Y = -58;     /* 팝업을 커서 위로 띄우는 popupAnchor y (커서 꼬리와 겹치지 않게) */
-/* 핀 종류마다 아이콘 머리 위치가 달라(믹서트럭은 상자 안에서 3px 내려가 있고,
-   공장·유통기지는 상자 꼭대기) 그려진 핀 머리를 화면에서 재어 그 바로 위에 꼭짓점을 맞춘다 */
-function curAnchorY(marker, lat, lng){
-  var ic = marker && marker.options && marker.options.icon;
-  var an = ic && ic.options && ic.options.iconAnchor;
-  var fallback = Math.round(CUR_TIP_Y + ((an && an[1]) ? an[1] : 20) + CUR_HEAD_GAP);
-  try {
-    var el = marker && marker.getElement && marker.getElement();
-    if (!el || !map) return fallback;
-    var box = (el.querySelector('svg') || el).getBoundingClientRect();
-    var pt = map.getContainer().getBoundingClientRect().top + map.latLngToContainerPoint([+lat, +lng]).y;
-    var head = pt - box.top;            /* 핀 머리가 좌표에서 떠 있는 높이(px) */
-    if (isFinite(head) && head > 4 && head < 80)
-      return Math.round(CUR_TIP_Y + head + CUR_HEAD_GAP);
-  } catch(e){}
-  return fallback;
+function clearLayer(){
+  closeInfoWin();
+  for (var i=0;i<mapMarkers.length;i++) mapMarkers[i].setMap(null);
+  mapMarkers = [];
+  markerIndex = [];
+}
+var focusMark = null;
+var focusMarkerRef = null;
+var CUR_TIP_Y = 24.9;
+var CUR_HEAD_GAP = 2;
+function curAnchorY(marker){
+  var ay = (marker && marker._anchorY) ? marker._anchorY : 20;
+  return Math.round(CUR_TIP_Y + ay + CUR_HEAD_GAP);
 }
 var SVG_CUR = '<svg class="cur" viewBox="0 0 30 28" width="30" height="28" aria-hidden="true">'+
   '<path d="M3.2 3.2h23.6L15 24.9z" fill="#e0400f" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>'+
   '<path d="M10.4 7.2h9.2L15 15.6z" fill="#fff" opacity=".55"/></svg>';
-function restoreFocusPopup(){
-  if (focusIcon && focusIcon.ic && focusIcon.ic.options) focusIcon.ic.options.popupAnchor = [0, focusIcon.y];
-  focusIcon = null;
-}
 function clearFocusCursor(){
-  restoreFocusPopup();
-  if (focusMark && map) map.removeLayer(focusMark);
-  focusMark = null;
+  if (focusMarkerRef){ focusMarkerRef._isFocus = false; focusMarkerRef = null; }
+  if (focusMark){ focusMark.setMap(null); focusMark = null; }
 }
 function showFocusCursor(lat, lng, marker){
   clearFocusCursor();
-  if (!map || lat==null || lng==null) return;
-  focusMark = L.marker([+lat, +lng], {
-    interactive:false, keyboard:false, zIndexOffset:5000,
-    icon: L.divIcon({className:'mk-cur', iconSize:[30,28], iconAnchor:[15, curAnchorY(marker, lat, lng)], html:SVG_CUR})
-  }).addTo(map);
-  /* 팝업이 커서를 가리지 않게 대상 공장의 팝업만 위로 올린다(닫아도 커서는 그대로) */
-  var ic = marker && marker.options && marker.options.icon;
-  if (ic && ic.options && ic.options.popupAnchor){
-    focusIcon = {ic:ic, y:ic.options.popupAnchor[1]};
-    ic.options.popupAnchor = [0, CUR_POPUP_Y];
-  }
+  if (!map || !window.naver || lat==null || lng==null) return;
+  if (marker){ marker._isFocus = true; focusMarkerRef = marker; }
+  focusMark = new naver.maps.Marker({
+    position: new naver.maps.LatLng(+lat, +lng),
+    clickable: false,
+    zIndex: 5000,
+    icon: { content: '<div class="mk-cur">'+SVG_CUR+'</div>', size: new naver.maps.Size(30,28), anchor: new naver.maps.Point(15, curAnchorY(marker)) },
+    map: map
+  });
 }
 function focusLabel(o){
   var x = o && o.x; if (!x) return '';
@@ -1591,38 +1602,37 @@ function focusLabel(o){
 function drawMarkers(type, groupFilter, noFit){
   if (!ensureMap()) return;
   clearLayer();
-  layer = L.layerGroup().addTo(map);
   var bounds = [];
 
-  /* 1) 지금 탭의 항목 */
   if (type==='rm'){
     var rmArr = groupFilter ? RM.filter(function(x){ return x.g===groupFilter; }) : RM;
     rmArr.forEach(function(x){
-      /* 아이콘 자체가 22×17px, 눌리는 영역은 26×23px */
       var m = mixerMarker(x);
-      m.addTo(layer);
+      m.setMap(map);
+      mapMarkers.push(m);
       markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'rm'});
-      if (!isBoundOutlier(x)) bounds.push([x.lat,x.lng]);   /* 울릉도는 핀만, 화면 맞춤에서는 제외 */
+      if (!isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
     });
   }
 
-  /* 2) 시멘트 생산공장 — 어느 탭에서든 항상 표시 (회사 묶음으로 거를 수 있다) */
   var ceArr = CE;
   if (type==='ce' && groupFilter) ceArr = ceArr.filter(function(x){ return ceGroupOf(x.co)===groupFilter; });
   if (state.mapCe) ceArr = ceArr.filter(function(x){ return ceGroupOf(x.co)===state.mapCe; });
   ceArr.forEach(function(x){
-    var m = factoryMarker(x); m.addTo(layer);
+    var m = factoryMarker(x);
+    m.setMap(map);
+    mapMarkers.push(m);
     markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'ce'});
     if (type==='ce' && !isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
   });
 
-  /* 3) 시멘트 유통기지 — 전체 보기엔 사용 회사마다 색깔 핀을 살짝 겹쳐 두고, 회사 선택 시 그 회사 핀만 남김 */
   var activeCe = state.mapCe || (type==='ce' && groupFilter ? groupFilter : null);
   var tmArr = (type==='tm' && groupFilter) ? TM.filter(function(x){ return x.g===groupFilter; }) : TM;
   if (activeCe) tmArr = tmArr.filter(function(x){ return tmInCeGroup(x, activeCe); });
   tmArr.forEach(function(x){
     if (activeCe){
-      var m = siloMarker(x, ceColorOf(activeCe), 0, 0); m.addTo(layer);
+      var m = siloMarker(x, ceColorOf(activeCe), 0, 0);
+      m.setMap(map); mapMarkers.push(m);
       markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'tm'});
     } else {
       var groups = [];
@@ -1637,7 +1647,8 @@ function drawMarkers(type, groupFilter, noFit){
           dx = Math.round(7 * Math.cos(ang));
           dy = Math.round(5 * Math.sin(ang));
         }
-        var m = siloMarker(x, g ? ceColorOf(g) : null, dx, dy); m.addTo(layer);
+        var m = siloMarker(x, g ? ceColorOf(g) : null, dx, dy);
+        m.setMap(map); mapMarkers.push(m);
         if (idx===0) markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'tm'});
       });
     }
@@ -1646,10 +1657,24 @@ function drawMarkers(type, groupFilter, noFit){
   if (!noFit){
     var doFit = function(){
       if (!bounds.length) return;
-      map.invalidateSize();
-      if (bounds.length===1) map.setView(bounds[0], 14);
-      else if (!groupFilter) map.fitBounds([[33.05,125.9],[38.65,129.45]], {padding:[18,18]});
-      else map.fitBounds(bounds, {padding:[24,24]});
+      naver.maps.Event.trigger(map, 'resize');
+      if (bounds.length===1){
+        map.setCenter(new naver.maps.LatLng(bounds[0][0], bounds[0][1]));
+        map.setZoom(14);
+      } else if (!groupFilter){
+        var nb = new naver.maps.LatLngBounds(
+          new naver.maps.LatLng(33.05, 125.9),
+          new naver.maps.LatLng(38.65, 129.45)
+        );
+        map.fitBounds(nb, {top:18, right:18, bottom:18, left:18});
+      } else {
+        var nb2 = new naver.maps.LatLngBounds(
+          new naver.maps.LatLng(bounds[0][0], bounds[0][1]),
+          new naver.maps.LatLng(bounds[0][0], bounds[0][1])
+        );
+        for (var k=1;k<bounds.length;k++) nb2.extend(new naver.maps.LatLng(bounds[k][0], bounds[k][1]));
+        map.fitBounds(nb2, {top:24, right:24, bottom:24, left:24});
+      }
     };
     doFit();
     setTimeout(doFit, 320);
@@ -1689,7 +1714,6 @@ function renderMapChips(type, cur){
     b.onclick = function(){ drawMarkers(state.type, b.getAttribute('data-g')||null); };
   });
 }
-/* 범례 — 시멘트사 묶음별 색(한일시멘트+한일현대는 한 줄). 누르면 그 회사 공장+유통기지만 보인다. */
 function renderLegend(type){
   var el = $('legend');
   var rows = ceGroups().map(function(g){
@@ -1706,7 +1730,6 @@ function renderLegend(type){
     var c = d.getAttribute('data-ce');
     d.onclick = function(){
       state.mapCe = (state.mapCe === c) ? null : c;
-      /* 범례에서 고른 회사가 우선 — 목록에서 온 회사 거름은 함께 걸지 않는다 */
       drawMarkers(state.type, state.type==='ce' ? null : (state.group||null), true);
     };
   });
@@ -1715,19 +1738,20 @@ function openMap(lat, lng, name, group){
   enterOverlay('mapView');
   setTimeout(function(){
     if (!ensureMap()) return;
-    map.invalidateSize();
+    naver.maps.Event.trigger(map, 'resize');
     if (lat && lng){
       drawMarkers(state.type, null, true);
       var target = markerIndex.reduce(function(best, o){
         var d = (o.lat-lat)*(o.lat-lat)+(o.lng-lng)*(o.lng-lng);
         return (!best || d < best.d) ? {o:o, d:d} : best;
       }, null);
-      map.setView([+lat,+lng], 15, {animate:false});
+      map.setCenter(new naver.maps.LatLng(+lat, +lng));
+      map.setZoom(15);
       showFocusCursor(lat, lng, target ? target.o.m : null);
       var lbl = target ? focusLabel(target.o) : (name||'');
       if (lbl) $('mapTitle').textContent += ' · ' + lbl;
-      if (target) setTimeout(function(){ target.o.m.openPopup(); }, 260);
-      setTimeout(function(){ map.setView([+lat,+lng], 15, {animate:false}); }, 520);
+      if (target && target.o.m._openPop) setTimeout(function(){ target.o.m._openPop(); }, 260);
+      setTimeout(function(){ map.setCenter(new naver.maps.LatLng(+lat, +lng)); map.setZoom(15); }, 520);
     } else {
       clearFocusCursor();
       drawMarkers(state.type, group||null);
