@@ -1258,22 +1258,24 @@ function svgSilo(c){ return '<svg viewBox="0 0 24 28" width="22" height="26" ari
   '</svg>'; }
 var SVG_SILO = svgSilo('#64748b');
 
-/* 레미콘 생산공장 — 단순화한 믹서트럭(드럼 + 운전석 + 바퀴). 단일 중립색 + 흰 테두리 */
+/* 레미콘 생산공장 — 배처플랜트(B/P) 실루엣(좌우 사일로 + 중앙 호퍼 + 지지대). 단일 중립색 + 흰 테두리 */
 var RMX_COLOR = '#475569';
 function svgMixer(c, w, h){
   var col = c || RMX_COLOR;
-  var body = '<path d="M3 15.4v-3.9h17.1v3.9z"/>'+
-    '<path d="M17.8 15.4V8.6h2.9l3.1 3.4v3.4z"/>'+
-    '<ellipse cx="10.6" cy="9.6" rx="6.4" ry="3.9" transform="rotate(12 10.6 9.6)"/>'+
-    '<circle cx="7.2" cy="15.9" r="2.35"/><circle cx="19.6" cy="15.9" r="2.35"/>';
-  return '<svg viewBox="0 0 26 20" width="'+(w||22)+'" height="'+(h||17)+'" aria-hidden="true">'+
-    '<g fill="#fff" stroke="#fff" stroke-width="2.8" stroke-linejoin="round">'+body+'</g>'+
+  var body = '<rect x="2.5" y="2.5" width="5" height="14" rx="2.5"/>'+
+    '<rect x="16.5" y="2.5" width="5" height="14" rx="2.5"/>'+
+    '<rect x="7.5" y="6.5" width="9" height="9.5"/>'+
+    '<polygon points="7,15.5 17,15.5 12,21.5"/>'+
+    '<rect x="4" y="15.5" width="2.4" height="6"/>'+
+    '<rect x="17.6" y="15.5" width="2.4" height="6"/>';
+  return '<svg viewBox="0 0 24 24" width="'+(w||20)+'" height="'+(h||20)+'" aria-hidden="true">'+
+    '<g fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">'+body+'</g>'+
     '<g fill="'+col+'">'+body+'</g>'+
-    '<path d="M6.7 11.3c2.2 1 5.4.9 7.6-.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".95"/>'+
-    '<circle cx="7.2" cy="15.9" r=".85" fill="#fff"/><circle cx="19.6" cy="15.9" r=".85" fill="#fff"/>'+
+    '<line x1="7.5" y1="7" x2="7.5" y2="15.5" stroke="#fff" stroke-width="1" opacity=".85"/>'+
+    '<line x1="16.5" y1="7" x2="16.5" y2="15.5" stroke="#fff" stroke-width="1" opacity=".85"/>'+
   '</svg>';
 }
-var SVG_MIXER = svgMixer(RMX_COLOR, 22, 17);
+var SVG_MIXER = svgMixer(RMX_COLOR, 20, 20);
 
 var NAVER_API_BASE = 'https://script.google.com/macros/s/AKfycbwTixnpYNFAdOqXU5m5dJ5lF9UXZKA0GvKNTfKEAm9Cx0akL5AyqWzg5YhOf3Ucltm6/exec';
 var mapMarkers = [], openInfoWin = null;
@@ -1310,7 +1312,7 @@ function makeNaverMarker(x, t, html, w, h, ax, ay, zIdx){
   return m;
 }
 function mixerMarker(x){
-  return makeNaverMarker(x, 'rm', '<div class="mk-rmx">'+SVG_MIXER+'</div>', 26, 23, 13, 20, 300);
+  return makeNaverMarker(x, 'rm', '<div class="mk-rmx">'+SVG_MIXER+'</div>', 24, 24, 12, 22, 300);
 }
 function factoryMarker(x){
   return makeNaverMarker(x, 'ce', '<div class="mk-fac">'+svgFac(ceColorOf(x.co))+'</div>', 28, 26, 14, 24, 1400);
@@ -1735,7 +1737,7 @@ function renderLegend(type){
       '<span>'+esc(g.name)+' <b class="ct">공장 '+g.plants.length+' · 물류기지 '+nTm+'</b></span></div>';
   }).join('');
   el.innerHTML = rows +
-    '<div class="li"><i class="ic">'+svgMixer(RMX_COLOR, 16, 12)+'</i>레미콘 공장</div>'+
+    '<div class="li"><i class="ic">'+svgMixer(RMX_COLOR, 15, 15)+'</i>레미콘 공장</div>'+
     '<div class="li dim">💡 각 회사를 탭하면 해당 업체만 보입니다</div>';
   el.querySelectorAll('.ce').forEach(function(d){
     var c = d.getAttribute('data-ce');
