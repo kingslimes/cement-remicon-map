@@ -1777,6 +1777,7 @@ function overlayOpen(){
 }
 function syncHomeBtn(){
   $('btnHomeTop').classList.toggle('hidden', !overlayOpen() && state.view==='home');
+  if (!restoringUi) saveUiState();
 }
 function enterOverlay(id){
   if (!overlayOpen()) overlayScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -2772,15 +2773,54 @@ function onData(txt){
   YR = parseYR(); YS = parseYS(); CR = parseCR(); CS = parseCS();
   $('loading').classList.add('hidden');
   /* 헤더 부제는 고정 문구(uiCopy) — 자료 건수로 덮어쓰지 않습니다 */
-  renderTypes();
-  showHome();
+  var ui = !forceBoot ? readUiState() : null;
+  if (ui){
+    restoringUi = true;
+    state.type = ui.type || 'rm';
+    state.mapCe = ui.mapCe || null;
+    renderTypes();
+    if (ui.view === 'list' && ui.group){
+      state.brand = ui.brand || 'all';
+      openList(ui.group);
+    } else {
+      showHome();
+    }
+    if (ui.overlay === 'map'){
+      openMap(null, null, null, ui.group === '__all__' ? null : ui.group);
+    } else if (ui.overlay === 'stats'){
+      openStats();
+    }
+    restoringUi = false;
+  } else {
+    renderTypes();
+    showHome();
+  }
   syncHd();
 }
 function onFail(){
   $('loading').innerHTML =
     '<p style="max-width:19em;line-height:1.7">자료를 불러오지 못했습니다.<br>잠시 뒤 새로고침해 주세요.</p>';
 }
-var DATA_CACHE_KEY = 'rc_map_data_v1', DATA_TS_KEY = 'rc_map_ts_v1', DATA_TTL_MS = 30 * 60 * 1000;
+var DATA_CACHE_KEY = 'rc_map_data_v1', DATA_TS_KEY = 'rc_map_ts_v1', UI_CACHE_KEY = 'rc_map_ui_v1', DATA_TTL_MS = 30 * 60 * 1000;
+var forceBoot = false, restoringUi = false;
+function saveUiState(){
+  try {
+    var ov = !$('mapView').classList.contains('hidden') ? 'map' : (!$('statsView').classList.contains('hidden') ? 'stats' : null);
+    localStorage.setItem(UI_CACHE_KEY, JSON.stringify({
+      ts: Date.now(), type: state.type, view: state.view, group: state.group,
+      brand: state.brand, mapCe: state.mapCe, overlay: ov
+    }));
+  } catch (e) {}
+}
+function readUiState(){
+  try {
+    var raw = localStorage.getItem(UI_CACHE_KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || !s.ts || (Date.now() - s.ts) >= DATA_TTL_MS) return null;
+    return s;
+  } catch (e) { return null; }
+}
 function readDataCache(){
   try {
     var ts = +(localStorage.getItem(DATA_TS_KEY) || 0);
@@ -2797,16 +2837,16 @@ function writeDataCache(payload){
   } catch (e) {}
 }
 function boot(){
-  var force = /(?:^|[?&])refresh=1(?:&|$)/.test(location.search);
-  if (!force){
+  forceBoot = /(?:^|[?&])refresh=1(?:&|$)/.test(location.search);
+  if (!forceBoot){
     var cached = readDataCache();
     if (cached){ onData(cached); return; }
   }
   var handleData = function(payload){ writeDataCache(payload); onData(payload); };
   if (window.google && google.script && google.script.run){
-    google.script.run.withSuccessHandler(handleData).withFailureHandler(onFail).getData(force);
+    google.script.run.withSuccessHandler(handleData).withFailureHandler(onFail).getData(forceBoot);
   } else {
-    fetch('nationwide_data.txt', {cache: force ? 'no-store' : 'default'}).then(function(r){ return r.text(); }).then(handleData).catch(onFail);
+    fetch('nationwide_data.txt', {cache: forceBoot ? 'no-store' : 'default'}).then(function(r){ return r.text(); }).then(handleData).catch(onFail);
   }
 }
 boot();
