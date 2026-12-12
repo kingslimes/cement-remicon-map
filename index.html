@@ -2195,7 +2195,7 @@ function trendHtml(){
       var msg = (gl!=null && gc2!=null)
         ? ('레미콘 '+fmtPct(gl)+' · 시멘트 '+fmtPct(gc2)+' — 두 시장이 같은 방향으로 움직였는지 한눈에 봅니다.')
         : '두 시장의 연도별 증감률을 나란히 비교합니다.';
-      return msg + ' <button type="button" class="whyBtn" aria-expanded="false">(사유 ▾)</button>';
+      return msg + ' <button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button>';
     })()+'</div>'+cmpWhyBoxHtml(cmpYears));
 
   /* 3) 레미콘 출하 추이 — 최근 10년 막대 + 전체 흐름 */
@@ -2244,7 +2244,7 @@ function trendHtml(){
       note = '<div class="insight">'+(oldest.y)+'→'+(newest.y)+' 점유율은 <b>'+esc(up.name)+'</b> '+
         pct1(up.sOld)+'% → '+pct1(up.sNew)+'% (<b>'+(up.d>=0?'+':'')+pct1(up.d)+'%p</b>)로 가장 크게 올랐고, '+
         '<b>'+esc(down.name)+'</b> '+pct1(down.sOld)+'% → '+pct1(down.sNew)+'% ('+(down.d>=0?'+':'')+pct1(down.d)+'%p)로 가장 크게 내렸습니다.'+
-        '<button type="button" class="whyBtn" aria-expanded="false">(사유 ▾)</button></div>'+
+        '<button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button></div>'+
         whyBoxHtml(oldest, newest, up, down, tChg);
     }
     html += stCard('레미콘 권역별 출하 비교', '최근 6년 · 단위 만㎥ · 점유율 %p',
@@ -2297,7 +2297,7 @@ function trendHtml(){
       tbody += '<div class="insight">철도 비중은 '+t0.y+'년 <b>'+pct1(rO)+'%</b> → '+t1.y+'년 <b>'+pct1(rN)+'%</b> ('+
         (rN-rO>=0?'+':'')+pct1(rN-rO)+'%p)로 움직였고, '+t1.y+'년은 육송 <b>'+pct1(trShare(t1,'truck'))+'%</b> · 해송 <b>'+
         pct1(trShare(t1,'vessel'))+'%</b> · 철도 <b>'+pct1(rN)+'%</b>입니다.'+
-        '<button type="button" class="whyBtn" aria-expanded="false">(사유 ▾)</button></div>'+
+        '<button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button></div>'+
         whyTransHtml(trRows);
     }
     tbody += '<div class="src">운송수단별 수송량은 수출 물량이 포함되어 내수('+nf(ceL.dom)+'천톤)보다 큽니다. 화면의 모든 값은 한국시멘트협회 연도별 수급 통계 기준입니다.</div>';
@@ -2749,7 +2749,7 @@ $('statsBody').addEventListener('click', function(e){
   if (!box || !box.classList.contains('whyBox')) return;
   var open = box.classList.contains('hidden');
   box.classList.toggle('hidden', !open);
-  btn.innerHTML = open ? '(사유 ▴)' : '(사유 ▾)';
+  btn.innerHTML = open ? '(분석 ▴)' : '(분석 ▾)';
   btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
