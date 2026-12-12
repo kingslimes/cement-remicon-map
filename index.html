@@ -1735,7 +1735,7 @@ function renderLegend(type){
       '<span>'+esc(g.name)+' <b class="ct">공장 '+g.plants.length+' · 물류기지 '+nTm+'</b></span></div>';
   }).join('');
   el.innerHTML = rows +
-    '<div class="li"><i class="ic">'+svgMixer(RMX_COLOR, 16, 12)+'</i>레미콘 공장 '+nf(RM.length)+'</div>'+
+    '<div class="li"><i class="ic">'+svgMixer(RMX_COLOR, 16, 12)+'</i>레미콘 공장</div>'+
     '<div class="li dim">💡 각 회사를 탭하면 해당 업체만 보입니다</div>';
   el.querySelectorAll('.ce').forEach(function(d){
     var c = d.getAttribute('data-ce');
