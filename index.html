@@ -658,7 +658,7 @@ footer b{color:var(--ink2);font-weight:700}
     <div class="mapbody">
       <div id="map"></div>
       <div class="legend" id="legend"></div>
-      <button type="button" class="distFab" id="btnDist" title="두 거점 간 직선거리 및 네이버 지도 경로 확인">📏 거리 재기</button>
+      <button type="button" class="distFab" id="btnDist" title="두 거점 간 5종 특수화물차 도로거리·통행료·유류비 추정">🚚 운반거리 추정</button>
       <div class="distbar hidden" id="distBar"></div>
       <div class="mapnote">지도 © NAVER</div>
     </div>
@@ -1336,7 +1336,7 @@ function popupHtml(it, type){
       '<div class="pm">'+(it.tel
         ? '<span>☎ <a href="'+telHref(it.tel)+'" style="font-weight:800;color:#0f3d63">'+esc(it.tel)+'</a></span>'
         : '<span class="dim">전화번호 없음</span>')+'</div>'+
-      '<div class="lnk"><a class="pl" href="'+gmap(it.n+(it.pl?' '+it.pl:''),it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.n+(it.pl?' '+it.pl:''),it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.n+(it.pl?' '+it.pl:'')).replace(/'/g,'')+'\')">📏 거리 재기</button></div></div>';
+      '<div class="lnk"><a class="pl" href="'+gmap(it.n+(it.pl?' '+it.pl:''),it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.n+(it.pl?' '+it.pl:''),it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.n+(it.pl?' '+it.pl:'')).replace(/'/g,'')+'\')">🚚 운반거리 추정</button></div></div>';
   }
   if (type==='ce'){
     var csx = ceCompany(it.co);
@@ -1349,13 +1349,13 @@ function popupHtml(it, type){
       (it.g?'<div class="pg">'+esc(it.g)+(ceGroupOf(it.co)!==String(it.co)?' ('+esc(ceGroupLabel(ceGroupOf(it.co)))+' 묶음)':'')+'</div>':'')+
       '<div class="pa">'+(it.a?esc(it.a):'주소 자료 없음')+'</div>'+
       ceShip+
-      '<div class="lnk"><a class="pl" href="'+gmap(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.co+' '+it.pl).replace(/'/g,'')+'\')">📏 거리 재기</button></div></div>';
+      '<div class="lnk"><a class="pl" href="'+gmap(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.co+' '+it.pl).replace(/'/g,'')+'\')">🚚 운반거리 추정</button></div></div>';
   }
   return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt" style="background:#b06d13">유통기지</span>'+esc(it.n)+'</div>'+
     '<div class="pa">'+esc(it.anchor)+' 기준</div>'+
     '<div class="pm"><span>소속 <b>'+nf(tmCos(it).length)+'개사</b>'+(tmCos(it).length?' · '+esc(tmCos(it).join(' · ')):'')+'</span></div>'+
     '<div class="pm"><span>저장 <b>'+nf(it.cap)+'</b> 톤</span><span>사일로 <b>'+nf(it.silo)+'</b> 기</span></div>'+
-    '<div class="lnk"><a class="pl" href="'+gmap('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" data-nmap="'+gmapApp('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc('유통기지 '+it.n).replace(/'/g,'')+'\')">📏 거리 재기</button></div></div>';
+    '<div class="lnk"><a class="pl" href="'+gmap('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" data-nmap="'+gmapApp('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc('유통기지 '+it.n).replace(/'/g,'')+'\')">🚚 운반거리 추정</button></div></div>';
 }
 
 /* ---- 두 거점 간 거리 재기 (네이버 Directions 5 도로거리 + 직선거리 + 네이버 지도 길찾기) ---- */
@@ -1408,14 +1408,15 @@ function renderDistBar(){
   } else if (distRoute && distRoute.ok){
     var h = Math.floor(distRoute.min / 60), m = distRoute.min % 60;
     var dur = (h ? h+'시간 ' : '') + m + '분';
-    var tollTxt = distRoute.toll ? ' · 통행료 ' + nf(distRoute.toll) + '원' : '';
-    distTxt = '네이버 도로 <b style="font-size:13.5px;color:#1e40af">'+distRoute.km+' km</b> <span style="color:#64748b;font-size:11.5px">(약 '+dur+tollTxt+' · 직선 '+km+' km)</span>';
+    var tollTxt = distRoute.toll ? ' · 5종 통행료 ' + nf(distRoute.toll) + '원' : '';
+    var fuelTxt = distRoute.fuel ? ' · 유류비 약 ' + nf(distRoute.fuel) + '원' : '';
+    distTxt = '네이버 도로 <b style="font-size:13.5px;color:#1e40af">'+distRoute.km+' km</b> <span style="color:#64748b;font-size:11.5px">(약 '+dur+tollTxt+fuelTxt+' · 직선 '+km+' km)</span>';
   } else {
     distTxt = '직선 약 <b>'+km+' km</b> <span style="color:#64748b;font-size:11.5px">(도로 경로 미지원 구간)</span>';
   }
   bar.innerHTML = '<div class="db-txt"><b>'+esc(distA.name)+'</b> → <b>'+esc(distB.name)+'</b> · '+distTxt+
     '<div style="margin-top:5px;padding:6px 9px;border-radius:7px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:11.5px;font-weight:700">💡 운송단가표를 제작자에게 전달하시면 이 거리를 기준으로 예상 운반비도 추정할 수 있습니다.</div>'+
-    '<div class="db-sub">※ 도로거리는 네이버 지도(Directions 5) 기준이며, BCT 대형 화물차 전용 경로는 네이버 지도 앱 내비게이션(화물차 설정)으로 확인하세요.</div></div>'+
+    '<div class="db-sub">※ 5종 특수화물차(경유 · 연비 3km/L) 통행료·유류비 기준이며, 교량 중량·높이 제한 도로는 네이버 지도 앱 내비게이션(화물차 설정)으로 확인하세요.</div></div>'+
     '<div class="db-act"><a class="db-nav" href="'+naverRouteWeb(distA,distB)+'" data-nmap="'+naverRouteApp(distA,distB)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">🚛 네이버 지도 경로 보기</a>'+
     '<button type="button" class="db-btn" onclick="resetDist()">다시 재기</button><button type="button" class="db-btn" onclick="clearDist()">✕</button></div>';
 }
@@ -1429,7 +1430,7 @@ function fetchNaverRoute(a, b){
       if (distA !== a || distB !== b) return;
       if (d && d.ok && d.distance != null){
         var coords = (d.path && d.path.length) ? d.path.map(function(c){ return new naver.maps.LatLng(c[1], c[0]); }) : null;
-        distRoute = {ok: true, km: (d.distance/1000).toFixed(1), min: Math.round(d.duration/60), toll: d.tollFare || 0, coords: coords};
+        distRoute = {ok: true, km: (d.distance/1000).toFixed(1), min: Math.round(d.duration/60), toll: d.tollFare || 0, fuel: d.fuelPrice || 0, coords: coords};
       } else {
         distRoute = {ok: false};
       }
