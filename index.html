@@ -1744,7 +1744,9 @@ function renderLegend(type){
     };
   });
 }
+var lastMapFocus = null;
 function openMap(lat, lng, name, group){
+  lastMapFocus = (lat && lng) ? {lat:+lat, lng:+lng, name:name||''} : null;
   enterOverlay('mapView');
   setTimeout(function(){
     if (!ensureMap()) return;
@@ -1791,6 +1793,7 @@ function enterOverlay(id){
   syncHd(); syncHomeBtn();
 }
 function exitOverlay(){
+  lastMapFocus = null;
   clearFocusCursor();            /* 지도 창을 나가면 역삼각형 커서는 지운다 */
   if (!overlayOpen()) return;
   $('mapView').classList.add('hidden');
@@ -2786,7 +2789,7 @@ function onData(txt){
       showHome();
     }
     if (ui.overlay === 'map'){
-      openMap(null, null, null, ui.group === '__all__' ? null : ui.group);
+      openMap(ui.mapLat || null, ui.mapLng || null, ui.mapName || null, ui.group === '__all__' ? null : ui.group);
     } else if (ui.overlay === 'stats'){
       openStats();
     }
@@ -2808,7 +2811,10 @@ function saveUiState(){
     var ov = !$('mapView').classList.contains('hidden') ? 'map' : (!$('statsView').classList.contains('hidden') ? 'stats' : null);
     localStorage.setItem(UI_CACHE_KEY, JSON.stringify({
       ts: Date.now(), type: state.type, view: state.view, group: state.group,
-      brand: state.brand, mapCe: state.mapCe, overlay: ov
+      brand: state.brand, mapCe: state.mapCe, overlay: ov,
+      mapLat: lastMapFocus ? lastMapFocus.lat : null,
+      mapLng: lastMapFocus ? lastMapFocus.lng : null,
+      mapName: lastMapFocus ? lastMapFocus.name : null
     }));
   } catch (e) {}
 }
