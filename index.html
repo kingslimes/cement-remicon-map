@@ -1506,20 +1506,33 @@ function searchDistAddr(){
   var q = (inp ? inp.value : '').trim();
   if (!q) return;
   if (btn){ btn.disabled = true; btn.textContent = '찾는 중…'; }
+  var done = function(lat, lng, label){
+    if (map && window.naver) map.panTo(new naver.maps.LatLng(lat, lng));
+    setDistPoint(lat, lng, label);
+  };
+  var fail = function(){
+    alert('주소를 찾지 못했어요. 시·군·구와 도로명/동 이름을 조금 더 구체적으로 입력해 주세요.');
+    if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; }
+  };
   fetch(NAVER_API_BASE + '?action=geocode&query=' + encodeURIComponent(q))
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if (d && d.ok && d.lat && d.lng){
-        if (map && window.naver) map.panTo(new naver.maps.LatLng(d.lat, d.lng));
-        setDistPoint(d.lat, d.lng, d.address || q);
-      } else {
-        alert('주소를 찾지 못했어요. 시·군·구와 도로명/동 이름을 조금 더 구체적으로 입력해 주세요.');
-        if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; }
-      }
+      if (d && d.ok && d.lat && d.lng){ done(d.lat, d.lng, d.address || q); return; }
+      return fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=' + encodeURIComponent(q))
+        .then(function(r){ return r.json(); })
+        .then(function(arr){
+          if (arr && arr.length) done(+arr[0].lat, +arr[0].lon, q);
+          else fail();
+        });
     })
     .catch(function(){
-      alert('주소 검색 중 오류가 발생했어요.');
-      if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; }
+      fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=' + encodeURIComponent(q))
+        .then(function(r){ return r.json(); })
+        .then(function(arr){
+          if (arr && arr.length) done(+arr[0].lat, +arr[0].lon, q);
+          else fail();
+        })
+        .catch(function(){ alert('주소 검색 중 오류가 발생했어요.'); if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; } });
     });
 }
 function resetDist(){
