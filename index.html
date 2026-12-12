@@ -1030,7 +1030,6 @@ function cardOf(x, t){
                : '<span class="site-tel dim">전화번호 없음</span>')+
         '<div class="sacts">'+
           '<button type="button" class="sact solid js-map" data-lat="'+x.lat+'" data-lng="'+x.lng+'" data-n="'+esc(x.n)+'">📍 지도</button>'+
-          '<a class="sact" href="'+gmap(x.n+(x.pl?' '+x.pl:''),x.a,x.lat,x.lng)+'" data-nmap="'+gmapApp(x.n+(x.pl?' '+x.pl:''),x.a,x.lat,x.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">네이버 지도로 보기</a>'+
         '</div>'+
       '</div></article>';
   }
@@ -1046,7 +1045,6 @@ function cardOf(x, t){
       '<div class="site-foot"><span class="site-tel dim">'+esc(x.g)+'</span>'+
         '<div class="sacts">'+
           '<button type="button" class="sact solid js-map" data-lat="'+x.lat+'" data-lng="'+x.lng+'" data-n="'+esc(x.co+' '+x.pl)+'">📍 지도</button>'+
-          '<a class="sact" href="'+gmap(x.co+' '+x.pl+'공장',x.a,x.lat,x.lng)+'" data-nmap="'+gmapApp(x.co+' '+x.pl+'공장',x.a,x.lat,x.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">네이버 지도로 보기</a>'+
         '</div>'+
       '</div></article>';
   }
@@ -1059,7 +1057,6 @@ function cardOf(x, t){
     '<div class="site-foot"><span class="site-tel dim">'+esc(x.g)+'</span>'+
       '<div class="sacts">'+
         '<button type="button" class="sact solid js-map" data-lat="'+x.lat+'" data-lng="'+x.lng+'" data-n="'+esc(x.n+' 유통기지')+'">📍 지도</button>'+
-        '<a class="sact" href="'+gmap('시멘트 유통기지 '+x.n,x.anchor,x.lat,x.lng)+'" data-nmap="'+gmapApp('시멘트 유통기지 '+x.n,x.anchor,x.lat,x.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">네이버 지도로 보기</a>'+
       '</div>'+
     '</div></article>';
 }
