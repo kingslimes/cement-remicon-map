@@ -401,9 +401,9 @@ table.sTable td .down{color:#b3261e;font-weight:800}
 .mk-fac svg,.mk-silo svg{display:block;filter:drop-shadow(0 1px 2.5px rgba(0,0,0,.45))}
 .mk-rmx{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .mk-rmx svg{display:block;filter:drop-shadow(0 1px 1.8px rgba(0,0,0,.45))}
-/* 전국 뷰에서는 아이콘을 작게 그려 지도가 묻히지 않게 한다(클릭 영역은 그대로 26×23) */
-#map.zs1 .mk-rmx svg{width:13px;height:10px}
-#map.zs2 .mk-rmx svg{width:17px;height:13px}
+/* 전국 뷰에서는 아이콘을 작게 그려 지도가 묻히지 않게 한다 */
+#map.zs1 .mk-rmx svg{width:8px;height:8px}
+#map.zs2 .mk-rmx svg{width:10px;height:10px}
 /* 리스트에서 📍 지도로 들어온 공장 위에 띄우는 역삼각형(▼) 커서 */
 .mk-cur{pointer-events:none}
 .mk-cur .cur{display:block;transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:curBob 1.15s ease-in-out infinite}
@@ -1275,7 +1275,7 @@ function svgMixer(c, w, h){
     '<line x1="16.5" y1="7" x2="16.5" y2="15.5" stroke="#fff" stroke-width="1" opacity=".85"/>'+
   '</svg>';
 }
-var SVG_MIXER = svgMixer(RMX_COLOR, 20, 20);
+var SVG_MIXER = svgMixer(RMX_COLOR, 11, 11);
 
 var NAVER_API_BASE = 'https://script.google.com/macros/s/AKfycbwTixnpYNFAdOqXU5m5dJ5lF9UXZKA0GvKNTfKEAm9Cx0akL5AyqWzg5YhOf3Ucltm6/exec';
 var mapMarkers = [], openInfoWin = null;
@@ -1312,7 +1312,7 @@ function makeNaverMarker(x, t, html, w, h, ax, ay, zIdx){
   return m;
 }
 function mixerMarker(x){
-  return makeNaverMarker(x, 'rm', '<div class="mk-rmx">'+SVG_MIXER+'</div>', 24, 24, 12, 22, 300);
+  return makeNaverMarker(x, 'rm', '<div class="mk-rmx">'+SVG_MIXER+'</div>', 16, 16, 8, 15, 300);
 }
 function factoryMarker(x){
   return makeNaverMarker(x, 'ce', '<div class="mk-fac">'+svgFac(ceColorOf(x.co))+'</div>', 28, 26, 14, 24, 1400);
