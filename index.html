@@ -120,7 +120,7 @@ body.locked{overflow:hidden}
 .kpi-cell:first-child{border-left:0}
 .kpi-cell .n{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi-cell .l{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:-.005em}
-.kpi-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px 12px 12px;background:var(--soft);border-top:1px solid var(--line2)}
+.kpi-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--soft)}
 .kpi-foot button{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
   border-radius:11px;border:1px solid var(--line);background:var(--card);
@@ -886,32 +886,7 @@ function renderTypes(){
   });
 }
 function renderKpi(){
-  var t = state.type, arr = itemsOf(t), cells = '';
-  var ly = latestYear();
-  if (t==='rm'){
-    var totShip = rmShipOf(null);
-    cells = '<div class="kpi-cell"><div class="n">'+man(totShip)+'</div><div class="l">'+ly+'년 전국 출하 만㎥</div></div>'+
-            '<div class="kpi-cell"><div class="n">'+nf(arr.length)+'</div><div class="l">공장 수</div></div>'+
-            '<div class="kpi-cell"><div class="n">'+nf(distinctCompanies(arr).length)+'</div><div class="l">회사 수</div></div>';
-  } else if (t==='ce'){
-    var cy = findY(YS, ly);
-    var cs = CS.filter(function(o){ return o.y===ly; });
-    var opc = cs.reduce(function(a,b){ return a + (b.opc||0); }, 0);
-    var scc = cs.reduce(function(a,b){ return a + (b.sc||0); }, 0);
-    cells = '<div class="kpi-cell"><div class="n">'+man(cy?cy.dom*1000:null)+'</div><div class="l">'+ly+'년 내수 합계 만톤</div></div>'+
-            '<div class="kpi-cell"><div class="n">'+man(opc)+'</div><div class="l">OPC 만톤</div></div>'+
-            '<div class="kpi-cell"><div class="n">'+man(scc)+'</div><div class="l">SC 만톤</div></div>';
-  } else {
-    var cos = {};
-    arr.forEach(function(x){ String(x.co||'').split('·').forEach(function(c){ if (c) cos[c]=1; }); });
-    cells = '<div class="kpi-cell"><div class="n">'+nf(sum(arr,'cap'))+'</div><div class="l">저장능력 톤</div></div>'+
-            '<div class="kpi-cell"><div class="n">'+nf(sum(arr,'silo'))+'</div><div class="l">사일로 기</div></div>'+
-            '<div class="kpi-cell"><div class="n">'+nf(Object.keys(cos).length)+'</div><div class="l">소속 회사</div></div>';
-  }
   $('hKpi').innerHTML =
-    '<div class="kpi-hd"><div class="lab">'+TYPE_NAME[t]+(t==='tm'?'':(' · '+ly+'년 '+(t==='ce'?'내수':'출하')+' 기준'))+'</div>'+
-      '<div class="tot"><b>'+nf(arr.length)+'</b>곳</div></div>'+
-    '<div class="kpi-grid">'+cells+'</div>'+
     '<div class="kpi-foot">'+
       '<button type="button" class="acc" id="kMapBtn">🗺️ 전국 지도 보기</button>'+
       '<button type="button" id="kStatsBtn">📊 연도별 통계</button>'+
