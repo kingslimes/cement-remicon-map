@@ -569,8 +569,6 @@ footer b{color:var(--ink2);font-weight:700}
 
   <!-- ===== 홈 화면 ===== -->
   <section id="vHome" class="view hidden">
-    <div class="kpi" id="hKpi"></div>
-
     <div class="searchbox">
       <span class="mag">⌕</span>
       <input id="qHome" type="search" placeholder="회사명 · 주소로 찾기" autocomplete="off">
@@ -885,15 +883,6 @@ function renderTypes(){
     b.querySelector('.cnt').textContent = nf(itemsOf(t).length);
   });
 }
-function renderKpi(){
-  $('hKpi').innerHTML =
-    '<div class="kpi-foot">'+
-      '<button type="button" class="acc" id="kMapBtn">🗺️ 전국 지도 보기</button>'+
-      '<button type="button" id="kStatsBtn">📊 연도별 통계</button>'+
-    '</div>';
-  $('kMapBtn').onclick = function(){ openMap(); };
-  $('kStatsBtn').onclick = openStats;
-}
 function renderChips(){
   /* 시멘트 공장 — 목록에서 회사 chips로 회사를 바꿔 본다(홈은 회사 줄이 그 역할) */
   if (state.type==='ce'){
@@ -996,7 +985,7 @@ function showHome(){
 function renderHomeView(){
   resetInputs();
   renderTypes();
-  renderKpi(); renderChips(); renderHomeRegions(); renderNote();
+  renderChips(); renderHomeRegions(); renderNote();
   syncHd();
 }
 function goHome(){
