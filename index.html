@@ -388,17 +388,18 @@ table.sTable td .down{color:#b3261e;font-weight:800}
 .mapbar .x{font-size:18px;line-height:1;padding:2px 6px;color:#cfdde9}
 #map{flex:1 1 auto;min-height:0}
 .legend{
-  position:absolute;left:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:500;
-  background:rgba(255,255,255,.95);border-radius:11px;padding:8px 10px;font-size:10.5px;color:#2b3a47;
-  box-shadow:0 4px 16px rgba(0,0,0,.16);display:flex;flex-direction:column;gap:4px;max-width:64vw;
+  position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:500;
+  background:rgba(255,255,255,.95);border-radius:11px;padding:5px 7px;font-size:9.5px;color:#2b3a47;
+  box-shadow:0 4px 16px rgba(0,0,0,.16);display:grid;grid-template-columns:repeat(4, minmax(0, auto));justify-content:space-between;align-items:center;gap:3px 4px;
 }
-.legend .li{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.legend .li.ce,.legend .li.rmx{cursor:pointer;padding:2px 5px;border-radius:6px;transition:background .15s}
+.legend .li{display:flex;align-items:center;gap:2.5px;white-space:nowrap;min-width:0}
+.legend .li span{overflow:hidden;text-overflow:ellipsis}
+.legend .li.ce,.legend .li.rmx{cursor:pointer;padding:2px 3px;border-radius:6px;transition:background .15s}
 .legend .li.ce.on,.legend .li.rmx.on{background:#e6f0fa;color:#0f3d63;font-weight:800}
 .legend .li .ct{font-weight:800;color:#5b7183}
 .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px}
-.legend i.ic{width:15px;height:15px;flex:0 0 15px;border-radius:0;background:none;display:inline-flex;align-items:center;justify-content:center}
-.legend i.ic svg{width:15px;height:15px;display:block}
+.legend i.ic{width:11px;height:11px;flex:0 0 11px;border-radius:0;background:none;display:inline-flex;align-items:center;justify-content:center}
+.legend i.ic svg{width:11px;height:11px;display:block}
 /* 지도 위 시멘트 공장 · 유통기지 · 레미콘 아이콘 */
 .mk-fac svg,.mk-silo svg{display:block;filter:drop-shadow(0 1px 2.5px rgba(0,0,0,.45))}
 .mk-rmx{display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -414,8 +415,8 @@ table.sTable td .down{color:#b3261e;font-weight:800}
 .legend i.sq{border-radius:2px;background:var(--cement)}
 .legend i.tr{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--terminal);border-radius:0;background:none}
 .mapnote{
-  position:absolute;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:500;
-  background:rgba(255,255,255,.92);border-radius:10px;padding:6px 9px;font-size:10px;color:#5b6a76;
+  position:absolute;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:500;
+  background:rgba(255,255,255,.92);border-radius:10px;padding:5px 8px;font-size:9.5px;color:#5b6a76;
   box-shadow:0 3px 12px rgba(0,0,0,.12);
 }
 .pop{font-family:inherit;min-width:196px;max-width:250px}
@@ -1736,16 +1737,15 @@ function renderMapChips(type, cur){
 function renderLegend(type){
   var el = $('legend');
   var rows = ceGroups().map(function(g){
-    var nTm = TM.filter(function(t){ return tmInCeGroup(t, g.key); }).length;
     var on = state.mapCe === g.key ? ' on' : '';
+    var shortName = g.key === '한일시멘트' ? '한일시멘트·현대' : g.name;
     return '<div class="li ce'+on+'" data-ce="'+esc(g.key)+'" role="button" tabindex="0">'+
       '<i class="ic">'+svgFac(ceColorOf(g.key))+'</i><i class="ic">'+svgSilo(ceColorOf(g.key))+'</i>'+
-      '<span>'+esc(g.name)+' <b class="ct">공장 '+g.plants.length+' · 물류기지 '+nTm+'</b></span></div>';
+      '<span>'+esc(shortName)+'</span></div>';
   }).join('');
   var rmxOn = state.mapRmx ? ' on' : '';
   el.innerHTML = rows +
-    '<div class="li rmx'+rmxOn+'" role="button" tabindex="0"><i class="ic">'+svgMixer(RMX_COLOR, 15, 15)+'</i>레미콘 공장'+(type!=='rm' ? ' <b class="ct">'+(state.mapRmx?'표시 중':'눌러서 보기')+'</b>' : '')+'</div>'+
-    '<div class="li dim">💡 회사·레미콘을 탭하면 켜고 끌 수 있습니다</div>';
+    '<div class="li rmx'+rmxOn+'" role="button" tabindex="0"><i class="ic">'+svgMixer(RMX_COLOR, 11, 11)+'</i><span>레미콘 공장</span></div>';
   el.querySelectorAll('.ce').forEach(function(d){
     var c = d.getAttribute('data-ce');
     d.onclick = function(){
