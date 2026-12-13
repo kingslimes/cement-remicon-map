@@ -16,6 +16,7 @@
 <!-- V3.5 · 2026-12-13 · 지역별 양회사 점유율 카드에서 상단 요약 2칸(지역 내수 합계·7개사 합계) 제거, 지역 칩→회사별 막대 순서로 -->
 <!-- V3.6 · 2026-12-13 · 전체 추이에서 `레미콘·시멘트 나란히`와 겹치는 `시멘트 내수 추이` 카드 제거(핵심 요약의 ce10은 유지) -->
 <!-- V3.7 · 2026-12-13 · 전체 추이 카드 순서 조정: `레미콘 출하 추이`·`레미콘 권역별 출하 비교`를 시멘트 카드 4종 아래(한눈에 바로 위)로 이동 -->
+<!-- V3.8 · 2026-12-13 · 전체 추이 비교를 시멘트 우선으로: 핵심 요약 KPI(시멘트 왼쪽·레미콘 오른쪽), `레미콘·시멘트 나란히`→`시멘트·레미콘 나란히`(표 열·요약 문구·사유 박스 포함), 한눈에 줄 순서 -->
 <!-- 아이콘 · 2026-12-11 · 새 파란 카드 아이콘(지도+공장+핀). 바깥 흰 여백은 투명 처리 -->
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="shortcut icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
@@ -2211,34 +2212,34 @@ function trendHtml(){
     var chgC = ce10[0].dom ? (ceL.dom-ce10[0].dom)/ce10[0].dom*100 : null;
     html += stCard('핵심 요약', w10+'~'+ly+' · 최근 10년',
       '<div class="kpigrid">'+
-        kpiBox('레미콘', rmL.y+'년 출하 · 만㎥', man(rmL.total), '만㎥', gR, [
-          ['최고', man(rmMax.total), rmMax.y],
-          ['최저', man(rmMin.total), rmMin.y],
-          ['변화', (chgR>=0?'+':'')+pct1(chgR)+'%', '10년간']
-        ])+
         kpiBox('시멘트', ceL.y+'년 내수 · 천톤', nf(ceL.dom), '천톤', gC, [
           ['최고', nf(ceMax.dom), ceMax.y],
           ['최저', nf(ceMin.dom), ceMin.y],
           ['변화', (chgC>=0?'+':'')+pct1(chgC)+'%', '10년간']
         ])+
+        kpiBox('레미콘', rmL.y+'년 출하 · 만㎥', man(rmL.total), '만㎥', gR, [
+          ['최고', man(rmMax.total), rmMax.y],
+          ['최저', man(rmMin.total), rmMin.y],
+          ['변화', (chgR>=0?'+':'')+pct1(chgR)+'%', '10년간']
+        ])+
       '</div>'+
-      '<div class="src">레미콘은 전국 출하량(협회 연보), 시멘트는 내수(국내출하, 수출 제외) 기준입니다. 10년 변화는 '+(w10)+'년 대비 '+ly+'년입니다.</div>');
+      '<div class="src">시멘트는 내수(국내출하, 수출 제외), 레미콘은 전국 출하량(협회 연보) 기준입니다. 10년 변화는 '+(w10)+'년 대비 '+ly+'년입니다.</div>');
   }
 
   /* 2) 두 시장 나란히 — 최근 10년(2016~) 같은 연도 축 */
   var cmpYears = [];
   for (var i=0;i<10;i++) cmpYears.push(ly-i);
-  html += stCard('레미콘·시멘트 나란히', '최근 10년 · '+cmpYears[cmpYears.length-1]+'~'+cmpYears[0]+' · 증감률 비교',
-    sTable(['연도','레미콘 출하(만㎥)','증감','시멘트 내수(천톤)','증감'], cmpYears.map(function(y){
+  html += stCard('시멘트·레미콘 나란히', '최근 10년 · '+cmpYears[cmpYears.length-1]+'~'+cmpYears[0]+' · 증감률 비교',
+    sTable(['연도','시멘트 내수(천톤)','증감','레미콘 출하(만㎥)','증감'], cmpYears.map(function(y){
       var r = findY(YR,y), c = findY(YS,y);
       var gr = r && r.total!=null ? (r.growth!=null ? r.growth : yoy(r.total,(findY(YR,y-1)||{}).total)) : null;
       var gc = c && c.dom!=null ? yoy(c.dom,(findY(YS,y-1)||{}).dom) : null;
-      return [y, r&&r.total!=null?man(r.total):'—', yoyPill(gr), c&&c.dom!=null?nf(c.dom):'—', yoyPill(gc)];
+      return [y, c&&c.dom!=null?nf(c.dom):'—', yoyPill(gc), r&&r.total!=null?man(r.total):'—', yoyPill(gr)];
     }), 'compact')+
     '<div class="insight">'+(function(){
       var gl = (findY(YR,ly)||{}).growth, gc2 = yoy((findY(YS,ly)||{}).dom, (findY(YS,ly-1)||{}).dom);
       var msg = (gl!=null && gc2!=null)
-        ? ('레미콘 '+fmtPct(gl)+' · 시멘트 '+fmtPct(gc2)+' — 두 시장이 같은 방향으로 움직였는지 한눈에 봅니다.')
+        ? ('시멘트 '+fmtPct(gc2)+' · 레미콘 '+fmtPct(gl)+' — 두 시장이 같은 방향으로 움직였는지 한눈에 봅니다.')
         : '두 시장의 연도별 증감률을 나란히 비교합니다.';
       return msg + ' <button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button>';
     })()+'</div>'+cmpWhyBoxHtml(cmpYears));
@@ -2351,10 +2352,10 @@ function trendHtml(){
   /* 9) 자료 범위 */
   html += stCard('한눈에', '자료 범위와 등록 현황',
     miniTable([
-      ['레미콘 연도 범위', (firstY||'—')+' ~ '+ly+' ('+yrAsc.length+'개 연도)'],
       ['시멘트 연도 범위', (ysAsc.length?ysAsc[0].y+' ~ '+ysAsc[ysAsc.length-1].y+' ('+ysAsc.length+'개 연도)':'—')],
+      ['레미콘 연도 범위', (firstY||'—')+' ~ '+ly+' ('+yrAsc.length+'개 연도)'],
       ['시멘트 품종 구분', (CS.length?CS[0].y+' · OPC/SC':'—')],
-      ['본 지도 등록(현재)', '레미콘 '+nf(RM.length)+' · 시멘트 '+nf(CE.length)+' · 유통기지 '+nf(TM.length)+'곳']
+      ['본 지도 등록(현재)', '시멘트 '+nf(CE.length)+' · 유통기지 '+nf(TM.length)+'곳 · 레미콘 '+nf(RM.length)]
     ])+srcAll);
   return html;
 }
@@ -2394,7 +2395,7 @@ function chartSVG(series, opt){
     return '<span><i style="background:'+s.color+'"></i>'+esc(s.name)+'</span>'; }).join('')+'</div>' : '';
   return '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+g+p+'</svg>'+legend+'</div>';
 }
-/* 레미콘·시멘트 나란히 표 '사유' — 두 시장 증감 차이·역행 배경 */
+/* 시멘트·레미콘 나란히 표 '사유' — 두 시장 증감 차이·역행 배경 */
 function cmpWhyBoxHtml(cmpYears){
   var yOld = cmpYears[cmpYears.length-1], yNew = cmpYears[0];
   var rOld = findY(YR,yOld), rNew = findY(YR,yNew), cOld = findY(YS,yOld), cNew = findY(YS,yNew);
@@ -2406,16 +2407,16 @@ function cmpWhyBoxHtml(cmpYears){
     var r = findY(YR,y), c = findY(YS,y);
     var gr = r&&r.total!=null ? (r.growth!=null ? r.growth : yoy(r.total,(findY(YR,y-1)||{}).total)) : null;
     var gc = c&&c.dom!=null ? yoy(c.dom,(findY(YS,y-1)||{}).dom) : null;
-    if (gr!=null && gc!=null && ((gr<0 && gc>0) || (gr>0 && gc<0))) oppYears.push(y+'년(레미콘 '+pc(gr)+' / 시멘트 '+pc(gc)+')');
+    if (gr!=null && gc!=null && ((gr<0 && gc>0) || (gr>0 && gc<0))) oppYears.push(y+'년(시멘트 '+pc(gc)+' / 레미콘 '+pc(gr)+')');
   });
-  var summary = yOld+'→'+yNew+'년 기준 레미콘 출하 <b class="'+((rChg!=null&&rChg<0)?'vdown':'vup')+'">'+pc(rChg)+'</b>, 시멘트 내수 <b class="'+((cChg!=null&&cChg<0)?'vdown':'vup')+'">'+pc(cChg)+'</b>'
+  var summary = yOld+'→'+yNew+'년 기준 시멘트 내수 <b class="'+((cChg!=null&&cChg<0)?'vdown':'vup')+'">'+pc(cChg)+'</b>, 레미콘 출하 <b class="'+((rChg!=null&&rChg<0)?'vdown':'vup')+'">'+pc(rChg)+'</b>'
     + (oppYears.length ? ' · 특히 '+oppYears.join(', ')+'처럼 두 지표가 반대로 움직이거나 감소 폭 차이가 나는 해가 있습니다.' : '입니다.');
   return '<div class="whyBox hidden">'+
     '<div class="wb" style="margin-top:0;padding-top:0;border-top:0"><b>두 시장 증감 차이·역행 이유</b> · '+summary+'</div>'+
-    '<div class="wr"><span class="tag cause">집계 범위</span><b>회원사 출하 vs 전체 내수</b>'+
-      '<div class="wx">레미콘 통계는 협회 <b>회원사 출하량만</b> 잡히고 비회원사·대형 현장 B/P 물량은 빠집니다. 반면 시멘트 내수는 비회원사·현장 B/P·2차제품(PC·파일·블록)·드라이모르타르(레미탈)까지 모두 포함됩니다.</div></div>'+
-    '<div class="wr"><span class="tag cause">수요처 시차</span><b>착공(골조) vs 토목·마감 물량</b>'+
-      '<div class="wx">주택·건축 착공이 줄어 레미콘(기초·골조)이 먼저 꺾여도, 반도체·인프라 대형 토목 현장 B/P와 마감용 몰탈·2차제품 수요가 시차를 두고 시멘트 내수를 버텨 줄 수 있습니다.</div></div>'+
+    '<div class="wr"><span class="tag cause">집계 범위</span><b>전체 내수 vs 회원사 출하</b>'+
+      '<div class="wx">시멘트 내수는 비회원사·현장 B/P·2차제품(PC·파일·블록)·드라이모르타르(레미탈)까지 모두 포함됩니다. 반면 레미콘 통계는 협회 <b>회원사 출하량만</b> 잡히고 비회원사·대형 현장 B/P 물량은 빠집니다.</div></div>'+
+    '<div class="wr"><span class="tag cause">수요처 시차</span><b>토목·마감 물량 vs 착공(골조)</b>'+
+      '<div class="wx">시멘트 내수는 반도체·인프라 대형 토목 현장 B/P와 마감용 몰탈·2차제품 수요가 시차를 두고 버텨 줄 수 있지만, 주택·건축 착공이 줄면 레미콘(기초·골조)은 먼저 꺾입니다.</div></div>'+
     '<div class="wr"><span class="tag cause">고강도 배합</span><b>㎥당 단위 시멘트량 증가</b>'+
       '<div class="wx">레미콘 출하 부피(㎥)가 줄더라도 24~30MPa 이상 고강도 규격 비중이 올라가면 1㎥당 들어가는 시멘트량이 늘어, 시멘트 감소 폭이 레미콘보다 작거나 역행할 수 있습니다.</div></div>'+
     '<div class="wn">※ '+yOld+'→'+yNew+' 수치는 한국레미콘공업협회·한국시멘트협회 연보 통계를 기준으로 계산했습니다.</div>'+
