@@ -12,6 +12,7 @@
 <!-- V3.1 · 2026-12-13 · 연도별 실적에 양회사 점유율 추가: 2025 지역별(10개 지역) + 2016~2025 전국 추이 · 내수 기준 7개사(한일·한일현대·삼표·아세아·쌍용·한라·성신), 분모는 전체 내수 합계 -->
 <!-- V3.2 · 2026-12-13 · 점유율에 한일+현대(합산) 참고 행·줄 추가(한일현대 바로 아래), 전국 추이 선그래프를 연도별 누적 막대(색 범례)로 교체 -->
 <!-- V3.3 · 2026-12-13 · 지역별 양회사 점유율 카드를 2025 연도 탭에서 전체 추이(전국 점유율 추이 바로 아래)로 이동 -->
+<!-- V3.4 · 2026-12-13 · 전국 점유율 추이 카드에서 누적 막대그래프·색 범례를 제거, 점유율 % / 물량(만톤) 토글과 표만 유지 -->
 <!-- 아이콘 · 2026-12-11 · 새 파란 카드 아이콘(지도+공장+핀). 바깥 흰 여백은 투명 처리 -->
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="shortcut icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
@@ -2733,54 +2734,6 @@ function ceRegShareCard(){
   return stCard('지역별 양회사 점유율', '2025 · 10개 지역 · 내수 기준',
     '<div id="ceRegShareBody">'+ceRegShareBody()+'</div>');
 }
-/* 연도별 누적 막대 — 7개사 + 기타(미표시사) = 연도별 전체 내수(참고용 회색 꼭대기) */
-function ceShareStackChart(isPct){
-  var W = 360, H = 184, L = 36, R = 6, T = 12, B = 20;
-  var pw = W - L - R, ph = H - T - B;
-  var yrs = CE_SHARE_YEARS, n = yrs.length, slot = pw/n, bw = Math.min(24, slot*0.64);
-  var cols = CE_SHARE_CO.map(function(c){ return {name:c.name, color:c.color, q:CE_SHARE_QTY[c.k]}; });
-  var total = CE_SHARE_TOT;
-  var used = yrs.map(function(y, i){ return cols.reduce(function(s, c){ return s + c.q[i]; }, 0); });
-  var yMax;
-  if (isPct){
-    yMax = 100;
-  } else {
-    var peak = Math.max.apply(null, total.concat([1]))/10000;   /* 만톤 */
-    var mag = Math.pow(10, Math.floor(Math.log10(peak))), k = peak/mag;
-    yMax = (k<=1?1:k<=1.2?1.2:k<=1.5?1.5:k<=2?2:k<=2.5?2.5:k<=3?3:k<=4?4:k<=5?5:k<=6?6:k<=8?8:10)*mag;
-  }
-  var yOf = function(v){ return T + (1 - v/yMax)*ph; };
-  var fmtY = isPct ? function(v){ return Math.round(v)+'%'; } : function(v){ return nf(Math.round(v)); };
-  var g = '';
-  [0, 0.5, 1].forEach(function(f){
-    var v = yMax*f, yy = yOf(v);
-    g += '<line x1="'+L+'" y1="'+yy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+yy.toFixed(1)+'" stroke="#e7eef4" stroke-width="1"/>'+
-         '<text x="'+(L-4)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="8" fill="#8b98a4">'+fmtY(v)+'</text>';
-  });
-  var b = '';
-  yrs.forEach(function(y, i){
-    var x = L + slot*i + (slot-bw)/2, base = 0;
-    var segs = cols.map(function(c){
-      return {name:c.name, color:c.color, v:(isPct ? (total[i] ? c.q[i]/total[i]*100 : 0) : c.q[i]/10000)};
-    });
-    var rest = Math.max(0, total[i] - used[i]);
-    segs.push({name:'기타(미표시사)', color:'#dbe4ec', v:(isPct ? (total[i] ? rest/total[i]*100 : 0) : rest/10000)});
-    segs.forEach(function(s){
-      if (!(s.v > 0)) return;
-      var yTop = yOf(base + s.v), h = Math.max(0.8, (s.v/yMax)*ph);
-      b += '<rect x="'+x.toFixed(1)+'" y="'+yTop.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+s.color+'">'+
-           '<title>'+y+' '+esc(s.name)+' · '+(isPct ? pct1(s.v)+'%' : nf(Math.round(s.v))+'만톤')+'</title></rect>';
-      base += s.v;
-    });
-    b += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="7.6" fill="#8b98a4">'+y+'</text>';
-  });
-  var legend = '<div class="clegend">'+cols.map(function(c){
-      return '<span><i style="background:'+c.color+'"></i>'+esc(c.name)+'</span>';
-    }).join('')+'<span><i style="background:#dbe4ec"></i>기타(미표시사)</span></div>';
-  var cap = '<div class="clegend" style="margin-top:3px;font-size:9.5px">'+
-    (isPct ? '연도별 막대 합계 = 100% (전체 내수) · 회색은 한국C&amp;T·대한 등 7개사 외 물량' : '단위 만톤 · 막대 합계 = 연도별 전체 내수 · 회색은 7개사 외 물량')+'</div>';
-  return '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="연도별 양회사 '+(isPct?'점유율':'내수 물량')+' 누적 막대">'+g+b+'</svg>'+legend+cap+'</div>';
-}
 function ceCompanyShareBody(){
   var n = CE_SHARE_YEARS.length, last = n-1, y0 = CE_SHARE_YEARS[0], y1 = CE_SHARE_YEARS[last];
   var isPct = (ceShareMode === 'pct');
@@ -2812,7 +2765,6 @@ function ceCompanyShareBody(){
   var tg = (CE_SHARE_TOT[last]-CE_SHARE_TOT[0])/CE_SHARE_TOT[0]*100;
   totRow.push('<span class="'+(tg>=0?'up':'down')+'">'+(tg>=0?'+':'')+tg.toFixed(1)+'%</span>');
   rows.push(totRow); rowAttrs.push('');
-  var chart = ceShareStackChart(isPct);
   var dl = CE_SHARE_CO.map(function(c){
     return {c:c, d: ceSharePct(c.k, last) - ceSharePct(c.k, 0), p25: ceSharePct(c.k, last)};
   }).sort(function(a,b){ return b.d - a.d; });
@@ -2822,11 +2774,9 @@ function ceCompanyShareBody(){
     '<b>'+esc(down.c.name)+'</b> '+ceSharePct(down.c.k,0).toFixed(1)+'% → '+ceSharePct(down.c.k,last).toFixed(1)+'% ('+(down.d>=0?'+':'')+down.d.toFixed(1)+'%p)로 가장 크게 내렸습니다. '+
     y1+'년 순위는 <b>'+esc(rank[0].c.name)+'</b> '+pct1(rank[0].p)+'% · <b>'+esc(rank[1].c.name)+'</b> '+pct1(rank[1].p)+'% · <b>'+esc(rank[2].c.name)+'</b> '+pct1(rank[2].p)+'% 순입니다.</div>';
   return sw +
-    '<div class="stH" style="margin:2px 0 2px"><h2 style="font-size:12.5px">'+(isPct?'연도별 점유율':'연도별 내수 물량')+' 누적 막대</h2><span>'+y0+'~'+y1+(isPct?' · 100% 기준':' · 만톤')+'</span></div>'+
-    chart +
-    '<div class="stH" style="margin:14px 0 6px"><h2 style="font-size:12.5px">연도별 '+(isPct?'점유율(%)':'내수 물량(만톤)')+' 표</h2><span>'+y0+'~'+y1+' · 표는 옆으로 밀어서</span></div>'+
+    '<div class="stH" style="margin:2px 0 6px"><h2 style="font-size:12.5px">연도별 '+(isPct?'점유율(%)':'내수 물량(만톤)')+' 표</h2><span>'+y0+'~'+y1+' · 표는 옆으로 밀어서</span></div>'+
     sTable(head, rows, 'compact', rowAttrs) + ins +
-    '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」 <b>연도별, 회사별, 품종별 내수</b>(p.175) · <b>수요별 내수</b>(p.176)의 계 값(단위 톤, 10개년 모두 회사 합계 = 계 검산 완료). <b>점유율(%)의 분모는 연도별 전체 내수 합계</b>이고, 표시는 한일·한일현대·삼표·아세아·쌍용·한라·성신 7개사만입니다(한국C&amp;T·대한·기타는 분모에 포함, 표에서 제외). 2025년 11월 한일현대가 한일시멘트로 합병되어 2025년 한일 값에 11~12월 한일현대 물량이 포함됩니다. <b>한일+현대(합산)</b> 행은 한일과 한일현대를 더한 참고 값이며(중복 없음), 그래프는 7개사 그대로입니다.</div>';
+    '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」 <b>연도별, 회사별, 품종별 내수</b>(p.175) · <b>수요별 내수</b>(p.176)의 계 값(단위 톤, 10개년 모두 회사 합계 = 계 검산 완료). <b>점유율(%)의 분모는 연도별 전체 내수 합계</b>이고, 표시는 한일·한일현대·삼표·아세아·쌍용·한라·성신 7개사만입니다(한국C&amp;T·대한·기타는 분모에 포함, 표에서 제외). 2025년 11월 한일현대가 한일시멘트로 합병되어 2025년 한일 값에 11~12월 한일현대 물량이 포함됩니다. <b>한일+현대(합산)</b> 행은 한일과 한일현대를 더한 참고 값이며(중복 없음), 표는 7개사 그대로입니다.</div>';
 }
 function ceCompanyShareCard(){
   return stCard('양회사별 전국 점유율 추이', '2016~2025 · 내수 기준 · 7개사',
