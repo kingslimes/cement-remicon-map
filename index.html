@@ -15,6 +15,7 @@
 <!-- V3.4 · 2026-12-13 · 전국 점유율 추이 카드에서 누적 막대그래프·색 범례를 제거, 점유율 % / 물량(만톤) 토글과 표만 유지 -->
 <!-- V3.5 · 2026-12-13 · 지역별 양회사 점유율 카드에서 상단 요약 2칸(지역 내수 합계·7개사 합계) 제거, 지역 칩→회사별 막대 순서로 -->
 <!-- V3.6 · 2026-12-13 · 전체 추이에서 `레미콘·시멘트 나란히`와 겹치는 `시멘트 내수 추이` 카드 제거(핵심 요약의 ce10은 유지) -->
+<!-- V3.7 · 2026-12-13 · 전체 추이 카드 순서 조정: `레미콘 출하 추이`·`레미콘 권역별 출하 비교`를 시멘트 카드 4종 아래(한눈에 바로 위)로 이동 -->
 <!-- 아이콘 · 2026-12-11 · 새 파란 카드 아이콘(지도+공장+핀). 바깥 흰 여백은 투명 처리 -->
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="shortcut icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
@@ -2242,7 +2243,56 @@ function trendHtml(){
       return msg + ' <button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button>';
     })()+'</div>'+cmpWhyBoxHtml(cmpYears));
 
-  /* 3) 레미콘 출하 추이 — 최근 10년 막대 + 전체 흐름 */
+  /* 3) 양회사별 전국 점유율 추이 — 2016~2025 · 7개사 */
+  html += ceCompanyShareCard();
+
+  /* 4) 지역별 양회사 점유율 — 2025 · 10개 지역 */
+  html += ceRegShareCard();
+
+  /* 5) 시멘트 품종 구성 — 2025 내수 OPC·SC */
+  var cs25 = CS.filter(function(o){ return o.y===ly; });
+  var fbody = '';
+  if (cs25.length){
+    var opcSum = cs25.reduce(function(a,b){ return a+(b.opc||0); }, 0);
+    var scSum = cs25.reduce(function(a,b){ return a+(b.sc||0); }, 0);
+    fbody += '<div class="stH" style="margin:2px 0 5px"><h2 style="font-size:12.5px">'+ly+' 내수 품종 구성</h2><span>천톤</span></div>'+
+      shareBar([{name:'OPC(보통포틀랜드)', v:Math.round(opcSum/1000), color:'#17557f'},
+                {name:'SC(슬래그)', v:Math.round(scSum/1000), color:'#7fae8c'}])+
+      '<div class="src">회원사 OPC·SC 내수는 회사 기준입니다(공장별 배분은 협회 미공개).</div>';
+  }
+  html += stCard('시멘트 품종 구성', '2025 내수 · OPC · SC 비중', fbody || '<div class="empty" style="padding:12px 0;font-size:12px">품종 자료가 아직 없습니다.</div>');
+
+  /* 6) 운송수단별 연도별 추이 (물량 · 구성비 · 표) */
+  var trRows = ysAsc.filter(function(o){ return o.truck!=null || o.vessel!=null || o.train!=null; });
+  if (trRows.length){
+    var TRK = ['truck','vessel','train'], TRC = ['#17557f','#3f8ab8','#9dc3d6'], TRN = ['육송(트럭·BCT)','해송(선박)','철도'];
+    var trTot = function(o){ return (o.truck||0)+(o.vessel||0)+(o.train||0); };
+    var trShare = function(o,k){ var t = trTot(o); return t ? (o[k]||0)/t*100 : null; };
+    var tbody = '<div class="stH" style="margin:2px 0 4px"><h2 style="font-size:12.5px">운송수단별 수송량</h2><span>'+trRows[0].y+'~'+trRows[trRows.length-1].y+' · 천톤 누적</span></div>'+
+      stackBarsSVG(trRows, TRK, TRC, {h:186, fmt:function(v){ return Math.round(v/1000)+'k'; }, names:TRN});
+    tbody += '<div class="stH" style="margin:16px 0 4px"><h2 style="font-size:12.5px">구성비 변화</h2><span>연도별 비중 %</span></div>'+
+      stackBarsSVG(trRows, TRK, TRC, {h:150, perc:true, names:TRN});
+    tbody += '<div class="stH" style="margin:16px 0 6px"><h2 style="font-size:12.5px">연도별 수송량</h2><span>천톤</span></div>'+
+      '<div class="tblwrap"><table class="sTable compact"><thead><tr>'+
+      ['연도','육송','해송','철도','합계'].map(function(h){ return '<th>'+h+'</th>'; }).join('')+
+      '</tr></thead><tbody>'+trRows.slice().reverse().map(function(o){
+        return '<tr><td>'+o.y+'</td><td>'+nf(o.truck||0)+'</td><td>'+nf(o.vessel||0)+'</td><td>'+nf(o.train||0)+'</td><td>'+nf(trTot(o))+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+    var t0 = trRows[0], t1 = trRows[trRows.length-1];
+    if (t1 !== t0 && trShare(t0,'train')!=null && trShare(t1,'train')!=null){
+      var rO = trShare(t0,'train'), rN = trShare(t1,'train');
+      tbody += '<div class="insight">철도 비중은 '+t0.y+'년 <b>'+pct1(rO)+'%</b> → '+t1.y+'년 <b>'+pct1(rN)+'%</b> ('+
+        (rN-rO>=0?'+':'')+pct1(rN-rO)+'%p)로 움직였고, '+t1.y+'년은 육송 <b>'+pct1(trShare(t1,'truck'))+'%</b> · 해송 <b>'+
+        pct1(trShare(t1,'vessel'))+'%</b> · 철도 <b>'+pct1(rN)+'%</b>입니다.'+
+        '<button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button></div>'+
+        whyTransHtml(trRows);
+    }
+    tbody += '<div class="src">운송수단별 수송량은 수출 물량이 포함되어 내수('+nf(ceL.dom)+'천톤)보다 큽니다. 화면의 모든 값은 한국시멘트협회 연도별 수급 통계 기준입니다.</div>';
+
+    html += stCard('시멘트 운송수단별 추이', '육상 · 해상 · 철도 · 2016~'+ly, tbody);
+  }
+
+  /* 7) 레미콘 출하 추이 — 최근 10년 막대 + 전체 흐름 */
   var rmRows = rm10.slice().sort(function(a,b){ return b.y-a.y; }).map(function(o){
     return {y:o.y, v:o.total, g:(o.growth!=null?o.growth:yoy(o.total,(findY(YR,o.y-1)||{}).total))};
   });
@@ -2256,7 +2306,7 @@ function trendHtml(){
   html += stCard('레미콘 출하 추이', '한국레미콘공업협회 · '+firstY+'~'+ly,
     rbody+'<div class="src">위 막대는 최근 10년(단위 만㎥)과 전년 대비 증감률입니다. 공장별 출하량은 공개자료에 없어 전국·권역 값만 담았습니다.</div>');
 
-  /* 4) 레미콘 권역별 비교 — 최근 6년 + 점유율 변화 */
+  /* 8) 레미콘 권역별 비교 — 최근 6년 + 점유율 변화 */
   var regYears = [];
   for (var j=0;j<6;j++) regYears.push(ly-j);
   var regRows = regYears.map(function(y){ var r = findY(YR,y); return r ? {y:y, rows:regRow(r), total:r.total} : null; }).filter(Boolean);
@@ -2298,56 +2348,7 @@ function trendHtml(){
       '<div class="src">앱의 9개 권역 기준으로 협회 12개 권역을 묶었습니다(대구·경북, 부산·울산·경남 등). 권역별 출하량은 2000년부터 공개됩니다. 표가 화면보다 길면 옆으로 밀어서 볼 수 있습니다.</div>');
   }
 
-  /* 5) 양회사별 전국 점유율 추이 — 2016~2025 · 7개사 */
-  html += ceCompanyShareCard();
-
-  /* 5-1) 지역별 양회사 점유율 — 2025 · 10개 지역 */
-  html += ceRegShareCard();
-
-  /* 6) 시멘트 품종 구성 — 2025 내수 OPC·SC */
-  var cs25 = CS.filter(function(o){ return o.y===ly; });
-  var fbody = '';
-  if (cs25.length){
-    var opcSum = cs25.reduce(function(a,b){ return a+(b.opc||0); }, 0);
-    var scSum = cs25.reduce(function(a,b){ return a+(b.sc||0); }, 0);
-    fbody += '<div class="stH" style="margin:2px 0 5px"><h2 style="font-size:12.5px">'+ly+' 내수 품종 구성</h2><span>천톤</span></div>'+
-      shareBar([{name:'OPC(보통포틀랜드)', v:Math.round(opcSum/1000), color:'#17557f'},
-                {name:'SC(슬래그)', v:Math.round(scSum/1000), color:'#7fae8c'}])+
-      '<div class="src">회원사 OPC·SC 내수는 회사 기준입니다(공장별 배분은 협회 미공개).</div>';
-  }
-  html += stCard('시멘트 품종 구성', '2025 내수 · OPC · SC 비중', fbody || '<div class="empty" style="padding:12px 0;font-size:12px">품종 자료가 아직 없습니다.</div>');
-
-  /* 7) 운송수단별 연도별 추이 (물량 · 구성비 · 표) */
-  var trRows = ysAsc.filter(function(o){ return o.truck!=null || o.vessel!=null || o.train!=null; });
-  if (trRows.length){
-    var TRK = ['truck','vessel','train'], TRC = ['#17557f','#3f8ab8','#9dc3d6'], TRN = ['육송(트럭·BCT)','해송(선박)','철도'];
-    var trTot = function(o){ return (o.truck||0)+(o.vessel||0)+(o.train||0); };
-    var trShare = function(o,k){ var t = trTot(o); return t ? (o[k]||0)/t*100 : null; };
-    var tbody = '<div class="stH" style="margin:2px 0 4px"><h2 style="font-size:12.5px">운송수단별 수송량</h2><span>'+trRows[0].y+'~'+trRows[trRows.length-1].y+' · 천톤 누적</span></div>'+
-      stackBarsSVG(trRows, TRK, TRC, {h:186, fmt:function(v){ return Math.round(v/1000)+'k'; }, names:TRN});
-    tbody += '<div class="stH" style="margin:16px 0 4px"><h2 style="font-size:12.5px">구성비 변화</h2><span>연도별 비중 %</span></div>'+
-      stackBarsSVG(trRows, TRK, TRC, {h:150, perc:true, names:TRN});
-    tbody += '<div class="stH" style="margin:16px 0 6px"><h2 style="font-size:12.5px">연도별 수송량</h2><span>천톤</span></div>'+
-      '<div class="tblwrap"><table class="sTable compact"><thead><tr>'+
-      ['연도','육송','해송','철도','합계'].map(function(h){ return '<th>'+h+'</th>'; }).join('')+
-      '</tr></thead><tbody>'+trRows.slice().reverse().map(function(o){
-        return '<tr><td>'+o.y+'</td><td>'+nf(o.truck||0)+'</td><td>'+nf(o.vessel||0)+'</td><td>'+nf(o.train||0)+'</td><td>'+nf(trTot(o))+'</td></tr>';
-      }).join('')+'</tbody></table></div>';
-    var t0 = trRows[0], t1 = trRows[trRows.length-1];
-    if (t1 !== t0 && trShare(t0,'train')!=null && trShare(t1,'train')!=null){
-      var rO = trShare(t0,'train'), rN = trShare(t1,'train');
-      tbody += '<div class="insight">철도 비중은 '+t0.y+'년 <b>'+pct1(rO)+'%</b> → '+t1.y+'년 <b>'+pct1(rN)+'%</b> ('+
-        (rN-rO>=0?'+':'')+pct1(rN-rO)+'%p)로 움직였고, '+t1.y+'년은 육송 <b>'+pct1(trShare(t1,'truck'))+'%</b> · 해송 <b>'+
-        pct1(trShare(t1,'vessel'))+'%</b> · 철도 <b>'+pct1(rN)+'%</b>입니다.'+
-        '<button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button></div>'+
-        whyTransHtml(trRows);
-    }
-    tbody += '<div class="src">운송수단별 수송량은 수출 물량이 포함되어 내수('+nf(ceL.dom)+'천톤)보다 큽니다. 화면의 모든 값은 한국시멘트협회 연도별 수급 통계 기준입니다.</div>';
-
-    html += stCard('시멘트 운송수단별 추이', '육상 · 해상 · 철도 · 2016~'+ly, tbody);
-  }
-
-  /* 8) 자료 범위 */
+  /* 9) 자료 범위 */
   html += stCard('한눈에', '자료 범위와 등록 현황',
     miniTable([
       ['레미콘 연도 범위', (firstY||'—')+' ~ '+ly+' ('+yrAsc.length+'개 연도)'],
