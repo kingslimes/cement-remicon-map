@@ -2705,7 +2705,7 @@ function ceRegShareBody(){
   }).join('');
   /* 참고용 합산 : 한일 + 한일현대 (2025년 11월 합병 전 물량 포함, 11~12월 한일현대는 한일 쪽에 잡혀 중복 없음) */
   var refV = ceShareRegOf('hanil', reg) + ceShareRegOf('hyundai', reg);
-  var refRow = '<div class="shareRef"><span class="lb"><em>참고</em>한일+현대(합산)</span>'+
+  var refRow = '<div class="shareRef"><span class="lb"><em>참고</em> 한일+현대(합산)</span>'+
     '<span class="v">'+(refV > 0 ? (nf(refV)+'톤 · <b>'+sh(refV)+'%</b>') : ('0톤 · <span style="color:#94a3b8">해당 지역 출하 없음</span>'))+'</span></div>';
   var a = active[0] || {c:{name:'—'}, v:0}, b = active[1] || {c:{name:'—'}, v:0}, d = active[2] || {c:{name:'—'}, v:0};
   var top3 = (a.v||0) + (b.v||0) + (d.v||0);
