@@ -1,0 +1,3306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>물류지도</title>
+<meta name="apple-mobile-web-app-title" content="물류지도">
+<!-- V1.3 · 2026-12-11 · 구글 스프레드시트 연동 + 연도별 출하량(내수) 비교 -->
+<!-- V2.1 · 2026-12-11 · 시멘트 공장 탭 회사별 묶기(한일시멘트+한일현대) · 내수/OPC/SC 3칸 · 유통기지 소속 N개사 -->
+<!-- V2.9 · 2026-12-12 · 레미콘 공장 1,074곳(중복 12건·쌍용 광주 수치 보정, 합계 9,766만㎥ 일치) · 버전 통일 -->
+<!-- V3.0 · 2026-12-12 · 네이버 지도(Web Dynamic Map) + 네이버 길찾기(Directions 5) + 네이버 주소 검색(Geocoding) 전환 -->
+<!-- V3.1 · 2026-12-13 · 연도별 실적에 양회사 점유율 추가: 2025 지역별(10개 지역) + 2016~2025 전국 추이 · 내수 기준 7개사(한일·한일현대·삼표·아세아·쌍용·한라·성신), 분모는 전체 내수 합계 -->
+<!-- V3.2 · 2026-12-13 · 점유율에 한일+현대(합산) 참고 행·줄 추가(한일현대 바로 아래), 전국 추이 선그래프를 연도별 누적 막대(색 범례)로 교체 -->
+<!-- V3.3 · 2026-12-13 · 지역별 양회사 점유율 카드를 2025 연도 탭에서 전체 추이(전국 점유율 추이 바로 아래)로 이동 -->
+<!-- V3.4 · 2026-12-13 · 전국 점유율 추이 카드에서 누적 막대그래프·색 범례를 제거, 점유율 % / 물량(만톤) 토글과 표만 유지 -->
+<!-- V3.5 · 2026-12-13 · 지역별 양회사 점유율 카드에서 상단 요약 2칸(지역 내수 합계·7개사 합계) 제거, 지역 칩→회사별 막대 순서로 -->
+<!-- V3.6 · 2026-12-13 · 전체 추이에서 `레미콘·시멘트 나란히`와 겹치는 `시멘트 내수 추이` 카드 제거(핵심 요약의 ce10은 유지) -->
+<!-- V3.7 · 2026-12-13 · 전체 추이 카드 순서 조정: `레미콘 출하 추이`·`레미콘 권역별 출하 비교`를 시멘트 카드 4종 아래(한눈에 바로 위)로 이동 -->
+<!-- V3.8 · 2026-12-13 · 전체 추이 비교를 시멘트 우선으로: 핵심 요약 KPI(시멘트 왼쪽·레미콘 오른쪽), `레미콘·시멘트 나란히`→`시멘트·레미콘 나란히`(표 열·요약 문구·사유 박스 포함), 한눈에 줄 순서 -->
+<!-- V3.9 · 2026-12-13 · 모든 개별 연도 탭(2025~과거) 카드 순서를 시멘트→레미콘으로, 연도 탭·전체 추이 `한눈에` 표·지도 등록 현황 문구·자료 링크·출처 표기·상단 공장 탭 순서(시멘트 공장·유통기지·레미콘 공장)까지 시멘트 우선으로 통일 -->
+<!-- V3.10 · 2026-12-13 · 하단 footer·`한눈에` 카드의 통계연보 링크를 Google 로그인·계정 선택 없이 바로 내려받는 Drive 직접 다운로드 URL(drive.google.com/uc?export=download&id=…)로 교체 -->
+<!-- V3.11 · 2026-12-13 · `🗺️ 지도 보기`를 누르면 어느 탭에서 열든 모든 양회사(시멘트 공장·유통기지)와 레미콘 공장이 함께 표시(openMap에서 mapRmx=true·mapCe=null, restoreUi도 mapRmx 기본 true) · 지도를 연 상태에서 탭을 바꿀 때는 범례의 레미콘 공장 토글을 유지하되 레미콘 공장 탭으로 옮기면 다시 켜고, 회사 필터는 탭 기준으로 초기화 -->
+<!-- V3.12 · 2026-12-14 · 지도 모달 상단 제목(#mapTitle)에만 레미콘 공장이 협회 회원사 기준임을 표기: `레미콘 공장(협회 회원사) 1,074곳` (탭 이름·다른 화면 문구는 그대로) -->
+<!-- V3.13 · 2026-12-14 · 회사 묶음(brandOf)을 지배구조 기준으로 바로잡음: 쌍용레미콘(정선레미콘 제외)과 정선그룹 9곳을 따로 — 정선산업·정선·정선레미콘(안양)·삼기레미콘·정선기업·만아·장원산업·장원·평화산업. 강원 (주)정선레미콘은 동명이인 별개 회사로 유지 -->
+<!-- V3.14 · 2026-12-14 · 회사 묶음을 없애고 『2025년 통계연보』 회사명 그대로 표시: 쌍용레미콘(주) 18곳만 한 업체, (주)쌍용산업(강릉)·(유)쌍용레미콘(부안)·정선 계열 9곳은 각자 회사명으로 · 회사 칩을 상위 8곳에서 10곳으로 -->
+<!-- V3.15 · 2026-12-14 · 거리재기 주소·장소 검색을 첫 결과 1곳 자동 핀 대신 후보 리스트(최대 10곳)로: 지도 안 공장·기지 매칭 3곳 + 네이버 지오코드(최대 5) + Nominatim(최대 8)을 50m 중복 정리해 보여 주고, 고른 항목에만 핀을 찍는다. 버튼 문구 `주소 찍기`→`검색` · `지역별 양회사 점유율` 카드 맨 아래에 내륙사·해안사의 수도권 집중도 참고 박스 추가 -->
+<!-- V3.17 · 2026-12-14 · 지도를 열 때 기본 권역을 `서울·인천·경기`로: 전국 레미콘 1,074곳을 한꺼번에 그려 버벅이던 문제 해결 — 권역 없는 일반 지도 열기(🗺️ 지도·전체 리스트의 지도)는 레미콘 공장 탭에서 GROUPS[0](서울·인천·경기)로 열고, 레미콘 핀 자동 표시는 레미콘 공장 탭에서만(state.mapRmx = type==='rm') · 지도 안 범례·회사 필터를 눌러도 지금 보고 있는 권역을 유지 -->
+<!-- V3.16 · 2026-12-14 · 거리재기 지도 화면 맞춤: 검색 후보를 골라 첫 거점만 정해지면 그 좌표로 줌 14까지 확대(distFocusPoint) · 출발·도착 두 거점이 정해지면 두 점과 네이버 도로 경로 전체가 하단 거리재기 바를 피해 한 화면에 들어오게 fitBounds(경로 도착 뒤 다시 맞춤) -->
+<!-- 아이콘 · 2026-12-11 · 새 파란 카드 아이콘(지도+공장+핀). 바깥 흰 여백은 투명 처리 -->
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAABgFBMVEXe7P+IuvGftN7////7/P4BOasCVtMERLYBSsgDdfECZ+kBKY4FM5cAAAAoie4xlPXU5voAWuQAGI8AKam11vkOhfUFZNlMpPgAB3LJ2PCRxvisyfAAOMiQt+1Hm/Bqp+zk6/YAGnspZ9BztviUptJMZ6+Hmsz8/v5tislKieQACY5xk9GntdcYUrskWsJVhNUeQZknTKwqWLYvddgAS+EpeOROd8UFJH5shLtomOIAGagALMQTlfstSZgvVrhjeLN3w/qZmP+GquQUdd0wpvtZdLU4Y7gviPhPdMtXtvmbl5Ca0/zEzeMAVP8AZMwA//8gPIo1UZwybNlCWZ9LbshTddJLmfFje8Rzi8h7mNhpmem9xd294f3Ey97a8f0APuM0Vag5XbwpWMc+ZL4/aNEucuFBX71HX7daWcFCartQbsFIf+FHf+JfgdVdg8xXiOhNg+9KkfhNl+xdq/9Tqv9mVbhkYrdlY8x8lOJknvdxtPuAjL2Dkb+DmdOOreKCoOkDUtpeAAAAgHRSTlMVUP9p/v7+/f7+/v7+AP3+/v7//v39/v///v/8/v3+/v///v////8H/v///f/5/fz//v3///v////7/////9f//wH////5/9S0/wL//wEBAf/91///k5v/WGNN//////+Ypc+hlsqg/wLRj5ujhryDoKLbi6cBAQJgilT//2BLbHA0gpoAAAchSURBVHjajZcHe+O4EYaZhCBBgmLvIkV1yZK8jntf+3xbs3vJ9X6X3nvvyV/PDACKlLyXu3lsPRKJ78UMMAAGSgftO290OrN/vP/UjiJbmAN/jdmRI5/bx8bxj3/5MWjemHGpgh/fAvmfIuNLzOTmcdN+B8JZDXit0/mj8VVMIjRNo0fab7kQAa91Zk8N86vKBUCjlL7NCQrqbdP8ElHbNE0QCg2DxxCemq8CmF9gXg2gxQ9g+JW/dP5u3gOsG3N7Rf8cQIpfd/6sdGamtwmoxUdHR555fAxdUqrFoInr3iVBJ1SBEH4vergn93a6fZVbv7ujUW3LwAOqFz8CgFm72Irao16pbtidVrwCQPSZ8rGneVujBPpz9Z6dF3RbrxPyofKrbYDnUZpJUVaOp+Ou/BFSuqHngB8qb28CIEupJgTlkARBcOH7bH8snqzDWOvJQwWH12vJa31JA6KjQSvmsyl/SAkfTamHV8G+EtOGwPWUNx1eijYcAIjFPp8PolNpeg0Y1gBcY6C/xJBdWrRagQeW5TMXXnQDva0ngS4AjRV72FNRaE2zwD+Z+77l+5gWJwE8alxj2wBa8MEibT9P8NGcWb6FX+TI1KFtAejlEhsHbf2uOj04mKs6Y+kZf/l/AJQ70IcmtRzb6XtfX31AGFjax7ek0QsAbemHANir+5ANRQ5wwA18OQikGMwCwAN9TaA0uIMWhLTkQaALgAUA34cvU5/cA9A6vQLI4a7fyP2DOWt5wNLPIL0bgGWxbwoAIPCDu7uUDUBOIIW7TAJSHwD/wm9bgCa5KEF3H0uAH/D0dQXAtaaQS+ljHkyjB8CurtcEnQMmAhDMQbU/VTMJYOoqZemkBbAEQCdrQg2AN8RfqS91i8wh5BowXgMsqW8A7Sm7QYDlT/bZWB1vA274cFrS2D1AAAtmuuAzNplA3i3P1GzQBoxxFqwvBOgXK2iQon6lrsDd+U0NUE85AKZ5vGgDrE1AgAvHwvnK1CkApkvgreaT6+vrwfWbgxSX04Hf0nMAaY1BgKkGLqSfqFOYsjNrwqy3bsaf4SLIXk5xr/RZS89DqAl88nH3YwOWvlRX12enbDLmZ0M2nehB4CN+mVr3PMCsk8srwHnACc9Wg/SdT3j0431/sYCwgsWqPQdMAsim+bghvJMO0vSfYmOfsIUf8FcX78Lvs9RirQjuAyy+cQ1SsQu7P/WlWjrnpmxjCABgWZsEhtmYiVPxA79eWDJH+Ay19QMEbBEWE3kSdYNFINWQ65d4WE54AKyWCwBrExiDARXn6rSW89Ve7MCjPCDC71cD4Lc+7CWJY+bY/6KW883GxEcmVH+Hu3hQSTsVIVj88CJPlnn4YuQYsVbg4fLuhb7erDwPBwaO59hORqPq5ID5A38NYHh8zktX/TzvgTqOY4+GeBAWQo6nFvx25fGOjHJ0/sQaDAangzcV6PvJGAc4tOFlLEsUD5K2jwpeeXgjPO24Oo5h89sp8zwMyxNrkJ4qj+tSpI/9y1IHKhxgdr8rqiczgbdHFNWg13bysDzUDivOeEsBdt6ze7nLa4gq4gpjFN7Cg8rjuAje3OaVoWGptROq4Q7fw7XD8zIMlbIXQYUN/07Fi6qwMiIYw/wqAoJtwgvUR9FzV+1XsQ2DUa2PEaIPzxWb1+e8IjeiJIfYQZg7UXR19TkKr6JPVfUKK3En5OmlUYxDIGARKr1WdW8bZgStwsRxkhcvnj9yVTeKICkePbq9dXhkGFdMW5XiA2V9EXCciHfSHwFqpIbwG6LIn6MbiEki24jjHiDKQz6/vMjZlR6ARUYPfcwdp5cAKAeVYeDQ8ko+UXPDNl5/PaYxHn97lIgq6UCRcmiC+1XYs52ekyQJRjJ6BD4lEHwCYeTYCABxlbkuxLbUMNHBgz9EQi6m0eGx4IJIxMQKc2FUsRuQw9NwiJPp3g15mfc+3IKMqmkcjhIHGAkOZDLK8/wWHuAT6Ca20csKK306LF23HAbfV75mmFzu7tHDKhT9dSvBqK3X43oDV2koShpaEO08/LT8j9KRcsILO+34zpWOwOg6PW44wTjGruhe1hKwR5G9Eqr1b+BeDQOyLmLjXrdmQI7yWx9231X7anZM181wl7t4D6886h0RVVHzUtsp+4IBycEnCbp3ofzd0INs1lF+1vkoqKuqdr0FDHS5H1bQu1GC3LWbFBSVNvlb56946frN+nBab0FtBqzWUM1wEWxeFUjwjN8b4f758/XuK2uNFqProoVuVdCWnOsf4uWVX307zwgjWwzZvLiMsyzMwrBbDWH2tUZePGvuzp3ORzoRhUsrFm6FVmahG2L6uuWhPMoJlo//5XduAYAoZr+wSMA2jxigFIfofkm1ZTfshi4uImHvzVqXb7Bvw/+H33vYVBu7Bw/A9D0XdKW+u6vvzrtgWbjU9Yc/+fdMSMD+B7F88gP1zYifAAAAAElFTkSuQmCC">
+<link rel="shortcut icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAABgFBMVEXe7P+IuvGftN7////7/P4BOasCVtMERLYBSsgDdfECZ+kBKY4FM5cAAAAoie4xlPXU5voAWuQAGI8AKam11vkOhfUFZNlMpPgAB3LJ2PCRxvisyfAAOMiQt+1Hm/Bqp+zk6/YAGnspZ9BztviUptJMZ6+Hmsz8/v5tislKieQACY5xk9GntdcYUrskWsJVhNUeQZknTKwqWLYvddgAS+EpeOROd8UFJH5shLtomOIAGagALMQTlfstSZgvVrhjeLN3w/qZmP+GquQUdd0wpvtZdLU4Y7gviPhPdMtXtvmbl5Ca0/zEzeMAVP8AZMwA//8gPIo1UZwybNlCWZ9LbshTddJLmfFje8Rzi8h7mNhpmem9xd294f3Ey97a8f0APuM0Vag5XbwpWMc+ZL4/aNEucuFBX71HX7daWcFCartQbsFIf+FHf+JfgdVdg8xXiOhNg+9KkfhNl+xdq/9Tqv9mVbhkYrdlY8x8lOJknvdxtPuAjL2Dkb+DmdOOreKCoOkDUtpeAAAAgHRSTlMVUP9p/v7+/f7+/v7+AP3+/v7//v39/v///v/8/v3+/v///v////8H/v///f/5/fz//v3///v////7/////9f//wH////5/9S0/wL//wEBAf/91///k5v/WGNN//////+Ypc+hlsqg/wLRj5ujhryDoKLbi6cBAQJgilT//2BLbHA0gpoAAAchSURBVHjajZcHe+O4EYaZhCBBgmLvIkV1yZK8jntf+3xbs3vJ9X6X3nvvyV/PDACKlLyXu3lsPRKJ78UMMAAGSgftO290OrN/vP/UjiJbmAN/jdmRI5/bx8bxj3/5MWjemHGpgh/fAvmfIuNLzOTmcdN+B8JZDXit0/mj8VVMIjRNo0fab7kQAa91Zk8N86vKBUCjlL7NCQrqbdP8ElHbNE0QCg2DxxCemq8CmF9gXg2gxQ9g+JW/dP5u3gOsG3N7Rf8cQIpfd/6sdGamtwmoxUdHR555fAxdUqrFoInr3iVBJ1SBEH4vergn93a6fZVbv7ujUW3LwAOqFz8CgFm72Irao16pbtidVrwCQPSZ8rGneVujBPpz9Z6dF3RbrxPyofKrbYDnUZpJUVaOp+Ou/BFSuqHngB8qb28CIEupJgTlkARBcOH7bH8snqzDWOvJQwWH12vJa31JA6KjQSvmsyl/SAkfTamHV8G+EtOGwPWUNx1eijYcAIjFPp8PolNpeg0Y1gBcY6C/xJBdWrRagQeW5TMXXnQDva0ngS4AjRV72FNRaE2zwD+Z+77l+5gWJwE8alxj2wBa8MEibT9P8NGcWb6FX+TI1KFtAejlEhsHbf2uOj04mKs6Y+kZf/l/AJQ70IcmtRzb6XtfX31AGFjax7ek0QsAbemHANir+5ANRQ5wwA18OQikGMwCwAN9TaA0uIMWhLTkQaALgAUA34cvU5/cA9A6vQLI4a7fyP2DOWt5wNLPIL0bgGWxbwoAIPCDu7uUDUBOIIW7TAJSHwD/wm9bgCa5KEF3H0uAH/D0dQXAtaaQS+ljHkyjB8CurtcEnQMmAhDMQbU/VTMJYOoqZemkBbAEQCdrQg2AN8RfqS91i8wh5BowXgMsqW8A7Sm7QYDlT/bZWB1vA274cFrS2D1AAAtmuuAzNplA3i3P1GzQBoxxFqwvBOgXK2iQon6lrsDd+U0NUE85AKZ5vGgDrE1AgAvHwvnK1CkApkvgreaT6+vrwfWbgxSX04Hf0nMAaY1BgKkGLqSfqFOYsjNrwqy3bsaf4SLIXk5xr/RZS89DqAl88nH3YwOWvlRX12enbDLmZ0M2nehB4CN+mVr3PMCsk8srwHnACc9Wg/SdT3j0431/sYCwgsWqPQdMAsim+bghvJMO0vSfYmOfsIUf8FcX78Lvs9RirQjuAyy+cQ1SsQu7P/WlWjrnpmxjCABgWZsEhtmYiVPxA79eWDJH+Ay19QMEbBEWE3kSdYNFINWQ65d4WE54AKyWCwBrExiDARXn6rSW89Ve7MCjPCDC71cD4Lc+7CWJY+bY/6KW883GxEcmVH+Hu3hQSTsVIVj88CJPlnn4YuQYsVbg4fLuhb7erDwPBwaO59hORqPq5ID5A38NYHh8zktX/TzvgTqOY4+GeBAWQo6nFvx25fGOjHJ0/sQaDAangzcV6PvJGAc4tOFlLEsUD5K2jwpeeXgjPO24Oo5h89sp8zwMyxNrkJ4qj+tSpI/9y1IHKhxgdr8rqiczgbdHFNWg13bysDzUDivOeEsBdt6ze7nLa4gq4gpjFN7Cg8rjuAje3OaVoWGptROq4Q7fw7XD8zIMlbIXQYUN/07Fi6qwMiIYw/wqAoJtwgvUR9FzV+1XsQ2DUa2PEaIPzxWb1+e8IjeiJIfYQZg7UXR19TkKr6JPVfUKK3En5OmlUYxDIGARKr1WdW8bZgStwsRxkhcvnj9yVTeKICkePbq9dXhkGFdMW5XiA2V9EXCciHfSHwFqpIbwG6LIn6MbiEki24jjHiDKQz6/vMjZlR6ARUYPfcwdp5cAKAeVYeDQ8ko+UXPDNl5/PaYxHn97lIgq6UCRcmiC+1XYs52ekyQJRjJ6BD4lEHwCYeTYCABxlbkuxLbUMNHBgz9EQi6m0eGx4IJIxMQKc2FUsRuQw9NwiJPp3g15mfc+3IKMqmkcjhIHGAkOZDLK8/wWHuAT6Ca20csKK306LF23HAbfV75mmFzu7tHDKhT9dSvBqK3X43oDV2koShpaEO08/LT8j9KRcsILO+34zpWOwOg6PW44wTjGruhe1hKwR5G9Eqr1b+BeDQOyLmLjXrdmQI7yWx9231X7anZM181wl7t4D6886h0RVVHzUtsp+4IBycEnCbp3ofzd0INs1lF+1vkoqKuqdr0FDHS5H1bQu1GC3LWbFBSVNvlb56946frN+nBab0FtBqzWUM1wEWxeFUjwjN8b4f758/XuK2uNFqProoVuVdCWnOsf4uWVX307zwgjWwzZvLiMsyzMwrBbDWH2tUZePGvuzp3ORzoRhUsrFm6FVmahG2L6uuWhPMoJlo//5XduAYAoZr+wSMA2jxigFIfofkm1ZTfshi4uImHvzVqXb7Bvw/+H33vYVBu7Bw/A9D0XdKW+u6vvzrtgWbjU9Yc/+fdMSMD+B7F88gP1zYifAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1IUzp0Zvklzi1eiVbSFvjNEi1mods5fRe">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{
+  --ink:#111820; --ink2:#3a4652; --muted:#77828e; --line:#e3e7ec; --line2:#eef1f4;
+  --paper:#f4f6f8; --card:#ffffff; --soft:#f8fafb; --accent:#0f3d63; --accent2:#17557f;
+  --hanil:#c8102e; --hanilind:#d9541e; --hanilfam:#e08a1e;
+  --sampyo:#1d6f42; --ssy:#3b4ba0; --eugene:#0d7a8c; --tongyang:#7a4a92; --aju:#2a6fb0;
+  --asia:#8a6a2f; --sungshin:#4d5b63; --etc:#8b96a2;
+  --cement:#5b3f8c; --terminal:#b06d13;
+  --pad:14px; --r:16px;
+  --sh:0 1px 2px rgba(16,24,32,.05),0 8px 24px -18px rgba(16,24,32,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  letter-spacing:-.01em;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.hidden{display:none !important}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+header.hd{
+  position:sticky; top:0; z-index:40;
+  background:linear-gradient(180deg,#101f2e 0%,#16304a 100%);
+  color:#fff; padding:14px 0 0;
+  box-shadow:0 10px 24px -18px rgba(0,0,0,.6);
+}
+.hd-in{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+.hd-top{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:38px}
+.brandline{display:flex;gap:10px;align-items:center;min-width:0}
+.brandtxt{min-width:0}
+h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1.25;
+   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{margin:3px 0 0;font-size:11.5px;color:#b9c8d6;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub b{color:#fff;font-weight:600}
+.hdacts{display:flex;gap:6px;flex:0 0 auto}
+.btn-hd{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fff;color:#123; font-weight:700;font-size:12.5px;
+  padding:9px 12px;border-radius:11px;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);min-height:38px;
+}
+.btn-hd:active{transform:translateY(1px)}
+.btn-hd.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.18)}
+.btn-hd.home{background:#fff;color:#12263a;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.btn-hd .em{font-size:14px;line-height:1}
+.btn-hd .lbl{margin-left:3px}
+.btn-hd .lbl-s{display:none}
+/* 모바일은 아이콘 아래 짧은 이름(홈·실적·지도) — 제목과 겹치지 않게 세로 배치 */
+@media (max-width:719px){
+  .btn-hd{padding:5px 8px;min-height:36px;border-radius:10px;font-size:10px;
+    flex-direction:column;justify-content:center;gap:1px}
+  .btn-hd .em{font-size:13px}
+  .btn-hd .lbl{display:none}
+  .btn-hd .lbl-s{display:block;font-size:10px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+  .hdacts{gap:4px;align-items:center}
+}
+@media (max-width:470px){
+  h1{font-size:15.5px}
+  .sub{font-size:10.5px}
+}
+
+/* type tabs */
+nav.types{display:flex;gap:6px;margin:12px calc(-1 * var(--pad)) 0;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+nav.types::-webkit-scrollbar{display:none}
+nav.types button{
+  flex:0 0 auto;padding:9px 13px 10px;border-radius:12px 12px 0 0;
+  font-size:13px;font-weight:600;color:#a9bccd;background:transparent;
+  border-bottom:2.5px solid transparent;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;
+}
+nav.types button .cnt{
+  font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:20px;
+  background:rgba(255,255,255,.14);color:#dbe7f1;font-variant-numeric:tabular-nums;
+}
+nav.types button.on{color:#fff;border-bottom-color:#fff}
+nav.types button.on .cnt{background:rgba(255,255,255,.26);color:#fff}
+
+/* ---------- layout ---------- */
+main{padding:14px var(--pad) 8px;max-width:1100px;margin:0 auto}
+body.locked{overflow:hidden}
+.view{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:64px 20px;color:var(--muted);font-size:12.5px}
+.spin{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{padding:44px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.note{font-size:11px;color:var(--muted);margin:12px 0 14px;line-height:1.6}
+.note b{color:var(--ink2);font-weight:700}
+
+/* ---------- home: KPI ---------- */
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.kpi-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px 11px}
+.kpi-hd .lab{font-size:12.5px;font-weight:700;color:var(--muted);padding-bottom:4px}
+.kpi-hd .tot{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.kpi-hd .tot b{font-size:27px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-right:3px;font-variant-numeric:tabular-nums}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2)}
+.kpi-cell{padding:11px 4px 12px;text-align:center;border-left:1px solid var(--line2);min-width:0}
+.kpi-cell:first-child{border-left:0}
+.kpi-cell .n{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-cell .l{font-size:10.5px;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:-.005em}
+.kpi-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--soft)}
+.kpi-foot button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+  border-radius:11px;border:1px solid var(--line);background:var(--card);
+  font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap;
+}
+.kpi-foot button.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+.kpi-foot button:active{transform:translateY(1px)}
+
+/* ---------- search + chips ---------- */
+.searchbox{
+  display:flex;align-items:center;gap:8px;margin-top:12px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:0 12px;box-shadow:var(--sh);min-height:46px;
+}
+.searchbox .mag{color:var(--muted);font-size:17px;line-height:1;flex:0 0 auto}
+.searchbox input{flex:1 1 auto;min-width:0;border:0;background:none;padding:12px 0;font-size:14.5px;color:var(--ink);outline:none;font-family:inherit}
+.searchbox input::placeholder{color:#9aa5b1}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox .clr{flex:0 0 auto;color:var(--muted);font-size:13px;padding:6px 2px 6px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px calc(-1 * var(--pad)) 0;padding:1px var(--pad) 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  flex:0 0 auto;font-size:12px;font-weight:700;padding:7px 11px;border-radius:20px;
+  background:var(--card);color:var(--ink2);border:1px solid var(--line);white-space:nowrap;
+}
+.chips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+
+/* ---------- home: section + region lines ---------- */
+.sec{margin-top:18px}
+.sec-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sec-hd h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.sec-hd .sd{font-size:11px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.regions{display:grid;gap:8px}
+.reg{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 13px;box-shadow:var(--sh);min-height:64px;
+}
+.reg:active{background:var(--soft);transform:translateY(1px)}
+.reg-idx{flex:0 0 24px;font-size:12px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em;padding-top:1px}
+.reg-bd{flex:1 1 auto;min-width:0}
+.reg-hd{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.reg-name{font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reg-n{flex:0 0 auto;font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.reg-n b{font-size:13px;color:var(--ink);font-weight:800;margin-right:1px}
+.reg-sub{margin-top:4px;display:flex;gap:9px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.35}
+.reg-sub span{white-space:nowrap}
+.reg-sub .dim{color:var(--muted);font-weight:600;margin-right:1px}
+.reg-sub b{font-weight:800}
+
+.reg-go{flex:0 0 auto;color:#b7c0ca;font-size:16px;font-weight:700;line-height:1}
+/* 회사별 묶음 아래 — 전체 시멘트 공장 목록으로 */
+.reg-all{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:2px;
+  background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:11px 14px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:-.02em;text-align:left}
+.reg-all b{font-weight:800;color:var(--ink)}
+.reg-all .go{color:#b7c0ca;font-size:15px;font-weight:700;line-height:1}
+
+/* ---------- list: bar + head ---------- */
+.pagebar{
+  position:sticky; top:var(--hdH,0px); z-index:20;
+  display:flex;align-items:center;gap:8px;
+  background:var(--paper); margin:0 calc(-1 * var(--pad)); padding:5px var(--pad);
+  border-bottom:1px solid var(--line);
+}
+.pb-back{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;color:var(--ink);padding:8px 2px;min-height:40px;white-space:nowrap;letter-spacing:-.02em}
+.pb-title{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.pb-act{flex:0 0 auto}
+.pb-btn{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:0 10px;min-height:34px;color:var(--accent2);white-space:nowrap;letter-spacing:-.02em;
+}
+.pb-btn:active{background:var(--soft)}
+.rhead{padding:14px 0 0}
+.rhead .rn{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.rhead .rs{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.rhead .rs b{color:var(--ink2);font-weight:800}
+/* 회사 칩을 골랐을 때 그 회사 규모(공장 수·2025 출하·비중) 요약 */
+.bsum{margin:10px 0 2px;padding:9px 11px;border-radius:11px;background:#eef4f9;border:1px solid #dbe7f1;
+  border-left:4px solid #1d4e7a;display:flex;flex-direction:column;gap:3px}
+.bsum.hidden{display:none}
+.bsum .h{display:flex;align-items:center;gap:5px 7px;flex-wrap:wrap;font-size:12px;color:#243747}
+.bsum .h .nm{font-size:12.5px;font-weight:800;color:#0f2b42;letter-spacing:-.02em}
+.bsum .h .sc{font-size:10px;font-weight:800;color:#0f3d63;background:#fff;border:1px solid #cfe0ee;border-radius:20px;padding:1px 6px}
+.bsum .h .n{font-size:11.5px;color:#33495b;white-space:nowrap}
+.bsum .h .n b{font-size:12.5px;font-weight:800;color:#0f2b42;font-variant-numeric:tabular-nums}
+.bsum .h .pc{font-size:10.5px;font-weight:800;color:#fff;background:#1d4e7a;border-radius:20px;padding:2px 7px;white-space:nowrap}
+.bsum .r{font-size:11px;color:#4a5f70;line-height:1.45}
+.bsum .r b{font-weight:800;color:#123c5c;font-variant-numeric:tabular-nums}
+.bsum .r .dim{color:#7d8d9a}
+.bsum .n2{font-size:10.5px;color:#7d8d9a}
+/* 시멘트사 요약 — 내수 합계 · OPC · SC 3칸 */
+.bsum .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 1px}
+.bsum .cell{background:#fff;border:1px solid #dbe7f1;border-radius:9px;padding:6px 3px 7px;text-align:center;min-width:0}
+.bsum .cell .k{font-size:10px;font-weight:700;color:#5b7183;letter-spacing:-.01em;white-space:nowrap}
+.bsum .cell .v{font-size:15px;font-weight:800;color:#0f2b42;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsum .cell .v small{font-size:9.5px;font-weight:700;color:#5b7183;margin-left:1px}
+
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.list-head .cnt{font-size:11.5px;color:var(--muted);font-weight:700}
+.list-head .cnt b{font-size:14px;color:var(--ink);font-weight:800;margin-right:1px;font-variant-numeric:tabular-nums}
+.list-head .lnk{font-size:11.5px;font-weight:800;color:var(--accent2);padding:5px 2px}
+
+/* group divider inside a 전 권역 list */
+.grp{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 7px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+.grp:first-child{margin-top:0}
+.grp b{font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* ---------- plant cards ---------- */
+#list{display:grid;gap:8px}
+.site{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);
+  border-radius:13px;box-shadow:var(--sh);padding:11px 13px 10px;
+}
+
+.site-nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.32}
+.site-nm .nm-t{min-width:0;overflow-wrap:anywhere}
+.bg{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:5px;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.bg.hanil{background:var(--hanil)} .bg.hanilind{background:var(--hanilind)} .bg.hanilfam{background:var(--hanilfam)}
+.bg.ce{background:#efe9f8;color:var(--cement)}
+.bg.tm{background:#fbf0dd;color:var(--terminal)}
+.site-ad{margin-top:3px;font-size:11.8px;color:var(--muted);line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}
+.site-meta{margin-top:7px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.site-meta b{font-size:12px;font-weight:800;color:var(--ink)}
+.site-meta .zsep{width:1px;height:10px;background:var(--line);display:inline-block;flex:0 0 1px}
+.site-foot{margin-top:8px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.site-tel{min-width:0;font-size:11.5px;font-weight:700;color:var(--accent2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px}
+.site-tel.dim{color:var(--muted);font-weight:600}
+.sacts{display:flex;gap:5px;flex:0 0 auto}
+.sact{
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;
+  border:1px solid var(--line);background:var(--card);border-radius:9px;
+  padding:0 10px;min-height:32px;color:var(--ink2);white-space:nowrap;
+}
+.sact:active{background:var(--soft)}
+.sact.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- stats (제목줄 아래 본문 영역) ---------- */
+#statsView{height:calc(100vh - var(--hdH,100px));height:calc(100dvh - var(--hdH,100px));max-width:1100px;margin:0 auto;padding:0 var(--pad);background:transparent;display:flex;flex-direction:column}
+.statsBody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 0 calc(30px + env(safe-area-inset-bottom))}
+.stCard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:15px 15px 16px;margin-bottom:12px}
+.stH{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.stH h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.stH span{font-size:10.5px;color:var(--muted);font-weight:600}
+.bigRow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.bigRow.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bigRow.three .big{padding:9px 9px}
+.bigRow.three .big .k{font-size:9.5px;line-height:1.3}
+.bigRow.three .big .v{font-size:15.5px;margin-top:2px;white-space:nowrap}
+.bigRow.three .big .v small{font-size:9.5px}
+.bigRow.three .big .d{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{background:#f6f9fb;border:1px solid #e7eef4;border-radius:12px;padding:11px 12px}
+.big .k{font-size:10.5px;color:var(--muted);font-weight:700}
+.big .v{font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+.big .v small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:2px}
+.big .d{font-size:10.5px;font-weight:700;margin-top:2px;color:#b3261e}
+.big .d.up{color:#1d6f42}
+.bars{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.bar{display:grid;grid-template-columns:74px 1fr 62px;gap:8px;align-items:center;font-size:11.5px}
+.bar .n{color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t{height:9px;border-radius:6px;background:#eef2f5;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#17557f,#3f8ab8)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);font-weight:700}
+.miniTable{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.miniTable td{padding:6px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
+.miniTable td:last-child{text-align:right;font-weight:800;color:var(--ink)}
+.miniTable tr:last-child td{border-bottom:0}
+.src{font-size:10px;color:var(--muted);line-height:1.6;margin-top:8px}
+.site-meta .co b{color:#b06d13}
+.site-meta .co{max-width:100%}
+#statsView .bar{grid-template-columns:70px 1fr 96px}
+.bar .v{white-space:nowrap}
+.bar .v em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted);margin-left:4px}
+/* 점유율 참고 행·줄 — 한일+현대(합산) : 강조가 아닌 차분한 참고용 */
+table.sTable tr.refRow td{background:#f6f9fb;color:#5b6b7a}
+table.sTable tr.refRow td:first-child{color:#334155}
+table.sTable tr.refRow td .up,table.sTable tr.refRow td .down{font-weight:700}
+.shareRef{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding:7px 10px;border:1px dashed #cfdde9;border-radius:9px;background:#f6f9fb;font-size:11.5px;color:#5b6b7a}
+.shareRef .lb{font-weight:700;color:#475569}
+.shareRef .lb em{font-style:normal;font-weight:800;font-size:10px;color:#75828f;background:#e8eff6;border-radius:5px;padding:1px 5px;margin-right:3px}
+.shareRef .v{font-variant-numeric:tabular-nums;white-space:nowrap;color:#475569}
+.shareRef .v b{color:#334155}
+@media (prefers-color-scheme:dark){
+  table.sTable tr.refRow td{background:#1a242e;color:#a9b6c2}
+  table.sTable tr.refRow td:first-child{color:#d5dfe8}
+  .shareRef{background:#1a242e;border-color:#2a3a48;color:#a9b6c2}
+  .shareRef .lb{color:#c8d2db}
+  .shareRef .lb em{background:#23384d;color:#8fc6ea}
+  .shareRef .v{color:#c8d2db}
+  .shareRef .v b{color:#eef2f6}
+}
+.big .d.mute{color:var(--muted)}
+/* --- 전체 추이 대시보드 --- */
+.kpigrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kpi{background:#f6f9fb;border:1px solid #e7eef4;border-radius:12px;padding:10px 11px}
+.kpi .kh{font-size:11px;font-weight:800;color:var(--ink2)}
+.kpi .kh span{font-weight:600;color:var(--muted);font-size:10px}
+.kpi .kv{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:1px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .kv small{font-size:10.5px;font-weight:700;color:var(--ink2);margin-left:2px}
+.kpi .krow{display:flex;align-items:baseline;gap:5px;font-size:10px;color:var(--muted);margin-top:4px;border-top:1px dashed #e4ecf2;padding-top:4px}
+.kpi .krow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .krow b{color:var(--ink);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+.kpi .krow i{font-style:normal;font-size:9px;white-space:nowrap;margin-left:3px}
+.ybars{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.ybar{display:grid;grid-template-columns:38px 1fr 58px 58px;gap:6px;align-items:center;font-size:11px}
+.ybar .yy{font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ybar .t{height:12px;border-radius:5px;background:#eef2f5;overflow:hidden}
+.ybar .t i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#17557f,#3f8ab8)}
+.ybar .vv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ybar .yg{text-align:right}
+.yp{display:inline-block;min-width:46px;text-align:center;font-size:9.5px;font-weight:800;padding:1px 4px;border-radius:5px;background:#eef2f5;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.yp.down{background:#fdeceb;color:#b3261e}
+.yp.up{background:#e9f5ee;color:#1d6f42}
+.sbar{display:flex;height:15px;border-radius:7px;overflow:hidden;margin:3px 0 5px;background:#eef2f5}
+.sbar i{display:block;height:100%}
+.insight{font-size:10.5px;line-height:1.6;color:var(--ink2);background:#f6f9fb;border:1px solid #e7eef4;border-radius:10px;padding:8px 10px;margin-top:8px}
+.insight b{font-weight:800}
+/* 점유율 변화의 '사유' 접이식 상자 */
+.insight .whyBtn{display:inline-block;margin-left:5px;padding:2px 8px;border-radius:20px;border:1px solid #cfe0ee;
+  background:#fff;color:#0f3d63;font-size:10px;font-weight:800;white-space:nowrap;vertical-align:1px}
+.whyBox{margin-top:6px;padding:9px 11px;border-radius:10px;border:1px solid #e1e9f1;background:#fff;
+  font-size:10.5px;line-height:1.6;color:#33495b}
+.whyBox .wr+.wr{margin-top:7px;padding-top:7px;border-top:1px solid #eef2f6}
+.whyBox .tag{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:20px;color:#fff;margin-right:5px;vertical-align:1px}
+.whyBox .tag.up{background:#1d6f42}
+.whyBox .tag.down{background:#b3261e}
+.whyBox .tag.cause{background:#3d6b8e}
+.whyBox .wl{margin-top:2px;font-weight:700;color:#0f2b42;font-variant-numeric:tabular-nums}
+.whyBox .wx{color:#4a5f70}
+.whyBox .vup{color:#1d6f42;font-weight:800}
+.whyBox .vdown{color:#b3261e;font-weight:800}
+.whyBox .wb{margin-top:8px;padding-top:7px;border-top:1px dashed #e1e9f1;color:#1f3b52}
+.whyBox .wb+.wr{margin-top:6px;padding-top:6px;border-top:1px solid #eef2f6}
+.whyBox .wr b{color:#0f2b42}
+.whyBox .wn{margin-top:5px;font-size:9.5px;color:#8a95a1}
+.yrchips{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 0 8px;border-bottom:1px solid var(--line2);background:var(--paper);position:relative;z-index:3}
+.yrchips::-webkit-scrollbar{display:none}
+.yrchips button{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:-.02em;padding:6px 11px;border-radius:20px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);white-space:nowrap}
+.yrchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chartwrap{margin:6px 0 2px}
+.chartwrap svg{width:100%;height:auto;display:block}
+.clegend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:6px}
+.clegend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tblwrap{width:100%;overflow-x:auto}
+table.sTable{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+table.sTable th{font-size:9.5px;color:var(--muted);font-weight:700;text-align:right;padding:4px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.sTable th:first-child{text-align:left}
+table.sTable td{padding:4px 4px;text-align:right;border-bottom:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+table.sTable td:first-child{text-align:left;font-weight:800;color:var(--ink)}
+table.sTable td .up{color:#1d6f42;font-weight:800}
+table.sTable td .down{color:#b3261e;font-weight:800}
+@media (max-width:430px){
+  table.sTable.compact th,table.sTable.compact td{padding:4px 2px;font-size:9.5px}
+  table.sTable.compact th:first-child,table.sTable.compact td:first-child{font-size:9.5px}
+}
+
+/* ---------- map (제목줄 아래 본문 영역) ---------- */
+#mapView{height:calc(100vh - var(--hdH,100px));height:calc(100dvh - var(--hdH,100px));
+  max-width:1100px;margin:0 auto;padding:0 var(--pad);display:flex;background:transparent}
+.mapcard{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;
+  background:#e9eef2;box-shadow:0 1px 2px rgba(16,24,32,.06),0 10px 30px -24px rgba(16,24,32,.5)}
+.mapbody{position:relative;flex:1 1 auto;min-height:0;display:flex}
+.mapbody #map{flex:1 1 auto;min-height:0;width:100%}
+.mapbar{
+  background:#12283c;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;
+  box-shadow:0 6px 18px -12px rgba(0,0,0,.6);z-index:2;
+}.mapbar .ttl{order:1;flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mapbar .mchips{order:3;display:flex;gap:5px;overflow-x:auto;flex:1 1 100%;min-width:0;scrollbar-width:none;padding:2px 0 0}
+.mapbar .x{order:2}
+.statsbar{flex-wrap:nowrap}
+.statsbar .mchips{display:none}
+.mapbar.statsbar .ttl{flex:1 1 auto;max-width:none}
+.mapbar.statsbar .x{margin-left:auto}
+.mapbar .mchips::-webkit-scrollbar{display:none}
+.mapbar .mchips button{
+  flex:0 0 auto;font-size:11px;font-weight:700;padding:5px 9px;border-radius:20px;
+  background:rgba(255,255,255,.12);color:#cfdde9;border:1px solid rgba(255,255,255,.14);
+}
+.mapbar .mchips button.on{background:#fff;color:#12283c;border-color:#fff}
+.mapbar .x{font-size:18px;line-height:1;padding:2px 6px;color:#cfdde9}
+#map{flex:1 1 auto;min-height:0}
+.legend{
+  position:absolute;left:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:500;
+  background:rgba(255,255,255,.95);border-radius:11px;padding:5px 7px;font-size:9.5px;color:#2b3a47;
+  box-shadow:0 4px 16px rgba(0,0,0,.16);display:grid;grid-template-columns:repeat(4, minmax(0, auto));justify-content:start;align-items:center;gap:3px 6px;max-width:calc(100% - 20px);
+}
+.legend .li{display:flex;align-items:center;gap:2.5px;white-space:nowrap;min-width:0}
+.legend .li span{overflow:hidden;text-overflow:ellipsis}
+.legend .li.ce,.legend .li.rmx{cursor:pointer;padding:2px 3px;border-radius:6px;transition:background .15s}
+.legend .li.ce.on,.legend .li.rmx.on{background:#e6f0fa;color:#0f3d63;font-weight:800}
+.legend .li .ct{font-weight:800;color:#5b7183}
+.legend .li.dim{grid-column:1 / -1;font-size:9px;color:#64748b;padding:1px 2px 0;line-height:1.2}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px}
+.legend i.ic{width:11px;height:11px;flex:0 0 11px;border-radius:0;background:none;display:inline-flex;align-items:center;justify-content:center}
+.legend i.ic svg{width:11px;height:11px;display:block}
+/* 지도 위 시멘트 공장 · 유통기지 · 레미콘 아이콘 */
+.mk-fac svg,.mk-silo svg{display:block;filter:drop-shadow(0 1px 2.5px rgba(0,0,0,.45))}
+.mk-rmx{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mk-rmx svg{display:block;filter:drop-shadow(0 1px 1.8px rgba(0,0,0,.45))}
+/* 전국 뷰에서는 아이콘을 작게 그려 지도가 묻히지 않게 한다 */
+#map.zs1 .mk-rmx svg{width:8px;height:8px}
+#map.zs2 .mk-rmx svg{width:10px;height:10px}
+/* 리스트에서 📍 지도로 들어온 공장 위에 띄우는 역삼각형(▼) 커서 */
+.mk-cur{pointer-events:none}
+.mk-cur .cur{display:block;transform-origin:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));animation:curBob 1.15s ease-in-out infinite}
+@keyframes curBob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.mk-cur .cur{animation:none}}
+.legend i.sq{border-radius:2px;background:var(--cement)}
+.legend i.tr{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--terminal);border-radius:0;background:none}
+.mapnote{
+  position:absolute;right:10px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:500;
+  background:rgba(255,255,255,.92);border-radius:10px;padding:5px 8px;font-size:9.5px;color:#5b6a76;
+  box-shadow:0 3px 12px rgba(0,0,0,.12);
+}
+.pop{font-family:inherit;min-width:196px;max-width:250px}
+.pop{position:relative;background:#fff;border:1px solid #d8e1ea;border-radius:14px;padding:12px 13px;box-shadow:0 8px 26px rgba(15,35,55,.22);min-width:214px;max-width:280px;font-family:"Pretendard",sans-serif}
+.pop-x{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#f1f5f9;color:#475569;font-size:13px;font-weight:800;line-height:22px;text-align:center;cursor:pointer}
+.pop .pn{font-size:13px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px;padding-right:24px}
+.pop .pa{font-size:11px;color:#6b7682;margin-bottom:6px;line-height:1.45}
+.pop .pm{font-size:11px;color:#243441;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.pop .pm b{font-weight:800}
+.pop .pl{display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:700;color:#0f3d63;background:#eef4f9;border:1px solid #dfe9f2;padding:5px 8px;border-radius:8px}
+.pop .pt{font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:5px;color:#fff;margin-right:4px}
+.pop .pt.rm{background:#64748b}
+.pop .pg{display:inline-block;font-size:10.5px;font-weight:800;color:#0f3d63;background:#eef4f9;border:1px solid #dfe9f2;border-radius:5px;padding:1px 5px;margin-bottom:5px;white-space:nowrap}
+.pop .pm .dim{color:#8a95a1}
+.pop .lnk{display:flex;gap:6px;flex-wrap:wrap}
+
+footer{padding:6px var(--pad) calc(26px + env(safe-area-inset-bottom));color:var(--muted);font-size:10.5px;line-height:1.65;max-width:1100px;margin:0 auto}
+footer b{color:var(--ink2);font-weight:700}
+
+/* 맨 아래 오른쪽 제작 정보 트리거 */
+.footSign{text-align:right;margin-top:10px}
+.eggTap{display:inline-block;padding:5px 1px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#0f2b42;opacity:1;
+  cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;transition:opacity .25s ease,color .25s ease}
+.eggTap:hover,.eggTap:focus-visible{opacity:1;color:#0b2338;outline:none}
+.eggWrap{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:rgba(10,17,24,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.eggCard{width:100%;max-width:290px;background:#fff;border:1px solid #e3e7ec;border-radius:18px;
+  box-shadow:0 18px 46px rgba(9,22,34,.28);padding:20px 18px 16px;text-align:center;
+  animation:eggPop .22s ease-out}
+@keyframes eggPop{from{transform:translateY(8px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.eggCard .e1{font-size:22px;line-height:1}
+.eggCard .e2{margin-top:8px;font-size:13.5px;font-weight:800;color:#0f2b42;letter-spacing:-.02em;line-height:1.42}
+.eggCard .e3d{margin-top:6px;font-size:12px;font-weight:800;color:#0f3d63;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.eggCard .e3{margin-top:3px;font-size:11.5px;color:#5b6b79;line-height:1.5}
+.eggCard .e4{margin:13px 0 0;border-top:1px solid #eef1f4;padding-top:10px}
+.eggCard .er{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;padding:2.5px 0}
+.eggCard .er .k{color:#8a95a1}
+.eggCard .er .v{font-weight:800;color:#0f3d63;font-variant-numeric:tabular-nums}
+.eggCard .e5{margin-top:13px;width:100%;padding:9px 0;border-radius:11px;background:#0f3d63;color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:-.01em}
+
+@media (min-width:820px){
+  :root{--pad:20px}
+  body{font-size:15px}
+  main{padding-top:18px}
+  h1{font-size:20px}
+  .sub{font-size:12px}
+  nav.types button{font-size:13.5px;padding:10px 15px 11px}
+  .kpi-hd{padding:16px 18px 12px}
+  .kpi-hd .tot b{font-size:32px}
+  .kpi-cell{padding:14px 8px}
+  .kpi-cell .n{font-size:19px}
+  .kpi-cell .l{font-size:11.5px}
+  .kpi-foot{padding:12px 14px 14px}
+  .kpi-foot button{min-height:46px;font-size:13.5px}
+  .reg{padding:14px 16px;min-height:70px}
+  .reg-name{font-size:16px}
+  .reg-sub{font-size:12px;gap:12px}
+  .rhead{padding-top:16px}
+  .rhead .rn{font-size:26px}
+  .rhead .rs{font-size:12.5px}
+  #list{grid-template-columns:1fr 1fr;gap:10px}
+  .site{padding:12px 14px 11px}
+  .site-nm{font-size:15px}
+  .pagebar{background:var(--paper)}
+  .mapbar{flex-wrap:nowrap}
+  .mapbar .ttl{flex:0 0 auto;max-width:42%}
+  .mapbar .mchips{order:2;flex:1 1 auto;padding:0}
+  .mapbar .x{order:3}
+}
+
+@media (prefers-color-scheme:dark){
+  :root{--ink:#eef2f6;--ink2:#c8d2db;--muted:#93a1ad;--line:#25313c;--line2:#1d262f;--paper:#0e151c;--card:#151f28;--soft:#1a242e;
+        --accent:#3f83b4;--accent2:#5ba3d0;}
+  body{background:var(--paper)}
+  .reg:active{background:#1a242e}
+  .sact:active{background:#1a242e}
+  .bg.ce{background:#2a2440;color:#c9b8ee}
+  .bg.tm{background:#3a2f1c;color:#efc98a}
+  .big{background:#1a242e;border-color:#24313c}
+  .bar .t{background:#22303b}
+  .miniTable td{border-color:#22303b}
+  .legend,.mapnote{background:rgba(21,31,40,.94);color:#c8d2db}
+  .legend .li.ce.on,.legend .li.rmx.on{background:#23384d;color:#cde4f8}
+  .yrchips button{background:#151f28;border-color:#25313c}
+  .whyBox{background:#151f28;border-color:#25313c;color:#c8d2db}
+  .whyBox .wr+.wr{border-color:#22303b}
+  .whyBox .wl{color:#eef2f6}
+  .whyBox .wx{color:#a9b6c2}
+  .whyBox .wb{color:#d5dfe8;border-color:#22303b}
+  .insight .whyBtn{background:#1a242e;border-color:#2a3a48;color:#8fc6ea}
+  table.sTable th{border-color:#25313c}
+  table.sTable td{border-color:#1d262f}
+  .chartwrap svg line{stroke:#22303b}
+  footer{color:#8b98a4}
+  .eggTap{color:#dbe4ec}
+  .eggTap:hover,.eggTap:focus-visible{color:#fff}
+  .eggCard{background:#151f28;border-color:#25313c}
+  .eggCard .e2{color:#eef2f6}
+  .eggCard .e3d{color:#8fc6ea}
+  .eggCard .e3{color:#a9b6c2}
+  .eggCard .e4{border-color:#22303b}
+  .eggCard .er .v{color:#8fc6ea}
+  .eggCard .e5{background:#2a5c85}
+  .kpi-foot button{color:var(--ink2)}
+  .kpi-foot button.acc{color:#fff}
+}
+.ybLinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.ybBtn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:9px;background:#eef4fa;color:#0f3d63;border:1px solid #c9d9e8;font-size:12px;font-weight:800;text-decoration:none}
+.ybBtn:hover{background:#e1ecf7}
+.distFab{position:absolute;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:820;padding:8px 12px;border-radius:10px;border:1px solid #1e40af;background:#fff;color:#1e40af;font:800 12px/1 Pretendard,sans-serif;box-shadow:0 3px 10px rgba(15,23,42,.18);cursor:pointer}
+.distFab.on{background:#1e40af;color:#fff}
+.distbar{position:absolute;left:10px;right:10px;bottom:10px;z-index:850;background:rgba(255,255,255,.97);border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(15,23,42,.22);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px}
+.distbar.hidden{display:none}
+.distbar .db-txt{flex:1 1 200px;color:#0f172a;line-height:1.4}
+.distbar .db-txt b{color:#1e40af}
+.distbar .db-sub{font-size:11px;color:#64748b;margin-top:2px}
+.distbar .db-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.distbar .db-nav{padding:7px 11px;border-radius:8px;background:#03c75a;color:#fff;font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap}
+.distbar .db-btn{padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;font-size:12px;cursor:pointer}
+.distbar .db-cand{width:100%;margin-top:6px;max-height:36vh;overflow-y:auto;border:1px solid #cbd5e1;border-radius:9px;background:#fff;-webkit-overflow-scrolling:touch}
+.distbar .db-cand .dc-hd{position:sticky;top:0;padding:6px 9px;border-bottom:1px solid #dbeafe;background:#eef4fa;color:#1e40af;font-size:11px;font-weight:800}
+.distbar .db-cand button{display:block;width:100%;padding:7px 9px;border:0;border-bottom:1px solid #eef2f6;background:#fff;text-align:left;font:inherit;color:#0f172a;cursor:pointer}
+.distbar .db-cand button:last-child{border-bottom:0}
+.distbar .db-cand button:hover{background:#f6f9fd}
+.distbar .db-cand .dc-b{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:#eef4fa;color:#1e40af;font-size:10px;font-weight:800;vertical-align:1px}
+.distbar .db-cand .dc-t{font-size:12px;font-weight:800;line-height:1.35}
+.distbar .db-cand .dc-s{display:block;margin-top:1px;color:#64748b;font-size:11px;line-height:1.35;word-break:break-all}
+.distbar .db-cand .dc-empty{padding:8px 9px;color:#64748b;font-size:11.5px;font-weight:600;line-height:1.45}
+.pop .lnk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pop .pdist{padding:5px 9px;border-radius:7px;border:1px solid #1e40af;background:#eef4fa;color:#1e40af;font-weight:800;font-size:11.5px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-top">
+      <div class="brandline">
+        <div class="brandtxt">
+          <h1>물류지도</h1>
+          <p class="sub" id="subline">2025년 통계연보 기반 · 전국 공급망 한눈에</p>
+          <p class="sub" style="margin-top:2px;font-size:11px;opacity:.75">제작 · 부천공장 영업팀 이준규</p>
+        </div>
+      </div>
+      <div class="hdacts">
+        <button type="button" class="btn-hd home hidden" id="btnHomeTop"><span class="em">🏠</span><span class="lbl">홈</span><span class="lbl-s">홈</span></button>
+        <button type="button" class="btn-hd ghost" id="btnStats"><span class="em">📊</span><span class="lbl">연도별 통계</span><span class="lbl-s">통계</span></button>
+        <button type="button" class="btn-hd" id="btnMap"><span class="em">🗺️</span><span class="lbl">지도 보기</span><span class="lbl-s">지도</span></button>
+      </div>
+    </div>
+    <nav class="types" id="types">
+      <button type="button" data-type="ce">시멘트 공장 <span class="cnt">0</span></button>
+      <button type="button" data-type="tm">유통기지 <span class="cnt">0</span></button>
+      <button type="button" data-type="rm" class="on">레미콘 공장 <span class="cnt">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="loading" class="loading"><div class="spin"></div><p>전국 공장 자료를 불러오는 중…</p></div>
+
+  <!-- ===== 홈 화면 ===== -->
+  <section id="vHome" class="view hidden">
+    <div class="searchbox">
+      <span class="mag">⌕</span>
+      <input id="qHome" type="search" placeholder="회사명 · 주소로 찾기" autocomplete="off">
+      <button type="button" class="clr hidden" id="qHomeClr" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <div class="chips" id="brandsHome"></div>
+
+    <div class="sec">
+      <div class="sec-hd"><h2 id="hSecTitle">권역별 공장</h2><span class="sd" id="hSecMeta"></span></div>
+      <div class="regions" id="homeRegions"></div>
+    </div>
+
+    <p class="note" id="note"></p>
+
+    <div style="margin-top:14px;padding:15px 16px;border-radius:14px;background:#fff;border:1px solid #d9e2ec;box-shadow:0 2px 8px rgba(15,23,42,.04)">
+      <div style="font-size:13.5px;font-weight:800;color:#0f2d5e;margin-bottom:9px">💡 사내 데이터(엑셀, 구글 스프레드시트) 연동 시 확장 가능 기능</div>
+      <div style="display:grid;gap:7px;font-size:12.5px;line-height:1.5;color:#334155">
+        <div><b style="color:#0f172a">1. 거래처 전용 필터링</b> · 공급 거래처 모아보기 및 단독/복수 납품처 구분</div>
+        <div><b style="color:#0f172a">2. 거래처별 운임·한계이익 분석</b> · 거점별 BCT 운임·단가 연동으로 톤당 한계이익 및 최적 출하 거점 산출</div>
+        <div><b style="color:#0f172a">3. 사일로 재고 현황 등</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 권역 리스트 화면 ===== -->
+  <section id="vList" class="view hidden">
+    <div class="pagebar">
+      <button type="button" class="pb-back" id="btnBack">← 홈</button>
+      <div class="pb-title" id="lBar"></div>
+      <div class="pb-act"><button type="button" class="pb-btn" id="lMapBtn">🗺️ 권역 지도</button></div>
+    </div>
+
+    <div class="rhead">
+      <div class="rn" id="rName"></div>
+      <div class="rs" id="rSub"></div>
+    </div>
+
+    <div class="bsum hidden" id="brandSum"></div>
+
+    <div class="searchbox">
+      <span class="mag">⌕</span>
+      <input id="qList" type="search" placeholder="이 권역에서 찾기" autocomplete="off">
+      <button type="button" class="clr hidden" id="qListClr" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <div class="chips" id="brandsList"></div>
+
+    <div class="list-head">
+      <div class="cnt"><b id="lCount">0</b> 곳</div>
+      <button type="button" class="lnk" id="lReset">필터 초기화</button>
+    </div>
+
+    <div id="list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="ybLinks" style="margin:0 0 10px">
+    <a class="ybBtn" href="https://drive.google.com/uc?export=download&amp;id=13dNvziQvR5DFjS4Ush9E1LK6V6GWPMS8" target="_blank" rel="noopener">📄 시멘트 통계연보 원문(PDF)</a>
+    <a class="ybBtn" href="https://drive.google.com/uc?export=download&amp;id=13iuVyxA6UwrgdxEKI1vzgOBx9NEjVCi6" target="_blank" rel="noopener">📊 레미콘 통계연보 원문(엑셀)</a>
+  </div>
+  <b>자료</b> · 시멘트 공장: 한국시멘트협회 「2025 시멘트산업 통계」(소성공장 10곳) · 유통기지: 「유통기지현황」(39개 지역 40개 기지)<br>
+  · 레미콘: 한국레미콘공업협회 「2025년 통계연보」(지역별 출하 1,074개 공장 전수, 2025년 출하 100% 반영)<br>
+  · 좌표: 공장 주소 기반 지오코딩 및 역·항만 기준 위치입니다.<br>
+  · 수록 범위: 시멘트 수급 2016~2025 · 레미콘 출하 1965~2025 · 지역·회사별 OPC/SC 2025.
+</footer>
+
+<section id="statsView" class="hidden">
+  <div class="mapbar statsbar">
+    <span class="ttl" id="statsTitle">연도별 통계</span>
+    <div class="mchips"></div>
+    <button type="button" class="x" id="btnCloseStats" aria-label="닫기">✕</button>
+  </div>
+  <div class="yrchips" id="yrChips"></div>
+  <div class="yrchips" id="hanilChipRow" style="padding:6px 0 8px"></div>
+  <div class="statsBody" id="statsBody"></div>
+</section>
+
+<section id="mapView" class="hidden">
+  <div class="mapcard">
+    <div class="mapbar">
+      <span class="ttl" id="mapTitle">지도</span>
+      <div class="mchips" id="mapChips"></div>
+      <button type="button" class="x" id="btnCloseMap" aria-label="지도 닫기">✕</button>
+    </div>
+    <div class="mapbody">
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+      <button type="button" class="distFab" id="btnDist" title="두 거점 간 5종 특수화물차 도로거리·통행료·유류비 추정">🚚 운반거리 재기</button>
+      <div class="distbar hidden" id="distBar"></div>
+      <div class="mapnote">지도 © NAVER</div>
+    </div>
+  </div>
+</section>
+
+<script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=r96sah6xec"></script>
+<script>
+/* ================= data ================= */
+var RM_RAW = '', CE_RAW = '', TM_RAW = '', YR_RAW = '', YS_RAW = '', CR_RAW = '', CS_RAW = '', VER_RAW = '';
+
+/* 회사별 색 — 특정 회사만 강조하지 않고 순위대로 같은 팔레트를 돌려 쓴다 */
+var BRAND_PALETTE = ['#1d6f42','#3b4ba0','#0d7a8c','#7a4a92','#2a6fb0','#8a6a2f','#4d5b63','#b0562f','#2f7a6b','#6b5aa8'];
+/* 시멘트사 색 — 같은 회사의 생산공장과 유통기지를 같은 색으로.
+   한일시멘트와 한일현대시멘트는 한 묶음으로 보고 한일 CI 남색(#1e40af)을 쓴다. */
+var CE_COLOR = {'한일시멘트':'#1e40af','쌍용C&E':'#c8102e','성신양회':'#1d6f42',
+  '삼표시멘트':'#0d7a8c','아세아시멘트':'#8a6a2f','한라시멘트':'#7a4a92','한국C&T':'#2f7a6b','대한시멘트':'#b0562f'};
+/* 묶음 규칙 — 한일현대시멘트는 한일시멘트 묶음에 들어간다 */
+var CE_ALIAS = {'한일현대시멘트':'한일시멘트'};
+var CE_LABEL = {'한일시멘트':'한일시멘트 · 한일현대'};
+function ceGroupOf(co){
+  var n = String(co||'');
+  var keys = Object.keys(CE_ALIAS);
+  for (var i=0;i<keys.length;i++){ if (n.indexOf(keys[i])>=0) return CE_ALIAS[keys[i]]; }
+  return n;
+}
+function ceGroupLabel(g){ return CE_LABEL[g] || g; }
+var RM_COLOR = '#64748b';   /* 레미콘 공장은 회사 구분 없이 한 색 */
+function ceColorOf(name){
+  var g = ceGroupOf(name);
+  if (CE_COLOR[g]) return CE_COLOR[g];
+  var n = String(name||'');
+  var keys = Object.keys(CE_COLOR);
+  for (var i=0;i<keys.length;i++){ if (n.indexOf(keys[i])>=0) return CE_COLOR[keys[i]]; }
+  for (var j=0;j<keys.length;j++){ var short = keys[j].replace('시멘트','').replace('양회',''); if (short.length>1 && n.indexOf(short)>=0) return CE_COLOR[keys[j]]; }
+  return '#5b6b78';
+}
+function tmColorOf(x){ return ceColorOf(String(x.co||'').split('·')[0]); }
+/* 유통기지 소속회사 — '한일시멘트·한라시멘트' → ['한일시멘트','한라시멘트'] */
+function tmCos(x){
+  return String((x&&x.co)||'').split('·').map(function(s){ return s.trim(); }).filter(Boolean);
+}
+var BRAND_COLOR = {};
+var BRAND_TAG = {};
+
+function parseRM(){
+  return RM_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    function nn(i){ var v=p[i]; return (v==null || v==='') ? null : +v; }
+    return {g:p[0], n:p[1], pl:p[2]||'', a:p[3], tel:p[4], t:+p[5]||0, lat:+p[6], lng:+p[7], b:p[8],
+            ms:nn(10), gw:nn(11), tot:nn(12), bp:nn(13), cap:nn(14)};
+  }).sort(function(x,y){ return (y.tot||0)-(x.tot||0) || y.t-x.t; });
+}
+function parseCE(){
+  return CE_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    return {g:p[0], co:p[1], pl:p[2], a:p[3], lat:+p[4], lng:+p[5]};
+  }).sort(function(x,y){ return x.g.localeCompare(y.g) || x.co.localeCompare(y.co) || x.pl.localeCompare(y.pl); });
+}
+function parseTM(){
+  return TM_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    return {g:p[0], n:p[1], co:p[2]||'', cap:+p[3]||0, silo:+p[4]||0, anchor:p[5], lat:+p[6], lng:+p[7]};
+  }).sort(function(x,y){ return y.cap-x.cap; });
+}
+
+var RM = parseRM(), CE = parseCE(), TM = parseTM();
+var GROUPS = ['서울·인천·경기','강원','충북','대전·세종·충남','전북','광주·전남','대구·경북','부산·울산·경남','제주'];
+var TM_GROUPS = ['서울·경기·강원','충남·충북','전남·전북','대구·경북','부산·울산·경남','제주'];
+/* 도서 외곽 공장 — 핀은 그대로 그리되 권역 화면 맞춤(bounds)에서는 뺀다.
+   대구·경북에 울릉도 2곳(130.8~130.9°E)이 있어, 함께 잡으면 동해 바다까지
+   화면에 들어와 대구·경북 본토가 작게 보인다. (서해5도가 자료에 들어와도 같다) */
+function isBoundOutlier(x){
+  if (!x) return false;
+  var la = +x.lat, ln = +x.lng;
+  if (isNaN(la) || isNaN(ln)) return false;
+  if (ln > 130.0 && la > 36.0) return true;   /* 울릉도·독도 */
+  if (ln < 125.2 && la > 37.4) return true;   /* 백령도·대청도 등 서해5도 */
+  return false;
+}
+var TYPE_NAME = {rm:'레미콘 공장', ce:'시멘트 공장', tm:'시멘트 유통기지'};
+
+var state = { mapCe: null, mapRmx: true, view:'home', type:'rm', q:'', brand:'all', group:null};
+var homeScroll = 0, qTimer = null, listRendered = 0;
+var map = null, layer = null, markerIndex = [];
+
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+function nf(n){ return (Math.round((n||0)*10)/10).toLocaleString('ko-KR'); }
+/* 부피·대수처럼 소수점이 의미 없는 값은 정수로 */
+function ni(n){ return Math.round(n||0).toLocaleString('ko-KR'); }
+function nv(n){ return (n==null || n<0) ? '—' : nf(n); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function gmap(name, addr, lat, lng){
+  var q = ((name||'')+' '+(addr||'')).trim();
+  if (lat!=null && lng!=null && !isNaN(lat) && !isNaN(lng)){
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(name||q) + '?c=' + lng + ',' + lat + ',15,0,0,0,dh';
+  }
+  return 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+}
+function gmapApp(name, addr, lat, lng){
+  if (lat!=null && lng!=null && !isNaN(lat) && !isNaN(lng)){
+    return 'nmap://place?lat=' + lat + '&lng=' + lng + '&name=' + encodeURIComponent(name||'위치') + '&appname=com.hanil.map';
+  }
+  var q = ((name||'')+' '+(addr||'')).trim();
+  return 'nmap://search?query=' + encodeURIComponent(q) + '&appname=com.hanil.map';
+}
+function telHref(t){ return 'tel:' + String(t||'').replace(/[^0-9+]/g,''); }
+/* 좌표로 바로 길찾기 — 네이버 지도 앱 우선, 없으면 웹 */
+function gdir(lat,lng,name){
+  return 'https://map.naver.com/p/directions/-/' + lng + ',' + lat + ',' + encodeURIComponent(name||'목적지') + '/-/car';
+}
+function gdirApp(lat,lng,name){
+  return 'nmap://route/car?dlat=' + lat + '&dlng=' + lng + '&dname=' + encodeURIComponent(name||'목적지') + '&appname=com.hanil.map';
+}
+function openNaver(el, ev){
+  var ua = navigator.userAgent || '';
+  if (!/Android|iPhone|iPad|iPod/i.test(ua)) return true;
+  var app = el.getAttribute('data-nmap');
+  var web = el.getAttribute('href');
+  if (!app) return true;
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var left = false;
+  function onHide(){ left = true; cleanup(); }
+  function cleanup(){
+    document.removeEventListener('visibilitychange', onVis);
+    window.removeEventListener('pagehide', onHide);
+    window.removeEventListener('blur', onHide);
+  }
+  function onVis(){ if (document.hidden) onHide(); }
+  document.addEventListener('visibilitychange', onVis);
+  window.addEventListener('pagehide', onHide);
+  window.addEventListener('blur', onHide);
+  try { window.location.href = app; } catch(e){}
+  setTimeout(function(){
+    cleanup();
+    if (!left && !document.hidden){
+      var w = window.open(web, '_blank', 'noopener');
+      if (!w) window.location.href = web;
+    }
+  }, 800);
+  return false;
+}
+/* 회사 분류는 『2025년 통계연보』의 회사명 그대로. 계열·지배구조로 묶지 않는다. (V3.14)
+   쌍용레미콘(주)·(주)쌍용산업(강릉)·(유)쌍용레미콘(부안), 정선 계열 9곳도
+   연보에 적힌 회사명 그대로 각자 한 업체로 센다. */
+function brandOf(name){
+  return String(name==null ? '' : name);
+}
+/* 칩에 올릴 주요 회사 — 2025 출하량 상위 10곳 (자료에서 자동 계산, 2곳 이상인 회사만) */
+var TOP_BRANDS = null;
+function topBrands(){
+  if (TOP_BRANDS) return TOP_BRANDS;
+  var m = {};
+  RM.forEach(function(x){
+    var b = brandOf(x.n, x.g);
+    if (!m[b]) m[b] = {n:b, tot:0, cnt:0};
+    m[b].tot += (x.tot||0); m[b].cnt++;
+  });
+  var arr = Object.keys(m).map(function(k){ return m[k]; })
+    .filter(function(x){ return x.cnt >= 2; })
+    .sort(function(a,b){ return b.tot - a.tot; });
+  TOP_BRANDS = arr.slice(0, 10).map(function(x){ return x.n; });
+  TOP_BRANDS.forEach(function(b,i){ BRAND_COLOR[b] = BRAND_PALETTE[i % BRAND_PALETTE.length]; });
+  return TOP_BRANDS;
+}
+function isTopBrand(b){ return topBrands().indexOf(b) >= 0; }
+/* 시멘트 공장(ce)은 권역이 아니라 회사 묶음(ceGroups)으로 나눈다 */
+function groupsOf(t){ return t==='rm' ? GROUPS : TM_GROUPS; }
+function itemsOf(t){
+  if (t==='rm') return RM;
+  if (t==='ce') return CE;
+  return TM;
+}
+function sum(arr, key){ var s=0; for (var i=0;i<arr.length;i++){ var v=arr[i][key]; if (v>0) s+=v; } return s; }
+function brandLabel(b){ return b==='all' ? '전체' : (b==='기타' ? '그 외 업체' : b); }
+/* 만 단위 소수 1자라 (540,321 → 540.3) */
+function man1(v){ return (v==null || isNaN(v)) ? '—' : nf(Math.round(v/1000)/10); }
+/* 한 회사(또는 '그 외 업체') 소속 공장들 */
+function brandList(b){
+  if (b==='기타') return RM.filter(function(x){ return !isTopBrand(brandOf(x.n, x.g)); });
+  return RM.filter(function(x){ return brandOf(x.n, x.g)===b; });
+}
+function brandPack(list){
+  var cnt=0, tot=0, ok=0, miss=0;
+  list.forEach(function(x){ cnt++; if (x.tot!=null){ tot += x.tot; ok++; } else miss++; });
+  return {cnt:cnt, tot:tot, ok:ok, miss:miss};
+}
+function chipDefs(){
+  /* 2025 출하 상위 회사 + 그 외 — 특정 회사만 따로 강조하지 않는다 */
+  var out = [['all','전체']];
+  topBrands().forEach(function(b){ out.push([b, b]); });
+  out.push(['기타','그 외 업체']);
+  return out;
+}
+function searchPlaceholder(t){
+  if (t==='ce') return '회사명 · 공장명으로 찾기';
+  if (t==='tm') return '기지명 · 역·항만으로 찾기';
+  return '회사명 · 주소로 찾기';
+}
+/* 요약 숫자 한 줄 — 유형별로 같은 문법을 쓴다 */
+function metricsOf(arr, t, group){
+  var out = [];
+  if (t==='rm'){
+    var sh = rmShipOf(group);
+    out.push('<span><span class="dim">출하</span> <b>'+man(sh)+'</b>만㎥</span>');
+  } else if (t==='ce'){
+    var sh2 = ceShipOf(group);
+    out.push('<span><span class="dim">내수</span> <b>'+man(sh2)+'</b>만톤</span>');
+  } else {
+    out.push('<span><span class="dim">저장</span> <b>'+nf(sum(arr,'cap'))+'</b> 톤</span>');
+    out.push('<span><span class="dim">사일로</span> <b>'+nf(sum(arr,'silo'))+'</b>기</span>');
+  }
+  return out.join('');
+}
+
+/* ================= home ================= */
+function renderTypes(){
+  document.querySelectorAll('#types button').forEach(function(b){
+    var t = b.getAttribute('data-type');
+    b.classList.toggle('on', t===state.type);
+    b.querySelector('.cnt').textContent = nf(itemsOf(t).length);
+  });
+}
+function renderChips(){
+  /* 시멘트 공장 — 목록에서 회사 chips로 회사를 바꿔 본다(홈은 회사 줄이 그 역할) */
+  if (state.type==='ce'){
+    var ch = $('brandsHome'), cl = $('brandsList');
+    if (ch){ ch.classList.add('hidden'); ch.innerHTML = ''; }
+    if (!cl) return;
+    if (state.view!=='list'){ cl.classList.add('hidden'); cl.innerHTML = ''; return; }
+    var cur = state.group || '__all__';
+    var defs = [['__all__','전체']].concat(ceGroups().map(function(g){ return [g.key, g.name]; }));
+    cl.classList.remove('hidden');
+    cl.innerHTML = defs.map(function(d){
+      var on = cur===d[0] ? ' on' : '';
+      return '<button type="button" data-cg="'+esc(d[0])+'" class="'+on+'">'+esc(d[1])+'</button>';
+    }).join('');
+    return;
+  }
+  var show = state.type==='rm';
+  ['brandsHome','brandsList'].forEach(function(id){
+    var box = $(id); if (!box) return;
+    box.classList.toggle('hidden', !show);
+    if (!show){ box.innerHTML=''; return; }
+    box.innerHTML = chipDefs().map(function(d){
+      var on = state.brand===d[0] ? ' on' : '';
+      return '<button type="button" data-b="'+d[0]+'" class="'+on+'">'+d[1]+'</button>';
+    }).join('');
+  });
+}
+function renderHomeRegions(){
+  var t = state.type, arr = itemsOf(t);
+  if (t==='ce'){ renderCeHomeRows(); return; }
+  var gs = groupsOf(t);
+  var html = '';
+  gs.forEach(function(g,i){
+    var sub = arr.filter(function(x){ return x.g===g; });
+    if (!sub.length) return;
+    html += '<button type="button" class="reg" data-g="'+esc(g)+'">'+
+      '<span class="reg-idx">'+('0'+(i+1)).slice(-2)+'</span>'+
+      '<span class="reg-bd">'+
+        '<span class="reg-hd"><span class="reg-name">'+esc(g)+'</span>'+
+          '<span class="reg-n"><b>'+nf(sub.length)+'</b>곳</span></span>'+
+        '<span class="reg-sub">'+metricsOf(sub, t, g)+'</span>'+
+      '</span>'+
+      '<span class="reg-go">›</span>'+
+    '</button>';
+  });
+  $('homeRegions').innerHTML = html;
+  var used = gs.filter(function(g){ return arr.some(function(x){ return x.g===g; }); }).length;
+  $('hSecTitle').textContent = t==='tm' ? '권역별 유통기지' : '권역별 공장';
+  $('hSecMeta').textContent = used + '개 권역 · ' + nf(arr.length) + '곳';
+}
+/* 시멘트 공장 홈 — 권역 대신 회사별 1줄(공장명 · 2025 내수 · OPC/SC) */
+function renderCeHomeRows(){
+  var gs = ceGroups(), html = '';
+  gs.forEach(function(g,i){
+    var names = g.plants.map(function(x){ return x.pl; }).join('·');
+    html += '<button type="button" class="reg" data-g="'+esc(g.key)+'">'+
+      '<span class="reg-idx">'+('0'+(i+1)).slice(-2)+'</span>'+
+      '<span class="reg-bd">'+
+        '<span class="reg-hd"><span class="reg-name">'+esc(g.name)+'</span>'+
+          '<span class="reg-n"><b>'+nf(g.plants.length)+'</b>곳</span></span>'+
+        '<span class="reg-sub">'+
+          '<span><span class="dim">공장</span> '+esc(names)+'</span>'+
+          '<span><span class="dim">내수</span> <b>'+man(g.tot)+'</b>만톤</span>'+
+          '<span><span class="dim">OPC</span> <b>'+man(g.opc)+'</b> · <span class="dim">SC</span> <b>'+man(g.sc)+'</b>만톤</span>'+
+        '</span>'+
+      '</span>'+
+      '<span class="reg-go">›</span>'+
+    '</button>';
+  });
+  html += '<button type="button" class="reg-all" data-g="__all__">'+
+    '<span>전체 시멘트 공장 <b>10곳</b> 보기</span><span class="go">›</span></button>';
+  $('homeRegions').innerHTML = html;
+  $('hSecTitle').textContent = '회사별 공장';
+  $('hSecMeta').textContent = gs.length + '개 회사 · ' + nf(CE.length) + '곳';
+}
+function renderNote(){
+  var t = state.type, n = $('note');
+  if (t==='rm'){
+    n.innerHTML = '한국레미콘공업협회 「2025년 통계연보」 기준입니다. 2025년 출하 실적이 있는 전국 1,074개 공장 전수와 공장별 출하량(민수·관수)을 담았습니다.';
+  } else if (t==='ce'){
+    n.innerHTML = '한국시멘트협회 회원사 소성공장 10곳을 <b>회사별</b>로 묶었습니다. <b>한일시멘트와 한일현대시멘트는 한 회사(한일시멘트)로 묶어</b> 공장·내수를 합산했습니다. 카드의 내수·OPC·SC는 <b>회사 기준(2025)</b> 출하량으로, 공장별 배분 자료는 협회에 공개되어 있지 않습니다. 한국C&T·대한시멘트는 OPC 소성공장 없이 SC만 생산해 이 목록에 없습니다.';
+  } else {
+    n.innerHTML = '한국시멘트협회 「유통기지현황」 39개 지역 · 40개 기지입니다. <b>소속회사</b>는 각 회사가 공개한 유통기지·출하장 자료를 종합했고, 한 기지에 여러 회사 사일로가 있으면 모두 적었습니다. 위치는 역·항만 기준 근사 좌표입니다.';
+  }
+}
+function resetInputs(){
+  $('qHome').value = ''; $('qList').value = '';
+  $('qHomeClr').classList.add('hidden'); $('qListClr').classList.add('hidden');
+  $('qHome').placeholder = searchPlaceholder(state.type);
+  $('qList').placeholder = state.type==='ce' ? '이 회사에서 찾기' : '이 권역에서 찾기';
+}
+function showHome(){
+  state.view = 'home'; state.group = null; state.q = ''; state.brand = 'all';
+  $('vList').classList.add('hidden');
+  $('vHome').classList.remove('hidden');
+  renderHomeView();
+  syncHomeBtn();
+}
+/* 홈 본문만 다시 그린다 (본문을 숨긴 채로도 호출) */
+function renderHomeView(){
+  resetInputs();
+  renderTypes();
+  renderChips(); renderHomeRegions(); renderNote();
+  syncHd();
+}
+function goHome(){
+  if (overlayOpen()) exitOverlay();
+  var y = homeScroll;
+  showHome();
+  window.scrollTo(0, y || 0);
+}
+
+/* ================= list ================= */
+function listItems(){
+  var t = state.type;
+  var arr = itemsOf(t).slice();
+  if (state.group && state.group!=='__all__'){
+    arr = arr.filter(function(x){ return t==='ce' ? ceGroupOf(x.co)===state.group : x.g===state.group; });
+  }
+  if (t==='rm' && state.brand!=='all'){
+    if (state.brand==='기타') arr = arr.filter(function(x){ return !isTopBrand(brandOf(x.n, x.g)); });
+    else arr = arr.filter(function(x){ return brandOf(x.n, x.g)===state.brand; });
+  }
+  var q = state.q.trim().toLowerCase();
+  if (q){
+    arr = arr.filter(function(x){
+      var hay = t==='ce' ? (x.co+' '+x.pl+' '+x.a) : (t==='tm' ? (x.n+' '+x.anchor+' '+x.co) : (x.n+' '+x.a));
+      return hay.toLowerCase().indexOf(q)>=0;
+    });
+  }
+  return arr;
+}
+function cardOf(x, t){
+  if (t==='rm'){
+    var b = brandOf(x.n, x.g);
+    var bpText = (x.bp ? 'B/P <b>'+nf(x.bp)+'</b>기' : '') + (x.bp && x.cap ? ' · ' : '') + (x.cap ? (x.bp?'':'B/P 성능 ')+'<b>'+ni(x.cap)+'</b>㎥/h' : '');
+    return '<article class="site">'+
+      '<div class="site-nm"><span class="nm-t">'+esc(x.n)+(x.pl?' '+esc(x.pl):'')+'</span></div>'+
+      '<div class="site-ad">'+esc(x.a)+'</div>'+
+      '<div class="site-meta">'+(x.tot!=null
+          ? '<span>2025 출하 <b>'+nf(x.tot)+'</b>㎥</span><i class="zsep"></i><span>민수 <b>'+nf(x.ms||0)+'</b> · 관수 <b>'+nf(x.gw||0)+'</b></span>'
+          : '<span>2025 출하 자료 미확인</span>')+'</div>'+
+      '<div class="site-meta">'+(x.t?'<span>믹서트럭 <b>'+nf(x.t)+'</b>대</span>':'<span>믹서트럭 자료 없음</span>')+(bpText?'<i class="zsep"></i><span>'+bpText+'</span>':'')+'</div>'+
+      '<div class="site-foot">'+
+        (x.tel ? '<a class="site-tel" href="'+telHref(x.tel)+'">☎ '+esc(x.tel)+'</a>'
+               : '<span class="site-tel dim">전화번호 없음</span>')+
+        '<div class="sacts">'+
+          '<button type="button" class="sact solid js-map" data-lat="'+x.lat+'" data-lng="'+x.lng+'" data-n="'+esc(x.n)+'">📍 지도</button>'+
+        '</div>'+
+      '</div></article>';
+  }
+  if (t==='ce'){
+    var csx = ceCompany(x.co);
+    return '<article class="site">'+
+      '<div class="site-nm"><span class="nm-t">'+esc(x.co)+'</span><span class="bg ce">'+esc(x.pl)+'</span></div>'+
+      '<div class="site-ad">'+esc(x.a)+'</div>'+
+      '<div class="site-meta">'+(csx
+        ? '<span>'+csx.y+' 내수 <b>'+nf(Math.round(csx.tot/1000))+'</b>천톤</span><i class="zsep"></i>'+
+          '<span>OPC <b>'+nf(Math.round(csx.opc/1000))+'</b> · SC <b>'+nf(Math.round(csx.sc/1000))+'</b>천톤</span>'
+        : '<span>회사 내수 자료 없음</span>')+'</div>'+
+      '<div class="site-foot"><span class="site-tel dim">'+esc(x.g)+'</span>'+
+        '<div class="sacts">'+
+          '<button type="button" class="sact solid js-map" data-lat="'+x.lat+'" data-lng="'+x.lng+'" data-n="'+esc(x.co+' '+x.pl)+'">📍 지도</button>'+
+        '</div>'+
+      '</div></article>';
+  }
+  return '<article class="site">'+
+    '<div class="site-nm"><span class="nm-t">'+esc(x.n)+'</span><span class="bg tm">유통기지</span></div>'+
+    '<div class="site-ad">'+esc(x.anchor)+' 기준</div>'+
+    '<div class="site-meta"><span class="co">소속 <b>'+nf(tmCos(x).length)+'개사</b>'+(tmCos(x).length?' · '+esc(tmCos(x).join(' · ')):'')+'</span></div>'+
+    '<div class="site-meta"><span>저장 <b>'+nf(x.cap)+'</b> 톤</span><i class="zsep"></i>'+
+      '<span>사일로 <b>'+nf(x.silo)+'</b> 기</span></div>'+
+    '<div class="site-foot"><span class="site-tel dim">'+esc(x.g)+'</span>'+
+      '<div class="sacts">'+
+        '<button type="button" class="sact solid js-map" data-lat="'+x.lat+'" data-lng="'+x.lng+'" data-n="'+esc(x.n+' 유통기지')+'">📍 지도</button>'+
+      '</div>'+
+    '</div></article>';
+}
+function distinctCompanies(arr){
+  var m = {}; arr.forEach(function(x){ m[brandOf(x.n||x.co||'', x.g)]=1; });
+  return Object.keys(m);
+}
+
+/* 회사 칩을 골랐을 때 그 회사의 공장 수·2025 출하 합계·비중을 목록 위에 보여 준다 */
+function renderBrandSum(){
+  var el = $('brandSum'); if (!el) return;
+  if (state.type==='ce'){ renderCeSum(el); return; }
+  var b = state.brand;
+  if (state.type!=='rm' || !b || b==='all'){ el.classList.add('hidden'); el.innerHTML = ''; return; }
+  var all = brandList(b);
+  var scopeG = (state.group && state.group!=='__all__') ? state.group : null;
+  var shown = scopeG ? all.filter(function(x){ return x.g===scopeG; }) : all;
+  var A = brandPack(all), S = brandPack(shown);
+  var natV = rmShipOf(null), regV = scopeG ? rmShipOf(scopeG) : natV;
+  function pc(v, base){ return (v!=null && base) ? (Math.round(v/base*1000)/10) : null; }
+  var pS = pc(S.tot, regV), pA = pc(A.tot, natV);
+  var name = brandLabel(b);
+  var h = '<div class="h">'+
+    '<span class="nm">'+esc(name)+'</span>'+
+    '<span class="sc">'+(scopeG ? esc(scopeG) : '전국')+'</span>'+
+    '<span class="n"><b>'+nf(S.cnt)+'</b>곳</span>'+
+    '<span class="n">2025 출하 <b>'+man1(S.tot)+'</b>만㎥</span>'+
+    (pS!=null ? '<span class="pc">'+(scopeG ? '권역' : '전체')+' 출하의 '+pS+'%</span>' : '')+
+    '</div>';
+  var r2;
+  if (scopeG){
+    r2 = '전국 '+esc(name)+' <b>'+nf(A.cnt)+'</b>곳 · <b>'+man1(A.tot)+'</b>만㎥'+
+      (pA!=null ? ' <span class="dim">(전체 출하 '+man(natV)+'만㎥의 '+pA+'%)</span>' : '');
+  } else {
+    r2 = '';
+  }
+  var note = (S.miss ? '2025 출하 확인 '+nf(S.ok)+'곳 · 미확인 '+nf(S.miss)+'곳 합산' : '');
+  el.innerHTML = h + (r2 ? '<div class="r">'+r2+'</div>' : '') + (note ? '<div class="n2">'+note+'</div>' : '');
+  el.classList.remove('hidden');
+}
+/* 시멘트 공장 목록 상단 — 내수 합계 · OPC · SC 3칸(만톤).
+   한일 묶음은 두 회사 개별 수치를 각주에 병기한다. */
+function renderCeSum(el){
+  var key = state.group, g = (key && key!=='__all__') ? ceGroup(key) : null;
+  var tot = 0, opc = 0, sc = 0, name, cnt;
+  if (g){
+    tot = g.tot; opc = g.opc; sc = g.sc; name = g.name; cnt = g.plants.length;
+  } else {
+    ceGroups().forEach(function(o){ tot += o.tot; opc += o.opc; sc += o.sc; });
+    name = '전체 시멘트 공장'; cnt = CE.length;
+  }
+  var h = '<div class="h">'+
+    '<span class="nm">'+esc(name)+'</span>'+
+    '<span class="sc">'+latestYear()+' 내수 · 회사 기준</span>'+
+    '<span class="n"><b>'+nf(cnt)+'</b>곳</span></div>'+
+    '<div class="cells">'+
+      '<div class="cell"><div class="k">내수 합계</div><div class="v">'+man(tot)+'<small>만톤</small></div></div>'+
+      '<div class="cell"><div class="k">OPC</div><div class="v">'+man(opc)+'<small>만톤</small></div></div>'+
+      '<div class="cell"><div class="k">SC</div><div class="v">'+man(sc)+'<small>만톤</small></div></div>'+
+    '</div>';
+  var foot = '';
+  if (g && g.cos.length > 1){
+    foot = g.cos.map(function(co){
+      var s = ceCompany(co);
+      return s ? esc(co)+' <b>'+man1(s.tot)+'</b>만톤 <span class="dim">(OPC '+man1(s.opc)+' · SC '+man1(s.sc)+')</span>' : '';
+    }).filter(Boolean).join('<br>');
+    foot += '<div class="n2">한일시멘트·한일현대시멘트 합산 · 공장별 배분 자료는 협회 미공개</div>';
+  } else if (g){
+    foot = '<div class="n2">'+esc(g.cos[0]||g.name)+' 전체 내수(공장별 배분 자료는 협회 미공개)</div>';
+  } else {
+    var cosIn = {};
+    ceGroups().forEach(function(gg){ gg.cos.forEach(function(c){ cosIn[c]=1; }); });
+    var ex = 0, exNames = [];
+    CS.filter(function(o){ return o.y===latestYear() && !cosIn[o.n]; }).forEach(function(o){
+      ex += (o.tot||0); exNames.push(o.n);
+    });
+    var cy = findY(YS, latestYear());
+    foot = '<div class="n2">소성공장이 없는 회원사('+esc(exNames.join('·'))+(ex?' '+man(ex)+'만톤':'')+') 제외'+
+      (cy?' · 회원사 전체 내수 '+man(cy.dom*1000)+'만톤':'')+'</div>';
+  }
+  el.innerHTML = h + (foot ? '<div class="r">'+foot+'</div>' : '');
+  el.classList.remove('hidden');
+}
+
+function renderList(){
+  var t = state.type, isAll = state.group==='__all__';
+  var arr = listItems();
+  var q = state.q.trim();
+
+  /* 머리말 */
+  var title, bar;
+  if (isAll && q){ title = '‘'+esc(q)+'’ 검색 결과'; bar = '검색 결과'; }
+  else if (isAll){ title = t==='ce' ? '전체 시멘트 공장' : brandLabel(state.brand); bar = title; }
+  else { title = esc(t==='ce' ? ceGroupLabel(state.group) : state.group); bar = t==='ce' ? ceGroupLabel(state.group) : state.group; }
+  $('rName').innerHTML = title;
+  $('lBar').textContent = bar;
+  var rs = [];
+  var bf = (t==='rm' && state.brand!=='all');
+  if (!bf) rs.push('<b>'+nf(arr.length)+'</b>곳');
+  if (isAll) rs.push(t==='ce' ? '회사별' : '전 권역');
+  if (t==='rm'){
+    rs.push((bf ? ((isAll?'전국':'권역')+' 출하 ') : '출하 ') +
+      '<b>'+man(isAll ? rmShipOf(null) : rmShipOf(state.group))+'</b>만㎥');
+    if (!bf) rs.push('회사 <b>'+nf(distinctCompanies(arr).length)+'</b>곳');
+  } else if (t==='ce'){
+    var cg = (state.group && state.group!=='__all__') ? ceGroup(state.group) : null;
+    if (cg){
+      rs.push(esc(cg.plants.map(function(x){ return x.pl; }).join(' · ')));
+    } else {
+      var byG = {};
+      arr.forEach(function(x){ byG[x.g] = (byG[x.g]||0)+1; });
+      rs.push(Object.keys(byG).map(function(k){ return esc(k)+' <b>'+nf(byG[k])+'</b>'; }).join(', '));
+    }
+  } else {
+    rs.push('저장 <b>'+nf(sum(arr,'cap'))+'</b> 톤');
+    rs.push('사일로 <b>'+nf(sum(arr,'silo'))+'</b> 기');
+  }
+  $('rSub').innerHTML = rs.join(' <span style="color:#c3cbd3">·</span> ');
+  $('lMapBtn').textContent = isAll ? '🗺️ 전국 지도' : (t==='ce' ? '🗺️ 회사 지도' : '🗺️ 권역 지도');
+  $('lCount').textContent = nf(arr.length);
+  $('qList').value = state.q;
+  $('qListClr').classList.toggle('hidden', !state.q);
+  $('qList').placeholder = isAll ? '전체에서 다시 찾기' : (t==='ce' ? '이 회사에서 찾기' : '이 권역에서 찾기');
+  $('lReset').classList.toggle('hidden', !(state.q || state.brand!=='all'));
+  renderBrandSum();
+
+  /* 목록 */
+  var box = $('list');
+  if (!arr.length){
+    box.innerHTML = '<div class="empty">조건에 맞는 항목이 없습니다.<br>검색어나 필터를 바꿔 보세요.</div>';
+    return;
+  }
+  var CAP = 400, html = '', shown = 0;
+  if (isAll && !q){
+    var gkeys = (t==='ce') ? ceGroups().map(function(o){ return o.key; }) : groupsOf(t);
+    gkeys.forEach(function(g){
+      var sub = arr.filter(function(x){ return t==='ce' ? ceGroupOf(x.co)===g : x.g===g; });
+      if (!sub.length || shown>=CAP) return;
+      var take = sub.slice(0, CAP-shown);
+      var extra = '';
+      if (t==='ce'){ var gg = ceGroup(g); extra = ' · 내수 '+man(gg?gg.tot:null)+'만톤'; }
+      html += '<div class="grp"><span>'+esc(t==='ce' ? ceGroupLabel(g) : g)+'</span><b>'+nf(sub.length)+'곳'+extra+'</b></div>';
+      html += take.map(function(x){ return cardOf(x,t); }).join('');
+      shown += take.length;
+    });
+  } else {
+    var take = arr.slice(0, CAP);
+    html = take.map(function(x){ return cardOf(x,t); }).join('');
+    shown = take.length;
+  }
+  if (arr.length > shown){
+    html += '<div class="empty">'+nf(arr.length-shown)+'곳이 더 있습니다. 검색어를 좁혀 보세요.</div>';
+  }
+  box.innerHTML = html;
+  listRendered = Date.now();
+}
+function openList(group, focusSearch){
+  if (state.view!=='list'){
+    homeScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+    try { history.pushState({v:'list'}, ''); } catch(e){}
+  }
+  state.view = 'list';
+  state.group = group;
+  $('vHome').classList.add('hidden');
+  $('vList').classList.remove('hidden');
+  renderChips();
+  renderList();
+  syncHd(); syncHomeBtn();
+  window.scrollTo(0,0);
+  if (focusSearch){
+    var q = $('qList');
+    q.value = state.q;
+    try { q.focus({preventScroll:true}); var n=q.value.length; q.setSelectionRange(n,n); } catch(e){}
+  }
+}
+
+/* ================= header height (sticky pagebar offset) ================= */
+function syncHd(){
+  var h = document.querySelector('header.hd');
+  if (!h) return;
+  document.documentElement.style.setProperty('--hdH', h.offsetHeight + 'px');
+}
+
+/* ================= map ================= */
+var GEO_CENTER = [36.3,127.8];
+function brandStyle(b){ return BRAND_COLOR[b] || '#8b96a2'; }
+
+/* 시멘트 생산공장 — 톱니지붕 + 굴뚝 */
+function svgFac(c){ return '<svg viewBox="0 0 30 28" width="28" height="26" aria-hidden="true">'+
+  '<path d="M2 24V13l6.5-5v5l6.5-5v5l6.5-5v16z" fill="'+c+'" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/>'+
+  '<rect x="23.2" y="4" width="4.6" height="20" rx="1" fill="'+c+'" stroke="#fff" stroke-width="1.9"/>'+
+  '</svg>'; }
+var SVG_FAC = svgFac('#64748b');
+/* 시멘트 유통기지 — 원통형 사일로(돔 + 호퍼) */
+function svgSilo(c){ return '<svg viewBox="0 0 24 28" width="22" height="26" aria-hidden="true">'+
+  '<path d="M6 8h12v11.6L12 25.2 6 19.6z" fill="'+c+'" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>'+
+  '<path d="M6 8C6 4.6 8.7 2 12 2s6 2.6 6 6z" fill="'+c+'" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" opacity=".82"/>'+
+  '<path d="M6.3 13.8h11.4" stroke="#fff" stroke-width="1.2" stroke-opacity=".9"/>'+
+  '</svg>'; }
+var SVG_SILO = svgSilo('#64748b');
+
+/* 레미콘 생산공장 — 배처플랜트(B/P) 실루엣(좌우 사일로 + 중앙 호퍼 + 지지대). 단일 중립색 + 흰 테두리 */
+var RMX_COLOR = '#475569';
+function svgMixer(c, w, h){
+  var col = c || RMX_COLOR;
+  var body = '<rect x="2.5" y="2.5" width="5" height="14" rx="2.5"/>'+
+    '<rect x="16.5" y="2.5" width="5" height="14" rx="2.5"/>'+
+    '<rect x="7.5" y="6.5" width="9" height="9.5"/>'+
+    '<polygon points="7,15.5 17,15.5 12,21.5"/>'+
+    '<rect x="4" y="15.5" width="2.4" height="6"/>'+
+    '<rect x="17.6" y="15.5" width="2.4" height="6"/>';
+  return '<svg viewBox="0 0 24 24" width="'+(w||20)+'" height="'+(h||20)+'" aria-hidden="true">'+
+    '<g fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linejoin="round">'+body+'</g>'+
+    '<g fill="'+col+'">'+body+'</g>'+
+    '<line x1="7.5" y1="7" x2="7.5" y2="15.5" stroke="#fff" stroke-width="1" opacity=".85"/>'+
+    '<line x1="16.5" y1="7" x2="16.5" y2="15.5" stroke="#fff" stroke-width="1" opacity=".85"/>'+
+  '</svg>';
+}
+var SVG_MIXER = svgMixer(RMX_COLOR, 11, 11);
+
+var NAVER_API_BASE = 'https://script.google.com/macros/s/AKfycbwTixnpYNFAdOqXU5m5dJ5lF9UXZKA0GvKNTfKEAm9Cx0akL5AyqWzg5YhOf3Ucltm6/exec';
+var mapMarkers = [], openInfoWin = null;
+function closeInfoWin(){ if (openInfoWin){ openInfoWin.close(); openInfoWin = null; } }
+function openMarkerPopup(m, x, t){
+  if (!map || !window.naver) return;
+  closeInfoWin();
+  var py = m._isFocus ? -62 : -22;
+  openInfoWin = new naver.maps.InfoWindow({
+    content: popupHtml(x, t),
+    borderWidth: 0,
+    backgroundColor: 'transparent',
+    disableAnchor: true,
+    pixelOffset: new naver.maps.Point(0, py)
+  });
+  openInfoWin.open(map, m);
+}
+function makeNaverMarker(x, t, html, w, h, ax, ay, zIdx){
+  var m = new naver.maps.Marker({
+    position: new naver.maps.LatLng(x.lat, x.lng),
+    zIndex: zIdx,
+    icon: { content: html, size: new naver.maps.Size(w, h), anchor: new naver.maps.Point(ax, ay) }
+  });
+  m._anchorY = ay;
+  m._openPop = function(){ openMarkerPopup(m, x, t); };
+  naver.maps.Event.addListener(m, 'click', function(){
+    if (distMode){
+      closeInfoWin();
+      onDistPick(x, t);
+    } else {
+      openMarkerPopup(m, x, t);
+    }
+  });
+  return m;
+}
+function mixerMarker(x){
+  return makeNaverMarker(x, 'rm', '<div class="mk-rmx">'+SVG_MIXER+'</div>', 16, 16, 8, 15, 300);
+}
+function factoryMarker(x){
+  return makeNaverMarker(x, 'ce', '<div class="mk-fac">'+svgFac(ceColorOf(x.co))+'</div>', 28, 26, 14, 24, 1400);
+}
+function siloMarker(x, colorOverride, dx, dy){
+  var c = colorOverride || tmColorOf(x);
+  var ox = dx || 0, oy = dy || 0;
+  return makeNaverMarker(x, 'tm', '<div class="mk-silo">'+svgSilo(c)+'</div>', 22, 26, 11-ox, 24-oy, 1200);
+}
+
+function popupHtml(it, type){
+  var xbtn = '<button type="button" class="pop-x" onclick="closeInfoWin()" aria-label="닫기">×</button>';
+  if (type==='rm'){
+    var ship = (it.tot!=null)
+      ? '<div class="pm"><span>2025 출하 <b>'+ni(it.tot)+'</b> ㎥</span></div>'+
+        '<div class="pm"><span>민수 <b>'+ni(it.ms||0)+'</b> ㎥</span><span>관수 <b>'+ni(it.gw||0)+'</b> ㎥</span></div>'
+      : '<div class="pm"><span class="dim">2025 출하 자료 미확인</span></div>';
+    var pbp = (it.bp ? 'B/P <b>'+nf(it.bp)+'</b>기' : '') + (it.bp && it.cap ? ' · ' : '') + (it.cap ? (it.bp?'':'B/P 성능 ')+'<b>'+ni(it.cap)+'</b> ㎥/h' : '');
+    return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt rm">레미콘</span>'+esc(it.n)+(it.pl?' '+esc(it.pl):'')+'</div>'+
+      (it.g?'<div class="pg">'+esc(it.g)+'</div>':'')+
+      '<div class="pa">'+(it.a?esc(it.a):'주소 자료 없음')+'</div>'+
+      ship+
+      '<div class="pm"><span>믹서트럭 <b>'+nv(it.t)+'</b> 대</span>'+(pbp?'<span>'+pbp+'</span>':'')+'</div>'+
+      '<div class="pm">'+(it.tel
+        ? '<span>☎ <a href="'+telHref(it.tel)+'" style="font-weight:800;color:#0f3d63">'+esc(it.tel)+'</a></span>'
+        : '<span class="dim">전화번호 없음</span>')+'</div>'+
+      '<div class="lnk"><a class="pl" href="'+gmap(it.n+(it.pl?' '+it.pl:''),it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.n+(it.pl?' '+it.pl:''),it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.n+(it.pl?' '+it.pl:'')).replace(/'/g,'')+'\')">🚚 운반거리 재기</button></div></div>';
+  }
+  if (type==='ce'){
+    var csx = ceCompany(it.co);
+    var ceShip = csx
+      ? '<div class="pm"><span>2025 내수 <b>'+man(csx.tot)+'</b> 만톤</span></div>'+
+        '<div class="pm"><span>OPC <b>'+man(csx.opc)+'</b> · SC <b>'+man(csx.sc)+'</b> 만톤</span></div>'+
+        '<div class="pm"><span class="dim">회사 기준(공장별 배분 미공개)</span></div>'
+      : '<div class="pm"><span class="dim">회사 내수 자료 없음</span></div>';
+    return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt" style="background:#5b3f8c">시멘트</span>'+esc(it.co)+' '+esc(it.pl)+'</div>'+
+      (it.g?'<div class="pg">'+esc(it.g)+(ceGroupOf(it.co)!==String(it.co)?' ('+esc(ceGroupLabel(ceGroupOf(it.co)))+' 묶음)':'')+'</div>':'')+
+      '<div class="pa">'+(it.a?esc(it.a):'주소 자료 없음')+'</div>'+
+      ceShip+
+      '<div class="lnk"><a class="pl" href="'+gmap(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" data-nmap="'+gmapApp(it.co+' '+it.pl+'공장',it.a,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc(it.co+' '+it.pl).replace(/'/g,'')+'\')">🚚 운반거리 재기</button></div></div>';
+  }
+  return '<div class="pop">'+xbtn+'<div class="pn"><span class="pt" style="background:#b06d13">유통기지</span>'+esc(it.n)+'</div>'+
+    '<div class="pa">'+esc(it.anchor)+' 기준</div>'+
+    '<div class="pm"><span>소속 <b>'+nf(tmCos(it).length)+'개사</b>'+(tmCos(it).length?' · '+esc(tmCos(it).join(' · ')):'')+'</span></div>'+
+    '<div class="pm"><span>저장 <b>'+nf(it.cap)+'</b> 톤</span><span>사일로 <b>'+nf(it.silo)+'</b> 기</span></div>'+
+    '<div class="lnk"><a class="pl" href="'+gmap('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" data-nmap="'+gmapApp('시멘트 유통기지 '+it.n,it.anchor,it.lat,it.lng)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">📍 네이버 지도로 보기</a><button type="button" class="pdist" onclick="startDistFrom('+it.lat+','+it.lng+',\''+esc('유통기지 '+it.n).replace(/'/g,'')+'\')">🚚 운반거리 재기</button></div></div>';
+}
+
+/* ---- 두 거점 간 거리 재기 (네이버 Directions 5 도로거리 + 직선거리 + 네이버 지도 길찾기) ---- */
+var distMode = false, distA = null, distB = null, distLine = null, distPinA = null, distPinB = null, distRoute = null;
+function haversineKm(a, b){
+  var R = 6371, rad = Math.PI/180;
+  var dLat = (b.lat - a.lat)*rad, dLng = (b.lng - a.lng)*rad;
+  var s = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1-s));
+}
+function itemLabel(x, t){
+  if (t==='rm') return x.n + (x.pl ? ' ' + x.pl : '');
+  if (t==='ce') return x.co + ' ' + x.pl;
+  return '유통기지 ' + x.n;
+}
+function naverRouteWeb(a, b){
+  return 'https://map.naver.com/p/directions/' + a.lng + ',' + a.lat + ',' + encodeURIComponent(a.name) +
+    '/' + b.lng + ',' + b.lat + ',' + encodeURIComponent(b.name) + '/-/car';
+}
+function naverRouteApp(a, b){
+  return 'nmap://route/car?slat=' + a.lat + '&slng=' + a.lng + '&sname=' + encodeURIComponent(a.name) +
+    '&dlat=' + b.lat + '&dlng=' + b.lng + '&dname=' + encodeURIComponent(b.name) + '&appname=remicon-cement-map';
+}
+function distAddrFormHtml(){
+  return '<div class="db-act" style="width:100%;margin-top:2px">'+
+    '<input id="distAddr" type="text" placeholder="주소·장소 입력 (예: 부천시청, 학의로 322)" style="flex:1 1 160px;min-width:140px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:8px;font:600 12px Pretendard,sans-serif" onkeydown="if(event.key===\'Enter\')searchDistAddr()">'+
+    '<button type="button" class="db-btn" id="distAddrBtn" onclick="searchDistAddr()" style="background:#1e40af;color:#fff;border-color:#1e40af">검색</button></div>'+
+    '<div id="distCandidates" class="db-cand" style="display:none"></div>';
+}
+function renderDistBar(){
+  var bar = $('distBar'), btn = $('btnDist');
+  if (btn) btn.classList.toggle('on', distMode);
+  if (!distMode && !distA){ bar.classList.add('hidden'); bar.innerHTML=''; return; }
+  bar.classList.remove('hidden');
+  if (!distA){
+    bar.innerHTML = '<div class="db-txt">지도에서 <b>첫 번째 거점</b>(핀 또는 아무 위치)을 누르거나 주소를 입력하세요.</div>'+
+      '<div class="db-act"><button type="button" class="db-btn" onclick="clearDist()">닫기</button></div>'+
+      distAddrFormHtml();
+    return;
+  }
+  if (!distB){
+    bar.innerHTML = '<div class="db-txt">출발 <b>'+esc(distA.name)+'</b> · 두 번째 거점을 누르거나 주소를 입력하세요. <span style="color:#1e40af;font-weight:700">(선택 후 약 3초 대기 시 네이버 실제 도로거리로 표시됩니다)</span></div>'+
+      '<div class="db-act"><button type="button" class="db-btn" onclick="clearDist()">취소</button></div>'+
+      distAddrFormHtml();
+    return;
+  }
+  var km = haversineKm(distA, distB).toFixed(1);
+  var distTxt = '';
+  if (distRoute && distRoute.loading){
+    distTxt = '네이버 실제 도로거리 계산 중… <span style="color:#64748b;font-size:11.5px">(약 3초 소요 · 직선 '+km+' km)</span>';
+  } else if (distRoute && distRoute.ok){
+    var h = Math.floor(distRoute.min / 60), m = distRoute.min % 60;
+    var dur = (h ? h+'시간 ' : '') + m + '분';
+    var tollTxt = distRoute.toll ? ' · 5종 통행료 ' + nf(distRoute.toll) + '원' : '';
+    var fuelTxt = distRoute.fuel ? ' · 유류비 약 ' + nf(distRoute.fuel) + '원' : '';
+    distTxt = '네이버 도로 <b style="font-size:13.5px;color:#1e40af">'+distRoute.km+' km</b> <span style="color:#64748b;font-size:11.5px">(약 '+dur+tollTxt+fuelTxt+' · 직선 '+km+' km)</span>';
+  } else {
+    distTxt = '직선 약 <b>'+km+' km</b> <span style="color:#64748b;font-size:11.5px">(도로 경로 미지원 구간)</span>';
+  }
+  bar.innerHTML = '<div class="db-txt"><b>'+esc(distA.name)+'</b> → <b>'+esc(distB.name)+'</b> · '+distTxt+
+    '<div style="margin-top:5px;padding:6px 9px;border-radius:7px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:11.5px;font-weight:700">💡 운송단가표를 제작자에게 전달하시면 이 거리를 기준으로 예상 운반비도 추정할 수 있습니다.</div>'+
+    '<div class="db-sub">※ 5종 특수화물차(경유 · 연비 3km/L) 통행료·유류비 기준이며, 교량 중량·높이 제한 도로는 네이버 지도 앱 내비게이션(화물차 설정)으로 확인하세요.</div></div>'+
+    '<div class="db-act"><a class="db-nav" href="'+naverRouteWeb(distA,distB)+'" data-nmap="'+naverRouteApp(distA,distB)+'" target="_blank" rel="noopener" onclick="return openNaver(this,event)">🚛 네이버 지도 경로 보기</a>'+
+    '<button type="button" class="db-btn" onclick="resetDist()">다시 재기</button><button type="button" class="db-btn" onclick="clearDist()">✕</button></div>';
+}
+function fetchNaverRoute(a, b){
+  distRoute = {loading: true};
+  renderDistBar();
+  var url = NAVER_API_BASE + '?action=route&start=' + a.lng + ',' + a.lat + '&goal=' + b.lng + ',' + b.lat;
+  fetch(url)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (distA !== a || distB !== b) return;
+      if (d && d.ok && d.distance != null){
+        var coords = (d.path && d.path.length) ? d.path.map(function(c){ return new naver.maps.LatLng(c[1], c[0]); }) : null;
+        distRoute = {ok: true, km: (d.distance/1000).toFixed(1), min: Math.round(d.duration/60), toll: d.tollFare || 0, fuel: d.fuelPrice || 0, coords: coords};
+      } else {
+        distRoute = {ok: false};
+      }
+      drawDistVisual();
+      renderDistBar();
+      fitDistSoon();   /* 도로 경로가 도착하면 그 경로 전체로 다시 맞춘다 (V3.16) */
+    })
+    .catch(function(){
+      if (distA !== a || distB !== b) return;
+      distRoute = {ok: false};
+      drawDistVisual();
+      renderDistBar();
+      fitDistSoon();
+    });
+}
+function clearDistLayers(){
+  if (distLine){ distLine.setMap(null); distLine = null; }
+  if (distPinA){ distPinA.setMap(null); distPinA = null; }
+  if (distPinB){ distPinB.setMap(null); distPinB = null; }
+}
+function makeDistDot(pt, color, title){
+  return new naver.maps.Marker({
+    position: new naver.maps.LatLng(pt.lat, pt.lng),
+    map: map,
+    zIndex: 4000,
+    title: title,
+    icon: {
+      content: '<div style="width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid '+color+';box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>',
+      size: new naver.maps.Size(14,14),
+      anchor: new naver.maps.Point(7,7)
+    }
+  });
+}
+function drawDistVisual(){
+  if (!map || !window.naver) return;
+  clearDistLayers();
+  if (distA) distPinA = makeDistDot(distA, '#1e40af', '출발: '+distA.name);
+  if (distB) distPinB = makeDistDot(distB, '#c8102e', '도착: '+distB.name);
+  if (distA && distB){
+    if (distRoute && distRoute.ok && distRoute.coords){
+      distLine = new naver.maps.Polyline({map:map, path:distRoute.coords, strokeColor:'#1e40af', strokeWeight:4, strokeOpacity:0.88});
+    } else {
+      distLine = new naver.maps.Polyline({
+        map:map,
+        path:[new naver.maps.LatLng(distA.lat,distA.lng), new naver.maps.LatLng(distB.lat,distB.lng)],
+        strokeColor:'#1e40af', strokeWeight:3, strokeStyle:'shortdash'
+      });
+    }
+  }
+}
+/* ---- 거리재기 지도 화면 맞춤 (V3.16) ----
+   ① 첫 거점만 정해졌을 때: 고른 곳으로 줌 14까지 당긴다(검색 후보를 골랐을 때만).
+   ② 두 거점이 정해졌을 때: 두 점(+도로 경로)이 아래 거리재기 바에 가리지 않고
+      한 화면에 들어오도록 fitBounds 한다. 경로 좌표가 도착하면 한 번 더 맞춘다. */
+var distFitTimer = null;
+function distFitMargin(){
+  var bar = $('distBar'), mapEl = $('map');
+  var h = (mapEl && mapEl.clientHeight) ? mapEl.clientHeight : 600;
+  var bottom = 28;
+  if (bar && !bar.classList.contains('hidden')){
+    /* 하단 거리재기 바가 지도의 아래쪽을 덮으므로 그 높이만큼은 비워 둔다 */
+    bottom = Math.min(Math.round(bar.offsetHeight) + 24, Math.round(h * 0.6));
+  }
+  return {top: 28, right: 30, bottom: bottom, left: 30};
+}
+function fitDistBounds(){
+  if (!map || !window.naver || !distA || !distB) return;
+  var pts = [new naver.maps.LatLng(distA.lat, distA.lng), new naver.maps.LatLng(distB.lat, distB.lng)];
+  if (distRoute && distRoute.ok && distRoute.coords && distRoute.coords.length) pts = pts.concat(distRoute.coords);
+  var b = new naver.maps.LatLngBounds(pts[0], pts[0]);
+  for (var i = 1; i < pts.length; i++) b.extend(pts[i]);
+  naver.maps.Event.trigger(map, 'resize');
+  map.fitBounds(b, distFitMargin());
+}
+function fitDistSoon(ms){
+  if (distFitTimer) clearTimeout(distFitTimer);
+  distFitTimer = setTimeout(function(){ distFitTimer = null; fitDistBounds(); }, ms == null ? 90 : ms);
+}
+function distFocusPoint(lat, lng){
+  if (!map || !window.naver) return;
+  var c = new naver.maps.LatLng(lat, lng), z = Math.max(map.getZoom(), 14);
+  if (z > map.getZoom() && typeof map.morph === 'function'){ map.morph(c, z); return; }
+  if (z > map.getZoom()) map.setZoom(z);
+  map.panTo(c);
+}
+function setDistPoint(lat, lng, name){
+  distCandReset();   /* 후보를 골라 찍었거나 지도에서 직접 짚었으면 리스트는 닫는다 ─ V3.15 */
+  var pt = {lat:+lat, lng:+lng, name:name};
+  if (!distA){ distA = pt; distB = null; distRoute = null; }
+  else { distB = pt; }
+  drawDistVisual();
+  if (distA && distB){ fetchNaverRoute(distA, distB); fitDistSoon(0); }   /* 두 거점 → 경로 전체 맞춤 */
+  else renderDistBar();
+}
+function startDistFrom(lat, lng, name){
+  distCandReset();
+  closeInfoWin();
+  distMode = true;
+  distA = {lat:+lat, lng:+lng, name:name};
+  distB = null;
+  distRoute = null;
+  drawDistVisual();
+  renderDistBar();
+}
+function onDistPick(x, t){
+  setDistPoint(x.lat, x.lng, itemLabel(x, t));
+}
+/* ---- 주소·장소 검색 후보 리스트 (V3.15) ----
+   검색어를 넣으면 바로 핀을 찍지 않고, ①지도 안 공장·기지 ②네이버 지오코드 ③Nominatim
+   세 곳의 결과를 모아 후보로 보여 준다. 고른 항목에만 핀을 찍는다. */
+var distCand = [], distCandSeq = 0, DIST_CAND_MAX = 10, DIST_CAND_DUP_KM = 0.05;   /* 50m */
+function distCandReset(){ distCand = []; distCandSeq++; }
+function distKey(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+function distOk(lat, lng){ return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && lat !== 0 && lng !== 0; }
+function distCandAdd(c){
+  if (distCand.length >= DIST_CAND_MAX) return;
+  var lat = +c.lat, lng = +c.lng;
+  if (!distOk(lat, lng)) return;
+  var key = distKey(c.title) + '|' + distKey(c.sub);
+  for (var i = 0; i < distCand.length; i++){
+    if (haversineKm({lat: lat, lng: lng}, distCand[i]) < DIST_CAND_DUP_KM) return;   /* 반경 50m 안은 같은 곳으로 본다 */
+    if (distKey(distCand[i].title) + '|' + distKey(distCand[i].sub) === key) return;   /* 이름·주소가 같은 항목은 하나만 */
+  }
+  distCand.push({lat: lat, lng: lng, badge: c.badge || '', title: c.title || '', sub: c.sub || ''});
+}
+/* 지도에 이미 있는 레미콘 공장·시멘트 공장·유통기지 중 검색어가 이름·공장명·회사·주소에 들어간 곳 (최대 3곳) */
+function distLocalCandidates(q){
+  var toks = String(q).toLowerCase().split(/\s+/).filter(Boolean), out = [], i, x;
+  if (!toks.length) return out;
+  function hit(str){ var h = distKey(str); for (var k = 0; k < toks.length; k++){ if (h.indexOf(toks[k]) < 0) return false; } return true; }
+  for (i = 0; i < RM.length && out.length < 3; i++){
+    x = RM[i];
+    if (!distOk(+x.lat, +x.lng) || !hit(x.n + ' ' + x.pl + ' ' + x.a)) continue;
+    out.push({lat: +x.lat, lng: +x.lng, badge: '레미콘', title: (x.n + ' ' + x.pl).trim(), sub: x.a || ''});
+  }
+  for (i = 0; i < CE.length && out.length < 3; i++){
+    x = CE[i];
+    if (!distOk(+x.lat, +x.lng) || !hit(x.co + ' ' + x.pl + ' ' + x.a)) continue;
+    out.push({lat: +x.lat, lng: +x.lng, badge: '시멘트', title: (x.co + ' ' + x.pl).trim(), sub: x.a || ''});
+  }
+  for (i = 0; i < TM.length && out.length < 3; i++){
+    x = TM[i];
+    if (!distOk(+x.lat, +x.lng) || !hit(x.n + ' ' + x.co + ' ' + x.anchor)) continue;
+    out.push({lat: +x.lat, lng: +x.lng, badge: '유통기지', title: '유통기지 ' + x.n, sub: [x.anchor, x.co].filter(Boolean).join(' · ')});
+  }
+  return out;
+}
+/* Nominatim 결과를 화면용 제목·부제로. addressdetails의 행정구역을 큰 단위→작은 단위로 이어
+   `경기도 · 부천시 · 원미구 · 중동 · 길주로`처럼 읽히게 한다(display_name 순서는 지역 설정에 따라 달라진다). */
+function distCleanNominatim(it){
+  var a = (it && it.address) || {};
+  var nm = String((it && it.name) || '').trim();
+  var road = String(a.road || a.pedestrian || a.footway || '').trim();
+  var num = String(a.house_number || '').trim();
+  var segs = [], seen = {};
+  function add(v){
+    v = String(v == null ? '' : v).trim();
+    if (v && v !== '대한민국' && v !== 'South Korea' && !seen[v]){ seen[v] = 1; segs.push(v); }
+  }
+  add(a.province || a.state);
+  add(a.city || a.town || a.municipality || a.county);
+  add(a.borough || a.city_district || a.district);
+  add(a.suburb || a.village || a.hamlet);
+  add(a.quarter || a.neighbourhood);
+  add(road);
+  add(num);
+  if (!segs.length){
+    segs = String((it && it.display_name) || '').replace(/\s*,\s*/g, ', ').split(',')
+      .map(function(s){ return s.trim(); })
+      .filter(function(s){ return s && s !== '대한민국' && s !== 'South Korea'; });
+  }
+  /* 제목: 장소 이름 → 도로명(+번지) → 가장 작은 행정구역 */
+  var title = nm || (road ? (road + (num ? ' ' + num : '')) : '') || segs[segs.length - 1] || String((it && it.display_name) || '');
+  /* 제목이 도로명(+번지)이면 부제에서 같은 값을 빼고, 장소 이름이면 도로·번지도 함께 보여 준다 */
+  var addrTitle = !nm && !!road;
+  var sub = segs.filter(function(s){ return s !== title && !(addrTitle && (s === road || s === num)); }).join(' · ');
+  if (!sub) sub = String((it && it.display_name) || '');
+  return {title: title, sub: sub};
+}
+function renderDistCand(note){
+  var box = $('distCandidates');
+  if (!box) return;
+  var n = distCand.length;
+  if (!n){
+    box.innerHTML = note ? '<div class="dc-empty">' + note + '</div>' : '';
+    box.style.display = note ? 'block' : 'none';
+    return;
+  }
+  var h = '<div class="dc-hd">검색 후보 ' + n + '곳 · 누르면 그 위치에 핀을 찍습니다</div>';
+  for (var i = 0; i < n; i++){
+    var c = distCand[i];
+    h += '<button type="button" onclick="pickDistCand(' + i + ')">' +
+      '<span class="dc-t">' + (c.badge ? '<span class="dc-b">' + esc(c.badge) + '</span>' : '') + esc(c.title) + '</span>' +
+      (c.sub ? '<span class="dc-s">' + esc(c.sub) + '</span>' : '') + '</button>';
+  }
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+function distCandPaint(q){
+  renderDistCand(distCand.length ? '' : '‘' + esc(q) + '’ 검색 중…');
+}
+function pickDistCand(i){
+  var c = distCand[i];
+  if (!c) return;
+  var first = !distA;   /* 첫 거점만 정해지는 경우에만 줌 14로 당긴다 (V3.16) */
+  /* setDistPoint가 distCandReset으로 리스트를 닫고 출발/도착 핀을 찍는다.
+     두 번째 거점이면 그 안에서 두 점·경로 전체가 화면에 맞춰진다. */
+  setDistPoint(c.lat, c.lng, c.title || (c.lat.toFixed(4) + ', ' + c.lng.toFixed(4)));
+  if (first) distFocusPoint(c.lat, c.lng);
+}
+function searchDistAddr(){
+  var inp = $('distAddr'), btn = $('distAddrBtn');
+  var q = (inp ? inp.value : '').trim();
+  if (!q) return;
+  var seq = ++distCandSeq;
+  distCand = [];
+  if (btn){ btn.disabled = true; btn.textContent = '찾는 중…'; }
+  /* ① 지도 안 공장·기지 — 바로 모아 보여 준다 */
+  var locals = distLocalCandidates(q), i;
+  for (i = 0; i < locals.length; i++) distCandAdd(locals[i]);
+  distCandPaint(q);
+  /* ②·③이 둘 다 끝나면 버튼을 되돌리고, 아무 후보도 없을 때만 안내를 남긴다 */
+  var pending = 2;
+  function settle(){
+    if (seq !== distCandSeq) return;
+    if (--pending > 0){ distCandPaint(q); return; }
+    if (btn){ btn.disabled = false; btn.textContent = '검색'; }
+    renderDistCand(distCand.length ? '' : '‘' + esc(q) + '’에 맞는 곳을 찾지 못했어요. 시·군·구와 도로명·동 이름을 조금 더 구체적으로 입력해 주세요.');
+  }
+  /* ② 네이버 지오코드(주소) — items 배열(최대 5) 또는 기존 단건 응답 */
+  fetch(NAVER_API_BASE + '?action=geocode&query=' + encodeURIComponent(q))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (seq !== distCandSeq) return;
+      var arr = [], it, la, ln;
+      if (d && d.ok){
+        if (d.items && d.items.length){
+          for (i = 0; i < d.items.length && arr.length < 5; i++){
+            it = d.items[i] || {};
+            la = +it.lat; ln = +it.lng;
+            if (!distOk(la, ln)) continue;
+            arr.push({lat: la, lng: ln, badge: '네이버 주소', title: it.road || it.jibun || it.address || q,
+              sub: (it.road && it.jibun) ? '지번 ' + it.jibun : ''});
+          }
+        } else if (d.lat && d.lng){
+          arr.push({lat: +d.lat, lng: +d.lng, badge: '네이버 주소', title: d.address || q, sub: ''});
+        }
+      }
+      for (i = 0; i < arr.length; i++) distCandAdd(arr[i]);
+      settle();
+    })
+    .catch(function(){ settle(); });
+  /* ③ Nominatim(장소·주소) — 최대 8건 */
+  fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=8&addressdetails=1&accept-language=ko&q=' + encodeURIComponent(q))
+    .then(function(r){ return r.json(); })
+    .then(function(arr){
+      if (seq !== distCandSeq) return;
+      if (arr && arr.length){
+        for (i = 0; i < arr.length && i < 8; i++){
+          var it = arr[i] || {}, la = +it.lat, ln = +it.lon;
+          if (!distOk(la, ln)) continue;
+          var nm = distCleanNominatim(it);
+          distCandAdd({lat: la, lng: ln, badge: '장소·주소', title: nm.title, sub: nm.sub});
+        }
+      }
+      settle();
+    })
+    .catch(function(){ settle(); });
+}
+function resetDist(){
+  distMode = true; distA = null; distB = null; distRoute = null;
+  distCandReset();
+  clearDistLayers();
+  renderDistBar();
+}
+function clearDist(){
+  distMode = false; distA = null; distB = null; distRoute = null;
+  distCandReset();
+  clearDistLayers();
+  renderDistBar();
+}
+
+function ensureMap(){
+  if (map) return true;
+  if (!window.naver || !naver.maps){ $('map').innerHTML =
+    '<div style="padding:28px 18px;font:14px/1.6 Pretendard,sans-serif;color:#33424f">네이버 지도를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 열어 주세요. 각 항목의 <b>길찾기</b>로도 이동할 수 있습니다.</div>'; return false; }
+  map = new naver.maps.Map('map', {
+    center: new naver.maps.LatLng(GEO_CENTER[0], GEO_CENTER[1]),
+    zoom: 7,
+    zoomControl: true,
+    zoomControlOptions: { position: naver.maps.Position.TOP_LEFT }
+  });
+  naver.maps.Event.addListener(map, 'zoom_changed', syncRmScale);
+  naver.maps.Event.addListener(map, 'click', function(ev){
+    closeInfoWin();
+    if (distMode && ev && ev.coord){
+      setDistPoint(ev.coord.lat(), ev.coord.lng(), '선택 위치 ('+ev.coord.lat().toFixed(4)+', '+ev.coord.lng().toFixed(4)+')');
+    }
+  });
+  syncRmScale();
+  return true;
+}
+function syncRmScale(){
+  if (!map) return;
+  var z = map.getZoom(), el = $('map');
+  el.classList.toggle('zs1', z < 8);
+  el.classList.toggle('zs2', z === 8);
+}
+function clearLayer(){
+  closeInfoWin();
+  for (var i=0;i<mapMarkers.length;i++) mapMarkers[i].setMap(null);
+  mapMarkers = [];
+  markerIndex = [];
+}
+var focusMark = null;
+var focusMarkerRef = null;
+var CUR_TIP_Y = 24.9;
+var CUR_HEAD_GAP = 2;
+function curAnchorY(marker){
+  var ay = (marker && marker._anchorY) ? marker._anchorY : 20;
+  return Math.round(CUR_TIP_Y + ay + CUR_HEAD_GAP);
+}
+var SVG_CUR = '<svg class="cur" viewBox="0 0 30 28" width="30" height="28" aria-hidden="true">'+
+  '<path d="M3.2 3.2h23.6L15 24.9z" fill="#e0400f" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>'+
+  '<path d="M10.4 7.2h9.2L15 15.6z" fill="#fff" opacity=".55"/></svg>';
+function clearFocusCursor(){
+  if (focusMarkerRef){ focusMarkerRef._isFocus = false; focusMarkerRef = null; }
+  if (focusMark){ focusMark.setMap(null); focusMark = null; }
+}
+function showFocusCursor(lat, lng, marker){
+  clearFocusCursor();
+  if (!map || !window.naver || lat==null || lng==null) return;
+  if (marker){ marker._isFocus = true; focusMarkerRef = marker; }
+  focusMark = new naver.maps.Marker({
+    position: new naver.maps.LatLng(+lat, +lng),
+    clickable: false,
+    zIndex: 5000,
+    icon: { content: '<div class="mk-cur">'+SVG_CUR+'</div>', size: new naver.maps.Size(30,28), anchor: new naver.maps.Point(15, curAnchorY(marker)) },
+    map: map
+  });
+}
+function focusLabel(o){
+  var x = o && o.x; if (!x) return '';
+  if (o.t==='rm') return x.n + (x.pl?' '+x.pl:'');
+  if (o.t==='ce') return x.co + ' ' + x.pl;
+  return x.n + ' 유통기지';
+}
+
+var mapGroupCur = null;   /* V3.17: 지도가 지금 그려져 있는 권역 (범례·회사 필터를 눌러도 이 권역 유지) */
+function drawMarkers(type, groupFilter, noFit){
+  if (!ensureMap()) return;
+  mapGroupCur = (type==='ce') ? null : (groupFilter || null);
+  clearLayer();
+  var bounds = [];
+
+  var showRmx = (type==='rm') ? !!state.mapRmx : !!state.mapRmx;
+  if (showRmx){
+    var rmArr = (type==='rm' && groupFilter) ? RM.filter(function(x){ return x.g===groupFilter; }) : RM;
+    rmArr.forEach(function(x){
+      var m = mixerMarker(x);
+      m.setMap(map);
+      mapMarkers.push(m);
+      markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'rm'});
+      if (type==='rm' && !isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
+    });
+  }
+
+  var ceArr = CE;
+  if (type==='ce' && groupFilter) ceArr = ceArr.filter(function(x){ return ceGroupOf(x.co)===groupFilter; });
+  if (state.mapCe) ceArr = ceArr.filter(function(x){ return ceGroupOf(x.co)===state.mapCe; });
+  ceArr.forEach(function(x){
+    var m = factoryMarker(x);
+    m.setMap(map);
+    mapMarkers.push(m);
+    markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'ce'});
+    if (type==='ce' && !isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
+  });
+
+  var activeCe = state.mapCe || (type==='ce' && groupFilter ? groupFilter : null);
+  var tmArr = (type==='tm' && groupFilter) ? TM.filter(function(x){ return x.g===groupFilter; }) : TM;
+  if (activeCe) tmArr = tmArr.filter(function(x){ return tmInCeGroup(x, activeCe); });
+  tmArr.forEach(function(x){
+    if (activeCe){
+      var m = siloMarker(x, ceColorOf(activeCe), 0, 0);
+      m.setMap(map); mapMarkers.push(m);
+      markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'tm'});
+    } else {
+      var groups = [];
+      tmCos(x).forEach(function(cn){ var g = ceGroupOf(cn); if (groups.indexOf(g)<0) groups.push(g); });
+      if (!groups.length) groups = [''];
+      var nG = groups.length;
+      groups.forEach(function(g, idx){
+        var dx = 0, dy = 0;
+        if (nG===2){ dx = idx===0 ? -5 : 5; }
+        else if (nG>2){
+          var ang = (-Math.PI/2) + (2*Math.PI*idx/nG);
+          dx = Math.round(7 * Math.cos(ang));
+          dy = Math.round(5 * Math.sin(ang));
+        }
+        var m = siloMarker(x, g ? ceColorOf(g) : null, dx, dy);
+        m.setMap(map); mapMarkers.push(m);
+        if (idx===0) markerIndex.push({m:m, lat:x.lat, lng:x.lng, x:x, t:'tm'});
+      });
+    }
+    if (type==='tm' && !isBoundOutlier(x)) bounds.push([x.lat,x.lng]);
+  });
+  if (!noFit){
+    var doFit = function(){
+      if (!bounds.length) return;
+      naver.maps.Event.trigger(map, 'resize');
+      if (bounds.length===1){
+        map.setCenter(new naver.maps.LatLng(bounds[0][0], bounds[0][1]));
+        map.setZoom(14);
+      } else if (!groupFilter){
+        var nb = new naver.maps.LatLngBounds(
+          new naver.maps.LatLng(33.05, 125.9),
+          new naver.maps.LatLng(38.65, 129.45)
+        );
+        map.fitBounds(nb, {top:18, right:18, bottom:18, left:18});
+      } else {
+        var nb2 = new naver.maps.LatLngBounds(
+          new naver.maps.LatLng(bounds[0][0], bounds[0][1]),
+          new naver.maps.LatLng(bounds[0][0], bounds[0][1])
+        );
+        for (var k=1;k<bounds.length;k++) nb2.extend(new naver.maps.LatLng(bounds[k][0], bounds[k][1]));
+        map.fitBounds(nb2, {top:24, right:24, bottom:24, left:24});
+      }
+    };
+    doFit();
+    setTimeout(doFit, 320);
+  }
+  var nShow;
+  if (type==='rm'){
+    nShow = state.mapCe ? (ceArr.length + tmArr.length)
+      : (groupFilter ? RM.filter(function(x){ return x.g===groupFilter; }).length : RM.length);
+  } else if (type==='ce'){
+    nShow = ceArr.length;
+  } else {
+    nShow = tmArr.length;
+  }
+  var sub = '';
+  if (state.mapCe) sub = ' · ' + ceGroupLabel(state.mapCe) + ' 공장·유통기지';
+  else if (groupFilter) sub = ' · ' + (type==='ce' ? ceGroupLabel(groupFilter) : groupFilter);
+  var ttlName = TYPE_NAME[type] + (type==='rm' ? '(협회 회원사)' : '');
+  $('mapTitle').textContent = ttlName + ' ' + nf(nShow) + '곳' + sub;
+  renderMapChips(type, groupFilter);
+  renderLegend(type);
+}
+function renderMapChips(type, cur){
+  var box = $('mapChips'), html;
+  if (type==='ce'){
+    html = '<button type="button" data-g=""'+(cur?'':' class="on"')+'>전국</button>' +
+      ceGroups().map(function(g){ return '<button type="button" data-g="'+esc(g.key)+'"'+(cur===g.key?' class="on"':'')+'>'+esc(g.name)+'</button>'; }).join('');
+    box.innerHTML = html;
+    box.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ state.mapCe = null; drawMarkers(state.type, b.getAttribute('data-g')||null); };
+    });
+    return;
+  }
+  var groups = groupsOf(type);
+  html = '<button type="button" data-g=""'+(cur?'':' class="on"')+'>전국</button>' +
+    groups.map(function(g){ return '<button type="button" data-g="'+esc(g)+'"'+(cur===g?' class="on"':'')+'>'+esc(g.replace('·인천','').replace('·세종',''))+'</button>'; }).join('');
+  box.innerHTML = html;
+  box.querySelectorAll('button').forEach(function(b){
+    b.onclick = function(){ drawMarkers(state.type, b.getAttribute('data-g')||null); };
+  });
+}
+function renderLegend(type){
+  var el = $('legend');
+  var rows = ceGroups().map(function(g){
+    var on = state.mapCe === g.key ? ' on' : '';
+    var shortName = g.key === '한일시멘트' ? '한일시멘트·현대' : g.name;
+    return '<div class="li ce'+on+'" data-ce="'+esc(g.key)+'" role="button" tabindex="0">'+
+      '<i class="ic">'+svgFac(ceColorOf(g.key))+'</i><i class="ic">'+svgSilo(ceColorOf(g.key))+'</i>'+
+      '<span>'+esc(shortName)+'</span></div>';
+  }).join('');
+  var rmxOn = state.mapRmx ? ' on' : '';
+  el.innerHTML = rows +
+    '<div class="li rmx'+rmxOn+'" role="button" tabindex="0"><i class="ic">'+svgMixer(RMX_COLOR, 11, 11)+'</i><span>레미콘 공장</span></div>'+
+    '<div class="li dim">💡 업체명 클릭 시 해당 업체만 표시 (다시 누르면 해제)</div>';
+  el.querySelectorAll('.ce').forEach(function(d){
+    var c = d.getAttribute('data-ce');
+    d.onclick = function(){
+      state.mapCe = (state.mapCe === c) ? null : c;
+      drawMarkers(state.type, mapGroupCur, true);   /* V3.17: 보고 있던 권역 유지 */
+    };
+  });
+  var rmxBtn = el.querySelector('.rmx');
+  if (rmxBtn){
+    rmxBtn.onclick = function(){
+      state.mapRmx = !state.mapRmx;
+      drawMarkers(state.type, mapGroupCur, true);   /* V3.17: 보고 있던 권역 유지 */
+    };
+  }
+}
+var lastMapFocus = null;
+function openMap(lat, lng, name, group){
+  /* V3.17: 레미콘 핀은 레미콘 공장 탭에서만 자동으로 켠다(시멘트 공장·유통기지 지도에서 1,074곳을 함께 그리지 않음) */
+  state.mapRmx = (state.type === 'rm');
+  state.mapCe = null;
+  lastMapFocus = (lat && lng) ? {lat:+lat, lng:+lng, name:name||''} : null;
+  enterOverlay('mapView');
+  setTimeout(function(){
+    if (!ensureMap()) return;
+    naver.maps.Event.trigger(map, 'resize');
+    if (lat && lng){
+      drawMarkers(state.type, null, true);
+      var target = markerIndex.reduce(function(best, o){
+        var d = (o.lat-lat)*(o.lat-lat)+(o.lng-lng)*(o.lng-lng);
+        return (!best || d < best.d) ? {o:o, d:d} : best;
+      }, null);
+      map.setCenter(new naver.maps.LatLng(+lat, +lng));
+      map.setZoom(15);
+      showFocusCursor(lat, lng, target ? target.o.m : null);
+      var lbl = target ? focusLabel(target.o) : (name||'');
+      if (lbl) $('mapTitle').textContent += ' · ' + lbl;
+      if (target && target.o.m._openPop) setTimeout(function(){ target.o.m._openPop(); }, 260);
+      setTimeout(function(){ map.setCenter(new naver.maps.LatLng(+lat, +lng)); map.setZoom(15); }, 520);
+    } else {
+      clearFocusCursor();
+      /* V3.17: 권역을 정하지 않고 연 지도는 서울·인천·경기부터 (전국 1,074곳은 버벅임) */
+      if (state.type === 'rm' && !group) group = GROUPS[0];
+      drawMarkers(state.type, group||null);
+    }
+  }, 90);
+}
+function closeMap(){ exitOverlay(); }
+
+/* ---- 제목줄은 항상 위에 두고, 그 아래 본문 영역만 바꿔 끼운다 ---- */
+var overlayScroll = 0;
+function overlayOpen(){
+  return !$('mapView').classList.contains('hidden') || !$('statsView').classList.contains('hidden');
+}
+function syncHomeBtn(){
+  $('btnHomeTop').classList.toggle('hidden', !overlayOpen() && state.view==='home');
+  if (!restoringUi) saveUiState();
+}
+function enterOverlay(id){
+  if (!overlayOpen()) overlayScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+  $('mapView').classList.add('hidden');
+  $('statsView').classList.add('hidden');
+  document.querySelector('main').classList.add('hidden');
+  document.querySelector('footer').classList.add('hidden');
+  document.body.classList.add('locked');
+  $(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+  syncHd(); syncHomeBtn();
+}
+function exitOverlay(){
+  lastMapFocus = null;
+  clearFocusCursor();            /* 지도 창을 나가면 역삼각형 커서는 지운다 */
+  if (!overlayOpen()) return;
+  $('mapView').classList.add('hidden');
+  $('statsView').classList.add('hidden');
+  document.querySelector('main').classList.remove('hidden');
+  document.querySelector('footer').classList.remove('hidden');
+  document.body.classList.remove('locked');
+  var y = overlayScroll; overlayScroll = 0;
+  window.scrollTo(0, y || 0);
+  syncHomeBtn();
+}
+function goHomeTop(){
+  $('mapView').classList.add('hidden');
+  $('statsView').classList.add('hidden');
+  document.querySelector('main').classList.remove('hidden');
+  document.querySelector('footer').classList.remove('hidden');
+  document.body.classList.remove('locked');
+  overlayScroll = 0;
+  showHome();
+  window.scrollTo(0,0);
+}
+
+
+/* ================= 연도별 실적 (V1.3 · 출하량 중심) ================= */
+var YR = [], YS = [], CR = [], CS = [];
+var STATS_REGIONS = ['서울·경인','강원','충북','대전·세종·충남','전북','광주·전남','경북','대구','경남','부산','울산','제주'];
+var CE_COMP = ['쌍용C&E','삼표시멘트','한일시멘트','한일현대시멘트','아세아시멘트','성신양회','한라시멘트','한국C&T','기타'];
+var statsYear = null;   /* null = 전체 추이 */
+var statsPicked = false;
+function pct(a,b){ return ((a-b)/b*100); }
+function fmtPct(v){ return (v>0?'+':'') + v.toFixed(1) + '%'; }
+function pct1(n){ return (Math.round(n*10)/10).toFixed(1); }
+
+function parseYR(){
+  return YR_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    function nn(i){ var v = p[i]; return (v==null || v==='') ? null : +v; }
+    var reg = [];
+    for (var i=6;i<18;i++) reg.push(nn(i));
+    return {y:+p[0], total:nn(1), growth:nn(2), plants:nn(3), companies:nn(4), util:nn(5), reg:reg, cap:nn(18)};
+  }).filter(function(o){ return o.y>=1900; }).sort(function(a,b){ return b.y-a.y; });
+}
+function parseYS(){
+  return YS_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    function nn(i){ var v = p[i]; return (v==null || v==='') ? null : +v; }
+    var comp = [];
+    for (var i=7;i<16;i++) comp.push(nn(i));
+    return {y:+p[0], dom:nn(1), pc:nn(3), truck:nn(4), vessel:nn(5), train:nn(6),
+            comp:comp, compTotal:nn(16), port:nn(17), blend:nn(18), prod:nn(19)};
+  }).filter(function(o){ return o.y>=1900; }).sort(function(a,b){ return b.y-a.y; });
+}
+function parseCR(){
+  return CR_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    return {y:+p[0], n:p[1], pc:+p[2], sc:+p[3], tot:+p[4]};
+  }).filter(function(o){ return o.y>=1900; });
+}
+function parseCS(){
+  return CS_RAW.split('\n').filter(Boolean).map(function(l){
+    var p = l.split('~');
+    return {y:+p[0], n:p[1], opc:+p[2], sc:+p[3], tot:+p[4]};
+  }).filter(function(o){ return o.y>=1900; });
+}
+/* 앱 권역(9개) ← 협회 권역(12개) 묶음 */
+var REG_MAP = {
+  '서울·인천·경기':[0], '강원':[1], '충북':[2], '대전·세종·충남':[3], '전북':[4],
+  '광주·전남':[5], '대구·경북':[6,7], '부산·울산·경남':[8,9,10], '제주':[11]
+};
+var LATEST_YEAR = null;
+function latestYear(){
+  if (LATEST_YEAR) return LATEST_YEAR;
+  var ys = YR.map(function(o){ return o.y; }).concat(YS.map(function(o){ return o.y; }));
+  LATEST_YEAR = ys.length ? Math.max.apply(null, ys) : 2025;
+  return LATEST_YEAR;
+}
+/* 권역(또는 전국) 레미콘 출하량(㎥) */
+function rmShipOf(group){
+  var r = findY(YR, latestYear());
+  if (!r) return null;
+  if (!group) return r.total;
+  var idxs = REG_MAP[group] || [], sm = 0, any = false;
+  idxs.forEach(function(i){ if (r.reg[i]!=null){ sm += r.reg[i]; any = true; } });
+  return any ? sm : null;
+}
+/* 권역 시멘트 내수(톤) — 협회 지역 구분만 있음 */
+function ceShipOf(group){
+  var y = latestYear(), nm = group;
+  if (group==='서울·인천·경기') nm = '수도권';
+  var rows = CR.filter(function(o){ return o.y===y && o.n===nm; });
+  return rows.length ? rows[0].tot : null;
+}
+/* 만 단위 (97,658,201 → 9,766) */
+function man(v){ return (v==null||isNaN(v)) ? '—' : nf(Math.round(v/10000)); }
+/* 회사별 OPC/SC 내수 (최신 연도) */
+function ceCompany(name){
+  var y = latestYear();
+  var rows = CS.filter(function(o){ return o.y===y && o.n===name; });
+  return rows.length ? rows[0] : null;
+}
+/* 시멘트사 묶음 — 소성공장이 있는 회사만. 2025 내수 큰 순.
+   한일시멘트+한일현대시멘트는 한 묶음으로 합산한다. */
+var CE_GROUP_LIST = null;
+function ceGroups(){
+  if (CE_GROUP_LIST) return CE_GROUP_LIST;
+  var m = {}, out = [];
+  CE.forEach(function(x){
+    var g = ceGroupOf(x.co);
+    if (!m[g]){ m[g] = {key:g, name:ceGroupLabel(g), plants:[], cos:[], tot:0, opc:0, sc:0, has:0}; out.push(m[g]); }
+    m[g].plants.push(x);
+    if (m[g].cos.indexOf(x.co) < 0) m[g].cos.push(x.co);
+  });
+  out.forEach(function(g){
+    g.cos.forEach(function(co){
+      var s = ceCompany(co);
+      if (s){ g.tot += (s.tot||0); g.opc += (s.opc||0); g.sc += (s.sc||0); g.has++; }
+    });
+  });
+  out.sort(function(a,b){ return (b.tot||0)-(a.tot||0) || b.plants.length-a.plants.length || a.name.localeCompare(b.name); });
+  CE_GROUP_LIST = out;
+  return out;
+}
+function ceGroup(key){ var arr = ceGroups(); for (var i=0;i<arr.length;i++){ if (arr[i].key===key) return arr[i]; } return null; }
+/* 유통기지의 소속회사들 중 하나라도 그 회사 묶음이면 참 */
+function tmInCeGroup(x, key){
+  var cos = String((x&&x.co)||'').split('·');
+  for (var i=0;i<cos.length;i++){ if (ceGroupOf(cos[i].trim())===key) return true; }
+  return false;
+}
+function statsYears(){
+  var set = {};
+  YR.forEach(function(o){ set[o.y]=1; });
+  YS.forEach(function(o){ set[o.y]=1; });
+  return Object.keys(set).map(Number).sort(function(a,b){ return b-a; });
+}
+function findY(arr, y){ var r = arr.filter(function(o){ return o.y===y; })[0]; return r || null; }
+function nzv(v, unit){ return (v==null || isNaN(v)) ? '—' : nf(v) + (unit||''); }
+function yoy(cur, prev){ return (cur==null || !prev) ? null : (cur-prev)/prev*100; }
+function stCard(title, sub, body){
+  return '<div class="stCard"><div class="stH"><h2>'+esc(title)+'</h2><span>'+esc(sub)+'</span></div>'+body+'</div>';
+}
+function bigCell(k, v, unit, d, cls){
+  var dc = 'd' + (cls==='up' ? ' up' : '') + (cls==='mute' ? ' mute' : '');
+  return '<div class="big"><div class="k">'+esc(k)+'</div><div class="v">'+v+(unit?'<small>'+unit+'</small>':'')+'</div>'+
+    (d?'<div class="'+dc+'">'+d+'</div>':'')+'</div>';
+}
+function barRow(name, v, max, txt){
+  var w = Math.max(2, Math.round((v/max)*100));
+  return '<div class="bar"><span class="n">'+esc(name)+'</span>'+
+    '<span class="t"><i style="width:'+w+'%"></i></span>'+
+    '<span class="v">'+(txt||nf(v))+'</span></div>';
+}
+function miniTable(rows){
+  return '<table class="miniTable">'+rows.map(function(r){
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';
+  }).join('')+'</table>';
+}
+function companyNote(){ return '회원사 OPC·SC 내수는 회사 기준이며 공장별 배분 값은 협회에 공개되어 있지 않습니다.'; }
+
+/* ---- 연도 칩 (시트에 연도가 늘면 자동으로 칩이 생긴다) ---- */
+function renderYearChips(){
+  var box = $('yrChips'), ys = statsYears();
+  var html = '<button type="button" data-y="trend" class="'+(statsYear===null?'on':'')+'">전체 추이</button>';
+  html += ys.map(function(y){
+    return '<button type="button" data-y="'+y+'" class="'+(statsYear===y?'on':'')+'">'+y+'</button>';
+  }).join('');
+  box.innerHTML = html;
+  var on = box.querySelector('button.on');
+  if (on) box.scrollLeft = Math.max(0, on.offsetLeft - 20);
+  var hbox = $('hanilChipRow');
+  if (hbox){
+    hbox.innerHTML = CE_COMPANIES.map(function(c){
+      return '<button type="button" data-y="'+c.k+'" class="'+(statsYear===c.k?'on':'')+'">'+c.label+'</button>';
+    }).join('');
+    var hon = hbox.querySelector('button.on');
+    if (hon) hbox.scrollLeft = Math.max(0, hon.offsetLeft - 20);
+  }
+}
+
+/* ---- 연도 하나 : 레미콘(출하) ---- */
+function rmYearCard(r, y){
+  if (!r) {
+    return stCard('레미콘 출하', y+'년 · 한국레미콘공업협회',
+      '<div class="empty" style="padding:16px 0;font-size:12px">'+y+'년 레미콘 자료가 아직 없습니다.</div>');
+  }
+  var prev = findY(YR, y-1);
+  var g = r.growth!=null ? r.growth : yoy(r.total, prev && prev.total);
+  var sumReg = 0, maxReg = 0, hasReg = false;
+  r.reg.forEach(function(v){ if (v!=null){ hasReg = true; sumReg += v; if (v>maxReg) maxReg = v; } });
+  var body = '<div class="bigRow">'+
+      bigCell('전국 출하량', r.total!=null?nf(r.total):'—', '㎥',
+              g!=null?('전년 대비 '+fmtPct(g)):'', g!=null?(g<0?'':'up'):'')+
+      (r.companies!=null
+        ? bigCell('회사 수', nf(r.companies), '개사', '', 'mute')
+        : '')+
+    '</div>';
+  if (hasReg){
+    body += '<div class="stH" style="margin:2px 0 6px"><h2 style="font-size:12.5px">권역별 출하량</h2><span>단위 ㎥ · 점유율</span></div>'+
+      '<div class="bars">'+ STATS_REGIONS.map(function(nm,i){
+        var v = r.reg[i];
+        if (v==null) return '';
+        var share = sumReg ? pct1(v/sumReg*100) : '—';
+        return barRow(nm, v, maxReg, nf(v)+'<em>'+share+'%</em>');
+      }).join('') + '</div>'+
+      '<div class="src">권역 순서는 협회 통계 기준(서울·경인 / 강원 / 충북 / 대전·세종·충남 / 전북 / 광주·전남 / 경북 / 대구 / 경남 / 부산 / 울산 / 제주)입니다. 권역별 출하량은 2000년부터 공개되어 그 이전 연도는 비어 있습니다.</div>';
+  } else {
+    body += '<div class="src">'+y+'년 권역별 출하량은 공개자료에 없습니다. 전국 수치는 위와 같습니다.</div>';
+  }
+  return stCard('레미콘 출하', y+'년 · 한국레미콘공업협회', body);
+}
+
+/* ---- 연도 하나 : 시멘트(내수) ---- */
+function ceYearCard(c, y){
+  if (!c) {
+    return stCard('시멘트 내수', y+'년 · 한국시멘트협회',
+      '<div class="empty" style="padding:16px 0;font-size:12px">'+(y<2016?('시멘트 수급 자료는 2016년부터 담겨 있습니다.'):(y+'년 시멘트 자료가 아직 없습니다.'))+'</div>');
+  }
+  var prev = findY(YS, y-1);
+  var gDom = yoy(c.dom, prev && prev.dom);
+  var csRows = CS.filter(function(o){ return o.y===y; });
+  var opc = csRows.reduce(function(a,b){ return a + (b.opc||0); }, 0);
+  var scc = csRows.reduce(function(a,b){ return a + (b.sc||0); }, 0);
+  var hasSplit = csRows.length > 0;
+  var body = '<div class="bigRow three">'+
+      bigCell('내수(국내출하)', c.dom!=null?nf(c.dom):'—', '천톤', gDom!=null?('전년 '+fmtPct(gDom)):'', gDom!=null?(gDom<0?'':'up'):'')+
+      bigCell('OPC 내수', hasSplit?nf(Math.round(opc/1000)):'—', '천톤', hasSplit?'보통포틀랜드':'품종 구분 없음', 'mute')+
+      bigCell('SC 내수', hasSplit?nf(Math.round(scc/1000)):'—', '천톤', hasSplit?'슬래그시멘트':'품종 구분 없음', 'mute')+
+    '</div>';
+  /* 회원사별 판매·회원사별 내수는 넣지 않는다 — 공장 카드의 OPC·SC 내수가 그 역할을 한다 */
+  var tr = [['트럭(육송)', c.truck], ['선박(해송)', c.vessel], ['철도', c.train]].filter(function(x){ return x[1]!=null; });
+  var trSum = tr.reduce(function(s2,x){ return s2+x[1]; }, 0);
+  var maxT = tr.length ? Math.max.apply(null, tr.map(function(x){ return x[1]; })) : 1;
+  if (tr.length){
+    body += '<div class="stH" style="margin:14px 0 6px"><h2 style="font-size:12.5px">운송수단별 수송량</h2><span>'+y+' · 천톤</span></div>'+
+      '<div class="bars">'+ tr.map(function(x){
+        var share = trSum ? pct1(x[1]/trSum*100) : '—';
+        return barRow(x[0], x[1], maxT, nf(x[1])+'<em>'+share+'%</em>');
+      }).join('') + '</div>'+
+      '<div class="src">수송 합계 '+nf(trSum)+'천톤(수출 물량 포함) · 1인당 소비 '+nzv(c.pc)+'kg.</div>';
+  }
+  var regs = CR.filter(function(o){ return o.y===y; }).sort(function(a,b){ return b.tot-a.tot; });
+  if (regs.length){
+    var regSum = regs.reduce(function(s2,x){ return s2+x.tot; }, 0);
+    var maxR = regs[0].tot;
+    body += '<div class="stH" style="margin:14px 0 6px"><h2 style="font-size:12.5px">지역별 내수(국내출하)</h2><span>'+y+' · 톤</span></div>'+
+      '<div class="bars">'+ regs.map(function(x){
+        var share = regSum ? pct1(x.tot/regSum*100) : '—';
+        return barRow(x.n, x.tot, maxR, nf(x.tot)+'<em>'+share+'%</em>');
+      }).join('') + '</div>'+
+      '<div class="src">「2025 시멘트산업 통계」 지역별·제품별 내수(OPC·SC) 기준입니다. 협회 지역 구분은 시·도 단위(수도권·강원·충북·충남·전북·전남·경북·경남·부산·제주)이고 합계는 '+nf(regSum)+'톤입니다.</div>';
+  }
+  return stCard('시멘트 내수', y+'년 · 한국시멘트협회', body);
+}
+function glanceCard(r, c, y){
+  var csRows = CS.filter(function(o){ return o.y===y; });
+  var rows = [];
+  if (c) rows.push(['시멘트 내수('+y+')', nf(c.dom)+' 천톤']);
+  if (csRows.length) rows.push(['시멘트 OPC / SC 내수('+y+')',
+    nf(Math.round(csRows.reduce(function(a,b){return a+(b.opc||0);},0)/1000))+' / '+
+    nf(Math.round(csRows.reduce(function(a,b){return a+(b.sc||0);},0)/1000))+' 천톤']);
+  rows.push(['시멘트 킬른 공장', nf(CE.length)+'곳']);
+  rows.push(['시멘트 유통기지', nf(TM.length)+'개 기지 · '+nf(1063500)+' 톤']);
+  if (r) rows.push(['레미콘 출하량('+y+')', nf(r.total)+' ㎥']);
+  if (r) rows.push(['레미콘 공장 수('+y+'년 말)', nf(r.plants)+'곳']);
+  rows.push(['본 지도 등록(현재)', '시멘트 '+nf(CE.length)+' · 유통기지 '+nf(TM.length)+'곳 · 레미콘 '+nf(RM.length)]);
+  return stCard('한눈에', y+'년 출하 실적 vs 현재 등록', miniTable(rows)+
+    '<div class="ybLinks"><a class="ybBtn" href="https://drive.google.com/uc?export=download&amp;id=13dNvziQvR5DFjS4Ush9E1LK6V6GWPMS8" target="_blank" rel="noopener">📄 시멘트 통계연보 원문</a><a class="ybBtn" href="https://drive.google.com/uc?export=download&amp;id=13iuVyxA6UwrgdxEKI1vzgOBx9NEjVCi6" target="_blank" rel="noopener">📊 레미콘 통계연보 원문</a></div>'+
+    '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」·「2026 Cement in Korea」 / 한국레미콘공업협회 「2025년 통계연보 최종(26. 7. 3.)」.</div>');
+}
+
+/* ---- 전체 추이 (다년간 종합 대시보드) ---- */
+function yoyPill(v){
+  if (v==null || isNaN(v)) return '<span class="yp">—</span>';
+  if (Math.abs(v)<0.05) return '<span class="yp">0.0%</span>';
+  return '<span class="yp '+(v>0?'up':'down')+'">'+(v>0?'▲':'▼')+' '+Math.abs(v).toFixed(1)+'%</span>';
+}
+/* 연도 막대 + 전년비 배지 */
+function yearBars(rows, fmt){
+  var max = 0;
+  rows.forEach(function(r){ if (r.v>max) max = r.v; });
+  if (!(max>0)) max = 1;
+  return '<div class="ybars">'+rows.map(function(r){
+    var w = Math.max(2, Math.round((r.v||0)/max*100));
+    return '<div class="ybar"><span class="yy">'+r.y+'</span>'+
+      '<span class="t"><i style="width:'+w+'%"></i></span>'+
+      '<span class="vv">'+fmt(r.v)+'</span><span class="yg">'+yoyPill(r.g)+'</span></div>';
+  }).join('')+'</div>';
+}
+/* 누적 막대(연도별) — 품종 구성(perc) 또는 운송수단(절대값) */
+function stackBarsSVG(rows, keys, colors, opt){
+  opt = opt || {};
+  if (!rows.length) return '';
+  var W = 360, H = opt.h || 172, L = 34, R = 6, T = 10, B = 20;
+  var n = rows.length;
+  var sums = rows.map(function(r){ return keys.reduce(function(s,k){ return s + (r[k]>0?r[k]:0); }, 0); });
+  var max = Math.max.apply(null, sums) || 1;
+  var top = opt.perc ? 100 : max;
+  var step = (W - L - R) / n;
+  var bw = Math.min(opt.bw || 18, step*0.66);
+  var g = '', bars = '';
+  [0,0.5,1].forEach(function(f){
+    var yy = T + (1-f)*(H-T-B);
+    g += '<line x1="'+L+'" y1="'+yy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+yy.toFixed(1)+'" stroke="#e7eef4" stroke-width="1"/>'+
+      '<text x="'+(L-4)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="8.5" fill="#8b98a4">'+
+      (opt.perc ? Math.round(top*f)+'%' : (opt.fmt?opt.fmt(top*f):nf(top*f)))+'</text>';
+  });
+  rows.forEach(function(r,i){
+    var x = L + i*step + (step-bw)/2;
+    var acc = 0, tot = sums[i] || 1;
+    keys.forEach(function(k,ki){
+      var v = r[k]>0 ? r[k] : 0;
+      var h = (opt.perc ? (v/tot) : (v/top)) * (H-T-B);
+      if (!(h>0)) return;
+      bars += '<rect x="'+x.toFixed(1)+'" y="'+(H-B-h-acc).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0.6,h).toFixed(1)+'" fill="'+colors[ki]+'"/>';
+      acc += h;
+    });
+    if (i % (n>8?2:1) === 0){
+      bars += '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="8.5" fill="#8b98a4">'+String(r.y).slice(2)+'</text>';
+    }
+  });
+  var legend = '<div class="clegend">'+keys.map(function(k,i){
+    return '<span><i style="background:'+colors[i]+'"></i>'+esc(opt.names?opt.names[i]:k)+'</span>';
+  }).join('')+'</div>';
+  return '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+g+bars+'</svg>'+legend+'</div>';
+}
+/* 100% 구성 막대 */
+function shareBar(parts){
+  var tot = parts.reduce(function(s,p){ return s+(p.v||0); }, 0) || 1;
+  return '<div class="sbar">'+parts.map(function(p){
+    return '<i style="width:'+(p.v/tot*100).toFixed(1)+'%;background:'+p.color+'" title="'+esc(p.name)+'"></i>';
+  }).join('')+'</div>'+
+  '<div class="clegend">'+parts.map(function(p){
+    return '<span><i style="background:'+p.color+'"></i>'+esc(p.name)+' '+nf(p.v)+' · '+pct1(p.v/tot*100)+'%</span>';
+  }).join('')+'</div>';
+}
+/* 요약 KPI 상자 */
+function kpiBox(title, sub, value, unit, g, rows){
+  return '<div class="kpi"><div class="kh">'+esc(title)+' <span>'+esc(sub)+'</span></div>'+
+    '<div class="kv">'+value+'<small>'+unit+'</small></div>'+
+    '<div style="margin-top:1px">'+yoyPill(g)+'</div>'+
+    rows.map(function(r){ return '<div class="krow"><span>'+esc(r[0])+'</span><b>'+r[1]+'</b><i>'+esc(r[2]||'')+'</i></div>'; }).join('')+
+    '</div>';
+}
+/* 권역별(앱 9권역) 출하량 */
+function regRow(r){
+  return Object.keys(REG_MAP).map(function(name){
+    var s = 0, any = false;
+    REG_MAP[name].forEach(function(i){ if (r.reg[i]!=null){ s += r.reg[i]; any = true; } });
+    return {name:name, v: any ? s : null};
+  });
+}
+function trendHtml(){
+  var ly = latestYear();
+  var yrAsc = YR.filter(function(o){ return o.total!=null; }).slice().sort(function(a,b){ return a.y-b.y; });
+  var ysAsc = YS.filter(function(o){ return o.dom!=null; }).slice().sort(function(a,b){ return a.y-b.y; });
+  var html = '', srcAll = '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」·「2026 Cement in Korea」 / 한국레미콘공업협회 「2025년 통계연보 최종(26. 7. 3.)」.</div>';
+
+  /* 1) 핵심 요약 — 최근 10년 최고·최저 / 최근 연도 증감 */
+  var w10 = ly - 9;
+  var rm10 = yrAsc.filter(function(o){ return o.y>=w10; });
+  var ce10 = ysAsc.filter(function(o){ return o.y>=w10; });
+  if (rm10.length && ce10.length){
+    function pick(arr, key, big){ return arr.reduce(function(b,o){ return (b==null || (big? o[key]>b[key] : o[key]<b[key])) ? o : b; }, null); }
+    var rmL = rm10[rm10.length-1], rmMax = pick(rm10,'total',true), rmMin = pick(rm10,'total',false);
+    var ceL = ce10[ce10.length-1], ceMax = pick(ce10,'dom',true), ceMin = pick(ce10,'dom',false);
+    var gR = rmL.growth!=null ? rmL.growth : yoy(rmL.total, (findY(YR, rmL.y-1)||{}).total);
+    var gC = yoy(ceL.dom, (findY(YS, ceL.y-1)||{}).dom);
+    var chgR = rm10[0].total ? (rmL.total-rm10[0].total)/rm10[0].total*100 : null;
+    var chgC = ce10[0].dom ? (ceL.dom-ce10[0].dom)/ce10[0].dom*100 : null;
+    html += stCard('핵심 요약', w10+'~'+ly+' · 최근 10년',
+      '<div class="kpigrid">'+
+        kpiBox('시멘트', ceL.y+'년 내수 · 천톤', nf(ceL.dom), '천톤', gC, [
+          ['최고', nf(ceMax.dom), ceMax.y],
+          ['최저', nf(ceMin.dom), ceMin.y],
+          ['변화', (chgC>=0?'+':'')+pct1(chgC)+'%', '10년간']
+        ])+
+        kpiBox('레미콘', rmL.y+'년 출하 · 만㎥', man(rmL.total), '만㎥', gR, [
+          ['최고', man(rmMax.total), rmMax.y],
+          ['최저', man(rmMin.total), rmMin.y],
+          ['변화', (chgR>=0?'+':'')+pct1(chgR)+'%', '10년간']
+        ])+
+      '</div>'+
+      '<div class="src">시멘트는 내수(국내출하, 수출 제외), 레미콘은 전국 출하량(협회 연보) 기준입니다. 10년 변화는 '+(w10)+'년 대비 '+ly+'년입니다.</div>');
+  }
+
+  /* 2) 두 시장 나란히 — 최근 10년(2016~) 같은 연도 축 */
+  var cmpYears = [];
+  for (var i=0;i<10;i++) cmpYears.push(ly-i);
+  html += stCard('시멘트·레미콘 나란히', '최근 10년 · '+cmpYears[cmpYears.length-1]+'~'+cmpYears[0]+' · 증감률 비교',
+    sTable(['연도','시멘트 내수(천톤)','증감','레미콘 출하(만㎥)','증감'], cmpYears.map(function(y){
+      var r = findY(YR,y), c = findY(YS,y);
+      var gr = r && r.total!=null ? (r.growth!=null ? r.growth : yoy(r.total,(findY(YR,y-1)||{}).total)) : null;
+      var gc = c && c.dom!=null ? yoy(c.dom,(findY(YS,y-1)||{}).dom) : null;
+      return [y, c&&c.dom!=null?nf(c.dom):'—', yoyPill(gc), r&&r.total!=null?man(r.total):'—', yoyPill(gr)];
+    }), 'compact')+
+    '<div class="insight">'+(function(){
+      var gl = (findY(YR,ly)||{}).growth, gc2 = yoy((findY(YS,ly)||{}).dom, (findY(YS,ly-1)||{}).dom);
+      var msg = (gl!=null && gc2!=null)
+        ? ('시멘트 '+fmtPct(gc2)+' · 레미콘 '+fmtPct(gl)+' — 두 시장이 같은 방향으로 움직였는지 한눈에 봅니다.')
+        : '두 시장의 연도별 증감률을 나란히 비교합니다.';
+      return msg + ' <button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button>';
+    })()+'</div>'+cmpWhyBoxHtml(cmpYears));
+
+  /* 3) 양회사별 전국 점유율 추이 — 2016~2025 · 7개사 */
+  html += ceCompanyShareCard();
+
+  /* 4) 지역별 양회사 점유율 — 2025 · 10개 지역 */
+  html += ceRegShareCard();
+
+  /* 5) 시멘트 품종 구성 — 2025 내수 OPC·SC */
+  var cs25 = CS.filter(function(o){ return o.y===ly; });
+  var fbody = '';
+  if (cs25.length){
+    var opcSum = cs25.reduce(function(a,b){ return a+(b.opc||0); }, 0);
+    var scSum = cs25.reduce(function(a,b){ return a+(b.sc||0); }, 0);
+    fbody += '<div class="stH" style="margin:2px 0 5px"><h2 style="font-size:12.5px">'+ly+' 내수 품종 구성</h2><span>천톤</span></div>'+
+      shareBar([{name:'OPC(보통포틀랜드)', v:Math.round(opcSum/1000), color:'#17557f'},
+                {name:'SC(슬래그)', v:Math.round(scSum/1000), color:'#7fae8c'}])+
+      '<div class="src">회원사 OPC·SC 내수는 회사 기준입니다(공장별 배분은 협회 미공개).</div>';
+  }
+  html += stCard('시멘트 품종 구성', '2025 내수 · OPC · SC 비중', fbody || '<div class="empty" style="padding:12px 0;font-size:12px">품종 자료가 아직 없습니다.</div>');
+
+  /* 6) 운송수단별 연도별 추이 (물량 · 구성비 · 표) */
+  var trRows = ysAsc.filter(function(o){ return o.truck!=null || o.vessel!=null || o.train!=null; });
+  if (trRows.length){
+    var TRK = ['truck','vessel','train'], TRC = ['#17557f','#3f8ab8','#9dc3d6'], TRN = ['육송(트럭·BCT)','해송(선박)','철도'];
+    var trTot = function(o){ return (o.truck||0)+(o.vessel||0)+(o.train||0); };
+    var trShare = function(o,k){ var t = trTot(o); return t ? (o[k]||0)/t*100 : null; };
+    var tbody = '<div class="stH" style="margin:2px 0 4px"><h2 style="font-size:12.5px">운송수단별 수송량</h2><span>'+trRows[0].y+'~'+trRows[trRows.length-1].y+' · 천톤 누적</span></div>'+
+      stackBarsSVG(trRows, TRK, TRC, {h:186, fmt:function(v){ return Math.round(v/1000)+'k'; }, names:TRN});
+    tbody += '<div class="stH" style="margin:16px 0 4px"><h2 style="font-size:12.5px">구성비 변화</h2><span>연도별 비중 %</span></div>'+
+      stackBarsSVG(trRows, TRK, TRC, {h:150, perc:true, names:TRN});
+    tbody += '<div class="stH" style="margin:16px 0 6px"><h2 style="font-size:12.5px">연도별 수송량</h2><span>천톤</span></div>'+
+      '<div class="tblwrap"><table class="sTable compact"><thead><tr>'+
+      ['연도','육송','해송','철도','합계'].map(function(h){ return '<th>'+h+'</th>'; }).join('')+
+      '</tr></thead><tbody>'+trRows.slice().reverse().map(function(o){
+        return '<tr><td>'+o.y+'</td><td>'+nf(o.truck||0)+'</td><td>'+nf(o.vessel||0)+'</td><td>'+nf(o.train||0)+'</td><td>'+nf(trTot(o))+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+    var t0 = trRows[0], t1 = trRows[trRows.length-1];
+    if (t1 !== t0 && trShare(t0,'train')!=null && trShare(t1,'train')!=null){
+      var rO = trShare(t0,'train'), rN = trShare(t1,'train');
+      tbody += '<div class="insight">철도 비중은 '+t0.y+'년 <b>'+pct1(rO)+'%</b> → '+t1.y+'년 <b>'+pct1(rN)+'%</b> ('+
+        (rN-rO>=0?'+':'')+pct1(rN-rO)+'%p)로 움직였고, '+t1.y+'년은 육송 <b>'+pct1(trShare(t1,'truck'))+'%</b> · 해송 <b>'+
+        pct1(trShare(t1,'vessel'))+'%</b> · 철도 <b>'+pct1(rN)+'%</b>입니다.'+
+        '<button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button></div>'+
+        whyTransHtml(trRows);
+    }
+    tbody += '<div class="src">운송수단별 수송량은 수출 물량이 포함되어 내수('+nf(ceL.dom)+'천톤)보다 큽니다. 화면의 모든 값은 한국시멘트협회 연도별 수급 통계 기준입니다.</div>';
+
+    html += stCard('시멘트 운송수단별 추이', '육상 · 해상 · 철도 · 2016~'+ly, tbody);
+  }
+
+  /* 7) 레미콘 출하 추이 — 최근 10년 막대 + 전체 흐름 */
+  var rmRows = rm10.slice().sort(function(a,b){ return b.y-a.y; }).map(function(o){
+    return {y:o.y, v:o.total, g:(o.growth!=null?o.growth:yoy(o.total,(findY(YR,o.y-1)||{}).total))};
+  });
+  var shipAll = yrAsc.map(function(o){ return [o.y, o.total/1000000]; });
+  var firstY = yrAsc.length?yrAsc[0].y:null;
+  var rbody = yearBars(rmRows, function(v){ return man(v); });
+  if (shipAll.length){
+    rbody += '<div class="stH" style="margin:16px 0 4px"><h2 style="font-size:12.5px">1965년부터 전체 흐름</h2><span>백만㎥</span></div>'+
+      chartSVG([{name:'전국 출하량', color:'#17557f', data:shipAll}], {h:130, fmt:function(v){ return v.toFixed(0); }});
+  }
+  html += stCard('레미콘 출하 추이', '한국레미콘공업협회 · '+firstY+'~'+ly,
+    rbody+'<div class="src">위 막대는 최근 10년(단위 만㎥)과 전년 대비 증감률입니다. 공장별 출하량은 공개자료에 없어 전국·권역 값만 담았습니다.</div>');
+
+  /* 8) 레미콘 권역별 비교 — 최근 6년 + 점유율 변화 */
+  var regYears = [];
+  for (var j=0;j<6;j++) regYears.push(ly-j);
+  var regRows = regYears.map(function(y){ var r = findY(YR,y); return r ? {y:y, rows:regRow(r), total:r.total} : null; }).filter(Boolean);
+  if (regRows.length>=2){
+    var newest = regRows[0], oldest = regRows[regRows.length-1];
+    var head = ['권역'].concat(regRows.map(function(o){ return o.y; })).concat(['점유율 변화']);
+    var rows = Object.keys(REG_MAP).map(function(name, idx){
+      var cells = [name];
+      regRows.forEach(function(o){ var v = o.rows[idx].v; cells.push(v!=null?man(v):'—'); });
+      var sNew = newest.rows[idx].v!=null ? newest.rows[idx].v/newest.total*100 : null;
+      var sOld = oldest.rows[idx].v!=null ? oldest.rows[idx].v/oldest.total*100 : null;
+      var d = (sNew!=null && sOld!=null) ? sNew-sOld : null;
+      cells.push(d!=null ? '<span class="'+(d>0?'up':'down')+'">'+(d>=0?'+':'')+pct1(d)+'%p</span>' : '—');
+      return cells;
+    });
+    /* 점유율이 가장 크게 오르고 내린 권역 */
+    var deltas = Object.keys(REG_MAP).map(function(name, idx){
+      var sNew = newest.rows[idx].v!=null ? newest.rows[idx].v/newest.total*100 : null;
+      var sOld = oldest.rows[idx].v!=null ? oldest.rows[idx].v/oldest.total*100 : null;
+      return {name:name, d:(sNew!=null&&sOld!=null)?sNew-sOld:null,
+              sNew:sNew, sOld:sOld, vNew:newest.rows[idx].v, vOld:oldest.rows[idx].v};
+    }).filter(function(o){ return o.d!=null; }).sort(function(a,b){ return b.d-a.d; });
+    var up = deltas[0], down = deltas[deltas.length-1];
+    var tChg = (oldest.total && newest.total!=null) ? (newest.total-oldest.total)/oldest.total*100 : null;
+    var polyRow = ['전국'].concat(regRows.map(function(o){ return man(o.total); })).concat(['100.0%']);
+    rows.push(polyRow);
+    var note = '';
+    if (up && down){
+      note = '<div class="insight">'+(oldest.y)+'→'+(newest.y)+' 점유율은 <b>'+esc(up.name)+'</b> '+
+        pct1(up.sOld)+'% → '+pct1(up.sNew)+'% (<b>'+(up.d>=0?'+':'')+pct1(up.d)+'%p</b>)로 가장 크게 올랐고, '+
+        '<b>'+esc(down.name)+'</b> '+pct1(down.sOld)+'% → '+pct1(down.sNew)+'% ('+(down.d>=0?'+':'')+pct1(down.d)+'%p)로 가장 크게 내렸습니다.'+
+        '<button type="button" class="whyBtn" aria-expanded="false">(분석 ▾)</button></div>'+
+        whyBoxHtml(oldest, newest, up, down, tChg);
+    }
+    html += stCard('레미콘 권역별 출하 비교', '최근 6년 · 단위 만㎥ · 점유율 %p',
+      '<div class="tblwrap">'+'<table class="sTable compact"><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+
+      '</tr></thead><tbody>'+rows.map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '</tbody></table></div>'+ note +
+      '<div class="src">앱의 9개 권역 기준으로 협회 12개 권역을 묶었습니다(대구·경북, 부산·울산·경남 등). 권역별 출하량은 2000년부터 공개됩니다. 표가 화면보다 길면 옆으로 밀어서 볼 수 있습니다.</div>');
+  }
+
+  /* 9) 자료 범위 */
+  html += stCard('한눈에', '자료 범위와 등록 현황',
+    miniTable([
+      ['시멘트 연도 범위', (ysAsc.length?ysAsc[0].y+' ~ '+ysAsc[ysAsc.length-1].y+' ('+ysAsc.length+'개 연도)':'—')],
+      ['레미콘 연도 범위', (firstY||'—')+' ~ '+ly+' ('+yrAsc.length+'개 연도)'],
+      ['시멘트 품종 구분', (CS.length?CS[0].y+' · OPC/SC':'—')],
+      ['본 지도 등록(현재)', '시멘트 '+nf(CE.length)+' · 유통기지 '+nf(TM.length)+'곳 · 레미콘 '+nf(RM.length)]
+    ])+srcAll);
+  return html;
+}
+/* ---- 라인 차트 ---- */
+function chartSVG(series, opt){
+  opt = opt || {};
+  var W = 360, H = opt.h || 148, L = 40, R = 8, T = 10, B = 22;
+  var xs = [], ys = [];
+  series.forEach(function(s){ s.data.forEach(function(d){ xs.push(d[0]); ys.push(d[1]); }); });
+  if (!xs.length) return '';
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+  var y1 = Math.max.apply(null, ys); if (!(y1>0)) y1 = 1;
+  (function(){ var v = y1*1.04, pw = Math.pow(10, Math.floor(Math.log10(v))), n = v/pw;
+    y1 = (n<=1?1:n<=1.5?1.5:n<=2?2:n<=2.5?2.5:n<=3?3:n<=4?4:n<=5?5:n<=6?6:n<=8?8:10) * pw; })();
+  var y0 = 0;
+  function px(x){ return L + (x1===x0 ? 0 : (x-x0)/(x1-x0))*(W-L-R); }
+  function py(y){ return T + (1-(y-y0)/(y1-y0))*(H-T-B); }
+  var g = '';
+  [0,0.5,1].forEach(function(f){
+    var v = y0 + (y1-y0)*f, yy = py(v);
+    g += '<line x1="'+L+'" y1="'+yy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+yy.toFixed(1)+'" stroke="#e7eef4" stroke-width="1"/>'+
+         '<text x="'+(L-4)+'" y="'+(yy+3).toFixed(1)+'" text-anchor="end" font-size="8.5" fill="#8b98a4">'+(opt.fmt?opt.fmt(v):nf(v))+'</text>';
+  });
+  var ticks = (x1-x0)>24 ? [x0, Math.round((x0+x1)/2), x1] : [x0, x1];
+  ticks.forEach(function(t,i){
+    g += '<text x="'+px(t).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+(i===0?'start':(i===ticks.length-1?'end':'middle'))+'" font-size="8.5" fill="#8b98a4">'+t+'</text>';
+  });
+  var p = '';
+  series.forEach(function(s){
+    var data = s.data.slice().sort(function(a,b){ return a[0]-b[0]; });
+    var d = data.map(function(q){ return px(q[0]).toFixed(1)+','+py(q[1]).toFixed(1); }).join(' ');
+    p += '<polyline fill="none" stroke="'+s.color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+d+'"/>';
+    var last = data[data.length-1];
+    p += '<circle cx="'+px(last[0]).toFixed(1)+'" cy="'+py(last[1]).toFixed(1)+'" r="2.6" fill="'+s.color+'"/>';
+  });
+  var legend = series.length>1 ? '<div class="clegend">'+series.map(function(s){
+    return '<span><i style="background:'+s.color+'"></i>'+esc(s.name)+'</span>'; }).join('')+'</div>' : '';
+  return '<div class="chartwrap"><svg viewBox="0 0 '+W+' '+H+'" role="img">'+g+p+'</svg>'+legend+'</div>';
+}
+/* 시멘트·레미콘 나란히 표 '사유' — 두 시장 증감 차이·역행 배경 */
+function cmpWhyBoxHtml(cmpYears){
+  var yOld = cmpYears[cmpYears.length-1], yNew = cmpYears[0];
+  var rOld = findY(YR,yOld), rNew = findY(YR,yNew), cOld = findY(YS,yOld), cNew = findY(YS,yNew);
+  function pc(v){ return (v==null || isNaN(v)) ? '—' : ((v>=0?'+':'')+pct1(v)+'%'); }
+  var rChg = (rOld&&rNew&&rOld.total&&rNew.total!=null) ? (rNew.total-rOld.total)/rOld.total*100 : null;
+  var cChg = (cOld&&cNew&&cOld.dom&&cNew.dom!=null) ? (cNew.dom-cOld.dom)/cOld.dom*100 : null;
+  var oppYears = [];
+  cmpYears.slice().sort(function(a,b){ return a-b; }).forEach(function(y){
+    var r = findY(YR,y), c = findY(YS,y);
+    var gr = r&&r.total!=null ? (r.growth!=null ? r.growth : yoy(r.total,(findY(YR,y-1)||{}).total)) : null;
+    var gc = c&&c.dom!=null ? yoy(c.dom,(findY(YS,y-1)||{}).dom) : null;
+    if (gr!=null && gc!=null && ((gr<0 && gc>0) || (gr>0 && gc<0))) oppYears.push(y+'년(시멘트 '+pc(gc)+' / 레미콘 '+pc(gr)+')');
+  });
+  var summary = yOld+'→'+yNew+'년 기준 시멘트 내수 <b class="'+((cChg!=null&&cChg<0)?'vdown':'vup')+'">'+pc(cChg)+'</b>, 레미콘 출하 <b class="'+((rChg!=null&&rChg<0)?'vdown':'vup')+'">'+pc(rChg)+'</b>'
+    + (oppYears.length ? ' · 특히 '+oppYears.join(', ')+'처럼 두 지표가 반대로 움직이거나 감소 폭 차이가 나는 해가 있습니다.' : '입니다.');
+  return '<div class="whyBox hidden">'+
+    '<div class="wb" style="margin-top:0;padding-top:0;border-top:0"><b>두 시장 증감 차이·역행 이유</b> · '+summary+'</div>'+
+    '<div class="wr"><span class="tag cause">집계 범위</span><b>전체 내수 vs 회원사 출하</b>'+
+      '<div class="wx">시멘트 내수는 비회원사·현장 B/P·2차제품(PC·파일·블록)·드라이모르타르(레미탈)까지 모두 포함됩니다. 반면 레미콘 통계는 협회 <b>회원사 출하량만</b> 잡히고 비회원사·대형 현장 B/P 물량은 빠집니다.</div></div>'+
+    '<div class="wr"><span class="tag cause">수요처 시차</span><b>토목·마감 물량 vs 착공(골조)</b>'+
+      '<div class="wx">시멘트 내수는 반도체·인프라 대형 토목 현장 B/P와 마감용 몰탈·2차제품 수요가 시차를 두고 버텨 줄 수 있지만, 주택·건축 착공이 줄면 레미콘(기초·골조)은 먼저 꺾입니다.</div></div>'+
+    '<div class="wr"><span class="tag cause">고강도 배합</span><b>㎥당 단위 시멘트량 증가</b>'+
+      '<div class="wx">레미콘 출하 부피(㎥)가 줄더라도 24~30MPa 이상 고강도 규격 비중이 올라가면 1㎥당 들어가는 시멘트량이 늘어, 시멘트 감소 폭이 레미콘보다 작거나 역행할 수 있습니다.</div></div>'+
+    '<div class="wn">※ '+yOld+'→'+yNew+' 수치는 한국레미콘공업협회·한국시멘트협회 연보 통계를 기준으로 계산했습니다.</div>'+
+  '</div>';
+}
+/* 권역 점유율 변화의 '사유' — 그 기간의 실제 권역 출하량·증감률로 그때그때 계산한다.
+   연도가 바뀌면(예: 2026년 자료 추가) 비교 기간도 바뀌고 문장도 새 수치로 바뀐다. */
+function whyBoxHtml(oldest, newest, up, down, tChg){
+  function chg(vOld, vNew){ return (vOld && vNew!=null) ? (vNew-vOld)/vOld*100 : null; }
+  function pc(v){ return (v==null || isNaN(v)) ? '—' : ((v>=0?'+':'')+pct1(v)+'%'); }
+  function vol(v){ return (v==null || isNaN(v)) ? '—' : man(v)+'만㎥'; }
+  function cls(v){ return (v!=null && v<0) ? 'vdown' : 'vup'; }
+  var uChg = chg(up.vOld, up.vNew), dChg = chg(down.vOld, down.vNew);
+  var nat = (tChg!=null) ? ('전국 '+pc(tChg)) : '전국';
+  var upWhy, dnWhy;
+  if (uChg==null){
+    upWhy = '권역 출하 자료가 없어 판단하지 못했습니다.';
+  } else if (uChg > 0){
+    upWhy = '출하가 '+pc(uChg)+' 늘어 점유율도 함께 올랐습니다(절대 물량 증가).';
+  } else if (tChg!=null && tChg < 0 && uChg > tChg){
+    upWhy = nat+' 줄어드는 동안 이 권역은 '+pc(uChg)+'로 덜 줄어, 감소폭 차이로 점유율이 상대적으로 올랐습니다(상대 방어).';
+  } else {
+    upWhy = '출하는 '+pc(uChg)+' 줄었지만 다른 권역이 더 크게 줄어 점유율은 올랐습니다.';
+  }
+  if (dChg==null){
+    dnWhy = '권역 출하 자료가 없어 판단하지 못했습니다.';
+  } else if (dChg < 0 && tChg!=null && tChg > 0){
+    dnWhy = '전국은 '+pc(tChg)+' 늘었지만 이 권역은 '+pc(dChg)+' 줄어 점유율이 내렸습니다.';
+  } else if (tChg!=null && dChg < tChg){
+    dnWhy = nat+'보다 더 크게 줄어('+pc(dChg)+') 점유율이 내렸습니다.';
+  } else if (dChg > 0){
+    dnWhy = '출하는 '+pc(dChg)+' 늘었지만 '+nat+'에는 미치지 못해 점유율이 내렸습니다.';
+  } else {
+    dnWhy = nat+'보다는 덜 줄었지만('+pc(dChg)+') 다른 권역이 더 늘어 점유율이 내렸습니다.';
+  }
+  /* 2020→2025에 수도권↓·충청권↑이 잡히면 배경까지 (수치는 그 기간 자료에서) */
+  var bg = '';
+  if (oldest.y===2020 && newest.y===2025 && up.name==='대전·세종·충남' && down.name==='서울·인천·경기'){
+    bg = '<div class="wb"><b>배경</b> · 수도권 민간 건축(PF·고금리) 직격탄 — 서울·인천·경기 '+pc(dChg)+
+      ' vs 충청권 산단·공공 인프라 방어 — 대전·세종·충남 '+pc(uChg)+
+      '. 수도권 물량이 그만큼 빠지면서 충청권 비중이 상대적으로 커졌습니다.</div>';
+  }
+  return '<div class="whyBox hidden">'+
+    '<div class="wr"><span class="tag up">▲ 상승</span><b>'+esc(up.name)+'</b> 점유율 '+pct1(up.sOld)+'% → '+pct1(up.sNew)+'% ('+pc(up.d)+'p)'+
+      '<div class="wl">출하 '+vol(up.vOld)+' → '+vol(up.vNew)+' (<b class="'+cls(uChg)+'">'+pc(uChg)+'</b>)</div>'+
+      '<div class="wx">'+upWhy+'</div></div>'+
+    '<div class="wr"><span class="tag down">▼ 하락</span><b>'+esc(down.name)+'</b> 점유율 '+pct1(down.sOld)+'% → '+pct1(down.sNew)+'% ('+pc(down.d)+'p)'+
+      '<div class="wl">출하 '+vol(down.vOld)+' → '+vol(down.vNew)+' (<b class="'+cls(dChg)+'">'+pc(dChg)+'</b>)</div>'+
+      '<div class="wx">'+dnWhy+'</div></div>'+
+    bg +
+    '<div class="wn">※ '+oldest.y+'→'+newest.y+' 권역 출하량(한국레미콘공업협회)에서 직접 계산했습니다. 연도가 바뀌면 그 기간 수치로 다시 계산합니다.</div>'+
+  '</div>';
+}
+/* 운송수단별 추이의 '사유' — 첫 연도 ↔ 마지막 연도 수송량·비중을 그때그때 계산한다.
+   철도 비중이 내린 기간이면 코레일 거점 축소·시멘트 사일로 폐쇄·블록트레인 운영 부담을
+   2021년(없으면 첫 연도)↔마지막 연도 수치와 함께 펼친다.
+   연도를 추가하면(예: 2026년) 비교 기간과 증감률·비중 %p가 자동으로 다시 계산된다. */
+function whyTransHtml(trRows){
+  var t0 = trRows[0], t1 = trRows[trRows.length-1];
+  function tot(o){ return (o.truck||0)+(o.vessel||0)+(o.train||0); }
+  function sh(o,k){ var t = tot(o); return (o[k]==null || !t) ? null : o[k]/t*100; }
+  function chg(a,b){ return (a!=null && b!=null && a) ? (b-a)/a*100 : null; }
+  function pc(v){ return (v==null || isNaN(v)) ? '—' : ((v>=0?'+':'')+pct1(v)+'%'); }
+  function pv(v){ return (v==null || isNaN(v)) ? '—' : pct1(v)+'%'; }
+  function tn(v){ return (v==null || isNaN(v)) ? '—' : nf(v)+'천톤'; }
+  function cls(v){ return (v!=null && v<0) ? 'vdown' : 'vup'; }
+  var MODES = [
+    {k:'truck', n:'육송(트럭·BCT)',
+     up:'철도·해송에서 줄어든 내륙 단거리·중거리 물량이 공장→현장 BCT·벌크 트럭 직송으로 넘어오면서 비중이 올랐습니다.',
+     down:'레미콘·건설 수요가 줄어 공장에서 현장으로 바로 보내는 직송 물량이 함께 줄면서 비중도 내렸습니다.'},
+    {k:'vessel', n:'해송(선박)',
+     up:'연안·대량 물량이 선박과 유통기지 경유로 묶이면서 비중이 올랐습니다. 먼 거리·많은 양일수록 선박이 단가에서 유리합니다.',
+     down:'연안 대량 수요가 줄어 선박으로 가던 물량이 트럭 쪽으로 넘어오면서 비중이 내렸습니다.'},
+    {k:'train', n:'철도(벌크 화차)',
+     up:'장거리·대량 물량이 다시 화차로 돌아오면서 비중이 올랐습니다.',
+     down:'벌크 화차는 적기(출발 시각)·회차(다회전) 제약에 코레일 거점 축소, 사일로 폐쇄, 블록트레인 위약금 부담까지 겹치면서 철도 물량이 트럭·선박으로 빠져나갔습니다.'}
+  ];
+  var rows = '';
+  MODES.forEach(function(m){
+    var sO = sh(t0,m.k), sN = sh(t1,m.k), d = (sO!=null && sN!=null) ? sN-sO : null;
+    var vO = t0[m.k], vN = t1[m.k], c = chg(vO,vN);
+    var dn = (d!=null && d<0);
+    rows += '<div class="wr"><span class="tag '+(dn?'down':'up')+'">'+(dn?'▼':'▲')+' 비중 '+(dn?'하락':'상승')+'</span>'+
+      '<b>'+esc(m.n)+'</b> 비중 '+pv(sO)+' → '+pv(sN)+' ('+pc(d)+'p)'+
+      '<div class="wl">수송량 '+tn(vO)+' → '+tn(vN)+' (<b class="'+cls(c)+'">'+pc(c)+'</b>)</div>'+
+      '<div class="wx">'+esc(dn ? m.down : m.up)+'</div></div>';
+  });
+  var tSh = (sh(t0,'train')!=null && sh(t1,'train')!=null) ? sh(t1,'train')-sh(t0,'train') : null;
+  /* 철도가 줄어든 기간이면 그 배경 세 가지를 수치와 함께 편다(줄지 않으면 나오지 않음) */
+  var railBase = null;
+  for (var bi=0; bi<trRows.length; bi++){ if (trRows[bi].y === 2021) railBase = trRows[bi]; }
+  if (!railBase) railBase = t0;
+  var railBlock = '';
+  if (tSh!=null && tSh < -0.5 && railBase.train!=null && t1.train!=null){
+    var rB = railBase.train, rL = t1.train, rC = chg(rB, rL);
+    railBlock =
+      '<div class="wb"><b>철도 물량이 줄어든 배경</b> · '+
+        (railBase !== t1 ? (railBase.y+'년 '+tn(rB)+'(비중 '+pv(sh(railBase,'train'))+') → ') : '')+
+        t1.y+'년 <b>'+tn(rL)+'</b>(비중 '+pv(sh(t1,'train'))+'), 수송량 <b class="vdown">'+pc(rC)+'</b>. 세 가지가 겹친 결과입니다.</div>'+
+      '<div class="wr"><span class="tag cause">거점 축소</span><b>코레일 적자 구조조정</b>'+
+        '<div class="wx">코레일 물류 부문이 매년(2015~2021년 연평균 약 2,500억 원) 적자를 내면서 손익 개선을 위해 화물취급역을 계속 통폐합·축소했습니다(2005년 291곳 → 2020년 85곳 → 2025년 말 80곳). 역과 화차가 줄어든 만큼 화물열차 운행도 함께 줄었습니다.</div></div>'+
+      '<div class="wr"><span class="tag cause">사일로 폐쇄</span><b>시멘트 철도 물류기지 잇단 폐쇄</b>'+
+        '<div class="wx">도심 개발·복선전철 사업·지자체 반대 등으로 광운대역(2020년, 3만t)을 시작으로 초성리·도안·음성역(2023년), 신녕역(2024년 말, 한일현대 20만t)까지 주요 사일로가 잇따라 문을 닫았습니다. 수도권·내륙 공급이 BCT(벌크시멘트트레일러) 육송으로 옮겨 갔습니다.</div></div>'+
+      '<div class="wr"><span class="tag cause">운영 부담</span><b>블록트레인 위약금·사고 배상</b>'+
+        '<div class="wx">사유 화차·블록트레인(BT)의 약정 물량을 채우지 못하면 내는 위약금과 사고 배상 부담까지 겹치면서, 철도로 묶어 두는 물량이 줄었습니다.</div></div>';
+  }
+  var bgLead;
+  if (tSh!=null && tSh < -0.5){
+    bgLead = '철도 화물(벌크 화차)은 적기·회차(다회전) 제약이 크고 운임·선로 경쟁력이 약해져, 내륙 단거리·중거리 물량은 <b>BCT·벌크 트럭(육송) 직송</b>으로, 연안·대량 물량은 <b>해송(선박·유통기지)</b>으로 옮겨 간 구조적 변화입니다.';
+  } else if (tSh!=null && tSh > 0.5){
+    bgLead = '트럭 운임·기사 수급 부담과 연안 항로 제약이 커지면서 장거리·대량 물량이 <b>철도(벌크 화차)</b>로 되돌아간 변화입니다.';
+  } else {
+    bgLead = '수단 간 비중은 큰 틀에서 유지됐고, 총수송량이 움직인 만큼 각 수단 물량이 함께 늘거나 줄었습니다.';
+  }
+  var totO = tot(t0), totN = tot(t1), tc = chg(totO,totN);
+  var allDown = (t0.truck!=null && t0.vessel!=null && t0.train!=null && t1.truck!=null && t1.vessel!=null && t1.train!=null) &&
+    (t1.truck<t0.truck && t1.vessel<t0.vessel && t1.train<t0.train);
+  var tail = allDown
+    ? ('전체 수송량도 '+nf(totO)+' → '+nf(totN)+'천톤('+pc(tc)+')으로 줄어, 세 수단이 함께 줄면서 비중만 다시 나뉜 국면입니다.')
+    : ('전체 수송량은 '+nf(totO)+' → '+nf(totN)+'천톤('+pc(tc)+')이고, 수단별 증감이 엇갈리면서 비중이 다시 나뉘었습니다.');
+  return '<div class="whyBox hidden">'+ rows + railBlock +
+    '<div class="wb"><b>'+(railBlock?'정리':'배경')+'</b> · '+bgLead+' '+tail+'</div>'+
+    '<div class="wn">※ '+t0.y+'→'+t1.y+' 수송량·비중은 한국시멘트협회 연도별 수급 통계를 기준으로 계산했습니다. 새 연도가 더해지면 그 기간 수치로 다시 계산합니다.</div>'+
+  '</div>';
+}
+function sTable(head, rows, cls, rowAttrs){
+  return '<div class="tblwrap"><table class="sTable'+(cls?' '+cls:'')+'"><thead><tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+
+    '</tr></thead><tbody>'+rows.map(function(r, ri){
+      var ra = (rowAttrs && rowAttrs[ri]) ? ' '+rowAttrs[ri] : '';
+      return '<tr'+ra+'>'+r.map(function(c){ return '<td>'+c+'</td>'; }).join('')+'</tr>';
+    }).join('')+'</tbody></table></div>';
+}
+var HANIL_STAT = {"hanil":{"pc":[218947,236768,332879,419628,408665,420650,370693,290989,353256,340354,803104,745098],"sc":[3674,6122,10920,16337,11678,10338,9562,7840,7422,5782,17394,18715],"tot":[222621,242890,343799,435965,420343,430988,380255,298829,360678,346136,820498,763813],"bulk":[222621,242890,343799,435965,420343,430988,380255,298829,360678,346136,799500,744928],"bag":[0,0,0,0,0,0,0,0,0,0,20998,18885],"min":[222621,242890,343799,435965,420343,430988,380255,298829,360678,346136,818098,761252],"gwan":[0,0,0,0,0,0,0,0,0,0,2400,2561],"sum":5066815,"reg":[{"r":"수도권","m":[94922,105361,119724,168976,170451,212298,183499,138285,181339,172112,417834,410379],"tot":2375180},{"r":"강원","m":[5893,9375,22527,22999,14267,13528,9963,10250,10036,8661,46145,32663],"tot":206307},{"r":"충북","m":[17513,19281,32900,33843,38265,31264,28249,25822,30224,25546,75117,59473],"tot":417497},{"r":"충남","m":[58246,57528,93568,128047,130993,111135,102301,84172,97842,105602,179622,164438],"tot":1313494},{"r":"전북","m":[0,0,0,0,0,0,0,0,0,0,20431,17169],"tot":37600},{"r":"전남","m":[3232,2070,4503,6171,5062,4321,3726,1410,444,497,2001,3140],"tot":36577},{"r":"경북","m":[24220,28384,42454,50490,38305,38149,30407,22901,29499,25390,62325,57663],"tot":450187},{"r":"경남","m":[12515,13769,20611,17348,16907,14297,16044,12592,10234,7300,13871,16452],"tot":171940},{"r":"부산","m":[6080,7122,7512,8091,6093,5996,6066,3397,1060,1028,3152,2436],"tot":58033}]},"hyundai":{"pc":[241769,247219,395723,432277,369156,341248,334708,293883,353126,299373,0,0],"sc":[7116,6968,9916,12794,9232,7984,11808,11432,10952,8372,0,0],"tot":[248885,254187,405639,445071,378388,349232,346516,305315,364078,307745,0,0],"bulk":[240498,242583,387158,422395,356305,328912,324775,285101,340808,288422,0,0],"bag":[8387,11604,18481,22676,22083,20320,21741,20214,23270,19323,0,0],"min":[247537,252265,401983,440472,374491,346552,343453,302895,360346,304872,0,0],"gwan":[1348,1922,3656,4599,3897,2680,3063,2420,3732,2873,0,0],"sum":3405056,"reg":[{"r":"수도권","m":[152209,154751,240656,252088,208173,191587,189617,163112,197047,164874,0,0],"tot":1914114},{"r":"강원","m":[4015,4674,13034,23174,23003,21020,19471,16376,19782,17796,0,0],"tot":162345},{"r":"충북","m":[25180,27209,41782,48913,39276,40574,42369,37267,43254,39407,0,0],"tot":385231},{"r":"충남","m":[40903,37297,67369,63990,48968,51135,52086,49080,55696,49592,0,0],"tot":516116},{"r":"전북","m":[6381,8809,13613,19072,20561,15217,14550,11142,13852,12234,0,0],"tot":135431},{"r":"전남","m":[942,449,437,495,271,0,0,31,773,482,0,0],"tot":3880},{"r":"경북","m":[14023,16977,24855,33248,33410,25279,23543,24500,29086,20166,0,0],"tot":245087},{"r":"경남","m":[3865,3227,3365,2866,3835,3464,3792,3321,3598,2962,0,0],"tot":34295},{"r":"부산","m":[1367,794,528,1225,891,956,1088,486,990,232,0,0],"tot":8557}]},"ssangyong":{"pc":[448056,474658,631258,730489,646009,612354,602802,492042,618672,543970,756496,748531],"sc":[29619,30486,50360,67395,55896,50638,47098,33356,44270,36669,44576,38194],"tot":[477675,505144,681618,797884,701905,662992,649900,525398,662942,580639,801072,786725],"bulk":[472685,498240,671547,786622,691802,653305,641288,516580,653119,571307,789232,776981],"bag":[4990,6904,10071,11262,10103,9687,8612,8818,9823,9332,11840,9744],"min":[475716,502219,678274,793705,698854,659108,646245,521771,659070,577644,796292,781415],"gwan":[1959,2925,3344,4179,3051,3884,3655,3627,3872,2995,4780,5310],"sum":7833894,"reg":[{"r":"수도권","m":[164416,178806,229755,248424,224403,224153,227500,186396,225443,194688,273972,264183],"tot":2642139},{"r":"강원","m":[27520,28660,41717,61822,61041,52542,53728,44104,56042,40797,66803,51940],"tot":586716},{"r":"충북","m":[12820,13665,22362,27762,25668,23587,23822,22022,27283,22690,33547,30195],"tot":285423},{"r":"충남","m":[27164,29940,44779,54310,48559,48157,47406,40637,50424,48088,65553,65158],"tot":570175},{"r":"전북","m":[24752,30464,59232,69979,61660,54631,53630,41172,52281,47442,63415,57820],"tot":616478},{"r":"전남","m":[60753,60851,74216,87282,77636,66733,67281,52386,70033,67174,79359,91811],"tot":855515},{"r":"경북","m":[46903,47792,68328,84169,70548,66484,61184,49990,69396,62836,88129,86087],"tot":801846},{"r":"경남","m":[54328,57277,74424,81873,63726,56739,51572,40964,55155,46684,67043,76747],"tot":726532},{"r":"부산","m":[47311,48519,53916,65756,54378,53856,47402,35685,42669,36988,47296,47966],"tot":581742},{"r":"제주","m":[11708,9170,12889,16507,14286,16110,16375,12042,14216,13252,15955,14818],"tot":167328}]},"sampyo":{"pc":[375411,388706,482609,515619,444487,425659,387826,316858,410605,352543,474315,495343],"sc":[39811,43491,61216,78589,73567,66320,60209,64523,124094,121819,123473,136100],"tot":[415222,432197,543825,594208,518054,491979,448035,381381,534699,474362,597788,631443],"bulk":[403097,417055,525521,576129,501667,476107,433347,368177,519378,459782,581256,617350],"bag":[12125,15142,18304,18079,16387,15872,14688,13204,15321,14580,16532,14093],"min":[413575,430224,540347,590865,514656,488471,445025,378797,531152,471148,594192,628366],"gwan":[1647,1973,3478,3343,3398,3508,3010,2584,3547,3214,3596,3077],"sum":6063193,"reg":[{"r":"수도권","m":[143544,143454,176862,180066,160444,160561,134215,108770,145299,113605,160270,168561],"tot":1795651},{"r":"강원","m":[5688,5601,7791,14203,11148,11124,10907,7887,9468,5777,11553,10582],"tot":111729},{"r":"충북","m":[6233,7196,10245,11690,11674,13325,13401,9830,11238,12095,15815,17961],"tot":140703},{"r":"충남","m":[39460,41289,57689,62272,56563,57604,48924,38810,42580,42758,53290,71771],"tot":613010},{"r":"전북","m":[15569,18692,28375,32293,29776,25946,23385,18101,23615,23072,31028,26937],"tot":296789},{"r":"전남","m":[48789,49841,64686,77052,64021,56293,52177,45139,62074,58266,67333,58669],"tot":704340},{"r":"경북","m":[30193,32229,36680,33865,32211,28649,27705,26415,31564,23960,32210,33226],"tot":368907},{"r":"경남","m":[41585,40569,50051,59341,49292,39507,44743,49183,115004,108657,124380,141024],"tot":863336},{"r":"부산","m":[69607,77001,94012,99269,83840,80559,72417,64019,75041,69723,84203,84552],"tot":954243},{"r":"제주","m":[14554,16325,17434,24157,19085,18411,20161,13227,18816,16449,17706,18160],"tot":214485}]},"sungshin":{"pc":[281589,310233,432850,501672,450293,444234,414598,343966,424692,388942,503866,461043],"sc":[8866,11437,18422,22517,21139,23597,19965,17331,20152,16037,20515,16878],"tot":[290455,321670,451272,524189,471432,467831,434563,361297,444844,404979,524381,477921],"bulk":[279088,307443,432015,501761,448774,444658,413824,342516,421351,385079,501267,456205],"bag":[11367,14227,19257,22428,22658,23173,20739,18781,23493,19900,23114,21716],"min":[288538,320000,450132,523240,470106,465282,433188,359803,441467,403970,523215,472764],"gwan":[1917,1670,1140,949,1326,2549,1375,1494,3377,1009,1166,5157],"sum":5174834,"reg":[{"r":"수도권","m":[169212,183756,249015,273413,249791,261286,241610,196657,238970,218435,271705,264236],"tot":2818086},{"r":"강원","m":[10574,11607,23017,32598,32783,29860,26398,25455,28992,25505,35355,25557],"tot":307701},{"r":"충북","m":[37044,38057,48242,58023,53372,47595,49292,38047,47120,42090,53349,49272],"tot":561503},{"r":"충남","m":[41539,44737,66434,80172,70265,64181,59402,55175,69881,67169,93611,81608],"tot":794174},{"r":"전북","m":[1654,1834,1432,1550,1071,902,1511,507,1900,795,1102,931],"tot":15189},{"r":"전남","m":[0,0,0,0,2,104,2,147,389,40,6,72],"tot":762},{"r":"경북","m":[15407,22481,42898,54060,42062,42177,36759,30415,39786,33136,49466,39205],"tot":447852},{"r":"경남","m":[7402,9202,8932,12818,11703,10319,9480,8044,9199,10841,10978,8701],"tot":117619},{"r":"부산","m":[7623,9996,11302,11555,10383,11407,10109,6850,8607,6968,8809,8339],"tot":111948}]},"asia":{"pc":[171717,187381,251843,269229,238838,231876,223364,186548,226322,195211,254613,239011],"sc":[2548,2322,9735,13045,11719,10309,10288,8456,11017,8140,12162,9944],"tot":[174265,189703,261578,282274,250557,242185,233652,195004,237339,203351,266775,248955],"bulk":[170441,185327,253193,272102,240722,233908,225262,189564,230286,197104,259282,244238],"bag":[3824,4376,8385,10172,9835,8277,8390,5440,7053,6247,7493,4717],"min":[174265,189703,261578,282274,250557,242185,233652,195004,237339,203351,266775,248955],"gwan":[0,0,0,0,0,0,0,0,0,0,0,0],"sum":2785638,"reg":[{"r":"수도권","m":[104782,110437,146471,153667,134931,132003,125954,105729,128402,116695,150056,143837],"tot":1552964},{"r":"강원","m":[900,1127,1569,2197,1824,2075,3156,2941,3729,3207,2509,3333],"tot":28567},{"r":"충북","m":[34857,41234,53991,59192,52345,48540,48558,41353,51233,39225,48485,41006],"tot":560019},{"r":"충남","m":[18845,19181,26139,29935,28536,29019,27480,22689,28980,25128,35965,33549],"tot":325446},{"r":"경북","m":[14881,17724,33408,37283,32921,30548,28504,22292,24995,19096,29760,27230],"tot":318642}]},"halla":{"pc":[225649,241095,307433,353450,305618,285079,288811,223302,273994,244359,331542,330935],"sc":[66249,69388,100853,121792,114947,111598,110423,87234,111919,97101,137172,153126],"tot":[291898,310483,408286,475242,420565,396677,399234,310536,385913,341460,468714,484061],"bulk":[282535,297912,392717,456723,403342,383409,385279,297383,372578,330041,452646,471544],"bag":[9363,12571,15569,18519,17223,13268,13955,13153,13335,11419,16068,12517],"min":[288423,306009,402172,467749,414181,391963,392157,305446,381177,337465,462554,479390],"gwan":[3475,4474,6114,7493,6384,4714,7077,5090,4736,3995,6160,4671],"sum":4693069,"reg":[{"r":"수도권","m":[76113,87486,114042,121836,108788,110325,103718,86995,107544,93810,118013,118683],"tot":1247353},{"r":"강원","m":[22121,21607,21959,34749,32108,30427,28357,22494,25861,18650,32668,23182],"tot":314183},{"r":"충북","m":[22284,23027,36410,42105,37245,36858,35646,30802,32686,30620,43305,44192],"tot":415180},{"r":"충남","m":[12141,13893,20072,19515,19710,16968,16741,14303,16782,15729,20815,17807],"tot":204476},{"r":"전북","m":[14183,16234,24137,25561,23721,23332,21311,14583,18989,19122,23788,24418],"tot":249379},{"r":"전남","m":[36244,36337,52331,66297,56978,52221,49403,36723,47080,42912,51879,61568],"tot":589973},{"r":"경북","m":[28840,30282,45124,52346,43068,41229,41771,31611,41884,30040,43399,49414],"tot":479008},{"r":"경남","m":[60588,61941,71363,82927,74350,60918,75677,51451,70277,69821,106345,109102],"tot":894760},{"r":"부산","m":[10770,11064,12374,15374,11791,11988,12205,10457,12490,9854,16551,21988],"tot":156906},{"r":"제주","m":[8614,8612,10474,14532,12806,12411,14405,11117,12320,10902,11951,13707],"tot":141851}]},"hankuk":{"pc":[0,0,0,0,0,0,0,0,0,0,0,0],"sc":[45905,48171,65219,89955,85748,81353,83401,79392,118522,99345,114842,99833],"tot":[45905,48171,65219,89955,85748,81353,83401,79392,118522,99345,114842,99833],"bulk":[45905,48171,65219,89955,85748,81353,83401,79392,118522,99345,114842,99833],"bag":[0,0,0,0,0,0,0,0,0,0,0,0],"min":[45905,48171,65219,89955,85748,81353,83401,79392,118522,99345,114842,99833],"gwan":[0,0,0,0,0,0,0,0,0,0,0,0],"sum":1011686,"reg":[{"r":"강원","m":[296,621,293,237,207,0,0,0,0,0,0,0],"tot":1654},{"r":"경북","m":[18518,20308,35116,48474,44160,40090,36384,33097,40696,29613,39035,30119],"tot":415610},{"r":"경남","m":[17245,16981,17502,20625,18887,20276,25998,29917,58428,55161,63607,57163],"tot":401790},{"r":"부산","m":[9846,10261,12308,20619,22494,20987,21019,16378,19398,14571,12200,12551],"tot":192632}]},"daehan":{"pc":[0,0,0,0,0,0,0,0,0,0,0,0],"sc":[88666,98453,148400,165303,144506,139574,130035,116442,138741,104762,130150,119063],"tot":[88666,98453,148400,165303,144506,139574,130035,116442,138741,104762,130150,119063],"bulk":[88530,98311,148234,165038,144344,139456,129781,116317,138642,104588,129985,118841],"bag":[136,142,166,265,162,118,254,125,99,174,165,222],"min":[88666,98453,148400,165303,144506,139574,130035,116442,138741,104762,130150,119063],"gwan":[0,0,0,0,0,0,0,0,0,0,0,0],"sum":1524095,"reg":[{"r":"전북","m":[17797,20610,32910,36935,32578,27780,22984,19538,22977,19337,26385,21870],"tot":301701},{"r":"전남","m":[44085,47481,72716,83950,71517,64619,57699,48010,66256,51201,67042,59864],"tot":734440},{"r":"경남","m":[26784,30362,42774,44418,40411,47175,49352,48894,49508,34224,36723,37329],"tot":487954}]},"etc":{"pc":[56325,41835,55879,54647,78800,43600,53796,53200,55900,54630,85600,55500],"sc":[0,0,0,0,0,0,0,0,0,0,0,0],"tot":[56325,41835,55879,54647,78800,43600,53796,53200,55900,54630,85600,55500],"bulk":[56325,41835,55879,54647,78800,43600,53796,53200,55900,54630,85600,55500],"bag":[0,0,0,0,0,0,0,0,0,0,0,0],"min":[56325,41835,55879,54647,78800,43600,53796,53200,55900,54630,85600,55500],"gwan":[0,0,0,0,0,0,0,0,0,0,0,0],"sum":689712,"reg":[{"r":"수도권","m":[44925,36135,55879,48947,67400,37900,48096,47500,55900,48930,79900,49800],"tot":621312},{"r":"경남","m":[11400,5700,0,5700,11400,5700,5700,5700,0,5700,5700,5700],"tot":68400}]}};
+var CE_COMPANIES = [{k:'hanil',label:'한일시멘트',full:'한일·한일현대',color:'#1e40af'},{k:'ssangyong',label:'쌍용',full:'쌍용C&E',color:'#c8102e'},{k:'sampyo',label:'삼표',full:'삼표시멘트',color:'#0f3d63'},{k:'sungshin',label:'성신',full:'성신양회',color:'#047857'},{k:'asia',label:'아세아',full:'아세아시멘트',color:'#7c3aed'},{k:'halla',label:'한라',full:'한라시멘트',color:'#b45309'},{k:'hankuk',label:'한국',full:'한국씨엔티',color:'#0e7490'},{k:'daehan',label:'대한',full:'대한시멘트',color:'#4338ca'},{k:'etc',label:'기타',full:'기타 회원사',color:'#475569'}];
+var CE_TOTAL_2025 = 38247992;
+/* ===== 양회사 내수 점유율 (7개사 한일·한일현대·삼표·아세아·쌍용·한라·성신) ===== */
+/* 2016~2025 연도별 전국 회사별 내수(톤). 한국시멘트협회 「2025 시멘트산업 통계」 부록 p.175·176
+   `연도별, 회사별, 품종별 내수` / `연도별, 회사별, 수요별 내수` 의 `계` 값(두 표 동일, 10개년 합계 검산 완료). */
+var CE_SHARE_CO = [
+  {k:'hanil',     name:'한일',     full:'한일시멘트',     color:'#1e40af'},
+  {k:'hyundai',   name:'한일현대', full:'한일현대시멘트', color:'#3b82f6'},
+  {k:'sampyo',    name:'삼표',     full:'삼표시멘트',     color:'#0f3d63'},
+  {k:'asia',      name:'아세아',   full:'아세아시멘트',   color:'#7c3aed'},
+  {k:'ssangyong', name:'쌍용',     full:'쌍용C&E',        color:'#c8102e'},
+  {k:'halla',     name:'한라',     full:'한라시멘트',     color:'#b45309'},
+  {k:'sungshin',  name:'성신',     full:'성신양회',       color:'#047857'}
+];
+var CE_SHARE_YEARS = [2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+var CE_SHARE_TOT = [55755560,56710577,51236889,49483212,47162007,49364141,49650784,50237398,43710621,38247992];
+var CE_SHARE_QTY = {
+  hanil:     [7125448,6936363,6329010,5783634,5493158,5642395,5759193,5760559,4844943,5066815],
+  hyundai:   [5287207,4773317,4845885,5395252,4642522,5434234,5132791,4926053,4667415,3405056],
+  sampyo:    [7930498,9334688,7977067,7784913,7278588,7575105,7852948,8041857,7065894,6063193],
+  asia:      [4039490,4189664,3593392,3318428,3321446,3447348,3462993,3594430,3090647,2785638],
+  ssangyong: [10693755,11273366,10031216,9460716,9316426,9738949,10121740,10658687,9267979,7833894],
+  halla:     [6618179,6973583,6052413,5656186,5422429,5455375,5700053,5817091,5111723,4693069],
+  sungshin:  [7782404,7166332,7233746,7001276,6761926,7092453,6852122,6654501,5884291,5174834]
+};
+var CE_SHARE_REGIONS = ['수도권','강원','충북','충남','전북','전남','경북','경남','부산','제주'];
+/* 내륙사·해안사 — `지역별 양회사 점유율` 카드의 수도권 집중도 참고 박스에 쓴다 (2026-12-14) */
+var CE_METRO_INLAND = ['hanil','hyundai','sungshin','asia'];
+var CE_METRO_COAST = ['ssangyong','sampyo','halla'];
+var ceShareRegion = '수도권';
+var ceShareMode = 'pct';   /* 'pct' | 'qty' */
+var hanilMode = 'all'; /* 'all' | 'hanil' | 'hyundai' */
+function setHanilMode(m){ hanilMode = m; renderStats(); }
+function hanilSeries(m){
+  var a = HANIL_STAT.hanil, b = HANIL_STAT.hyundai;
+  if (m==='hanil') return a;
+  if (m==='hyundai') return b;
+  var keys = ['pc','sc','tot','bulk','bag','min','gwan'], o = {sum: a.sum + b.sum, reg: []};
+  keys.forEach(function(k){
+    o[k] = a[k].map(function(v, i){ return v + b[k][i]; });
+  });
+  for (var ri=0; ri<a.reg.length; ri++){
+    var rm = a.reg[ri].m.map(function(v, i){ return v + b.reg[ri].m[i]; });
+    o.reg.push({r: a.reg[ri].r, m: rm, tot: a.reg[ri].tot + b.reg[ri].tot});
+  }
+  return o;
+}
+function hanilTabHtml(compKey){
+  var key = compKey || 'hanil';
+  var meta = CE_COMPANIES.filter(function(c){ return c.k===key; })[0] || CE_COMPANIES[0];
+  var isHanil = (key==='hanil');
+  var d = isHanil ? hanilSeries(hanilMode) : HANIL_STAT[key];
+  if (!d) return '';
+  var sumArr = function(arr){ return arr.reduce(function(p,c){ return p+c; }, 0); };
+  var pcS = sumArr(d.pc), scS = sumArr(d.sc), bulkS = sumArr(d.bulk), bagS = sumArr(d.bag), minS = sumArr(d.min), gwanS = sumArr(d.gwan);
+  var pct = function(v, t){ return t>0 ? (v/t*100).toFixed(1)+'%' : '—'; };
+  var sw = isHanil ? ('<div class="ybLinks" style="margin:0 0 10px">'+
+    '<button type="button" class="ybBtn" onclick="setHanilMode(\'all\')" style="'+(hanilMode==='all'?'background:#1e40af;color:#fff;border-color:#1e40af':'')+'">통합 (한일+현대)</button>'+
+    '<button type="button" class="ybBtn" onclick="setHanilMode(\'hanil\')" style="'+(hanilMode==='hanil'?'background:#1e40af;color:#fff;border-color:#1e40af':'')+'">한일시멘트</button>'+
+    '<button type="button" class="ybBtn" onclick="setHanilMode(\'hyundai\')" style="'+(hanilMode==='hyundai'?'background:#1e40af;color:#fff;border-color:#1e40af':'')+'">한일현대</button>'+
+  '</div>') : '';
+  var note = isHanil ? '<div class="insight" style="margin-bottom:10px"><b>2025년 11월 합병 기준 안내</b> · 통계연보상 1~10월은 한일·한일현대가 따로 집계되고, 11~12월은 <b>한일시멘트로 합산</b> 집계되었습니다. (11월부터 한일현대 물량·포장·관수가 한일로 통합)</div>' : '';
+  var splitBar = function(lLbl, lVal, rLbl, rVal, c1, c2){
+    var tot = (lVal + rVal) || 1;
+    var lp = (lVal/tot*100).toFixed(1), rp = (rVal/tot*100).toFixed(1);
+    return '<div style="padding:10px 12px;border:1px solid #e6ecf2;border-radius:10px;background:#fafcff">'+
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:6px;gap:8px">'+
+        '<span><b style="color:'+c1+'">'+lLbl+'</b> <b style="font-size:14px;color:#0f2b42">'+man(lVal)+'</b><span style="color:#6b7280"> 만톤 ('+lp+'%)</span></span>'+
+        '<span style="text-align:right"><span style="color:#6b7280">('+rp+'%) </span><b style="font-size:14px;color:#0f2b42">'+man(rVal)+'</b><b style="color:'+c2+'"> '+rLbl+'</b></span>'+
+      '</div>'+
+      '<div style="display:flex;height:7px;border-radius:999px;overflow:hidden;background:#e5e7eb">'+
+        '<i style="width:'+lp+'%;background:'+c1+'"></i>'+
+        '<i style="width:'+rp+'%;background:'+c2+'"></i>'+
+      '</div>'+
+    '</div>';
+  };
+  var mktShare = (d.sum/CE_TOTAL_2025*100).toFixed(1);
+  var mainColor = meta.color || '#1e40af';
+  var kpis = '<div style="display:flex;flex-direction:column;gap:8px">'+
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,#eef4ff,#f8fafc);border:1px solid #dbeafe">'+
+      '<span style="font-size:12px;font-weight:700;color:'+mainColor+'">2025 내수 합계 <span style="font-weight:500;color:#6b7280">(비중 '+mktShare+'%)</span></span>'+
+      '<span><b style="font-size:22px;color:#0f2b42;letter-spacing:-0.02em">'+(d.sum/10000).toFixed(1)+'</b> <span style="font-size:13px;font-weight:700;color:'+mainColor+'">만톤</span> <span style="font-size:11px;color:#6b7280">('+nf(d.sum)+'톤)</span></span>'+
+    '</div>'+
+    splitBar('OPC', pcS, 'SC', scS, mainColor, '#0ea5e9')+
+    splitBar('벌크', bulkS, '포장', bagS, '#0f3d63', '#f59e0b')+
+    splitBar('민수', minS, '관수', gwanS, '#2563eb', '#10b981')+
+  '</div>';
+  var mMax = Math.max.apply(null, d.tot.concat([1]));
+  var mBars = '<div class="ybars">'+d.tot.map(function(v, i){
+    var w = v>0 ? Math.max(2, Math.round(v/mMax*100)) : 0;
+    var tag = (isHanil && i>=10 && hanilMode!=='all') ? (hanilMode==='hanil'?' (합병)':' (합병 후 한일합산)') : '';
+    var mp = (v>0 && d.sum>0) ? ' ('+(v/d.sum*100).toFixed(1)+'%)' : '';
+    return '<div class="ybar"><span class="yy">'+(i+1)+'월</span><span class="t"><i style="width:'+w+'%;background:'+mainColor+'"></i></span>'+
+      '<span class="vv" style="min-width:118px">'+(v>0?nf(Math.round(v/1000))+' 천톤'+mp:'—')+tag+'</span></div>';
+  }).join('')+'</div>';
+  var mRows = d.tot.map(function(v, i){
+    return [(i+1)+'월'+(isHanil && i===10?' ★':''), v?nf(d.pc[i]):'—', v?nf(d.sc[i]):'—', v?nf(d.bulk[i]):'—', v?nf(d.bag[i]):'—', v?nf(d.gwan[i]):'—', v?nf(v):'—', (v>0&&d.sum>0)?(v/d.sum*100).toFixed(1)+'%':'—'];
+  });
+  var regSorted = d.reg.slice().sort(function(a,b){ return b.tot - a.tot; });
+  var rMax = regSorted.length ? Math.max(regSorted[0].tot, 1) : 1;
+  var rBars = '<div class="ybars">'+regSorted.map(function(rg){
+    var w = rg.tot>0 ? Math.max(2, Math.round(rg.tot/rMax*100)) : 0;
+    return '<div class="ybar"><span class="yy" style="width:46px">'+esc(rg.r)+'</span><span class="t"><i style="width:'+w+'%;background:#0f3d63"></i></span>'+
+      '<span class="vv" style="min-width:110px">'+man(rg.tot)+' 만톤 ('+pct(rg.tot,d.sum)+')</span></div>';
+  }).join('')+'</div>';
+  var titleMode = isHanil ? (hanilMode==='all' ? '통합 (한일+한일현대)' : (hanilMode==='hanil' ? '한일시멘트' : '한일현대')) : meta.full;
+  var cardTitle = isHanil ? '한일시멘트 2025 내수' : (meta.full+' 2025 내수');
+  var mSub = (isHanil ? '★ 11월 합병 · ' : '') + '단위: 천톤(연간 대비 비중) / 표: 톤';
+  return stCard(cardTitle, titleMode+' · 한국시멘트협회 연보', sw + note + kpis) +
+    stCard('월별 내수 추이 (1~12월)', mSub, mBars + sTable(['월','OPC','SC','벌크','포장','관수','합계(톤)','비중'], mRows, 'num')) +
+    stCard('지역별 내수 (2025)', titleMode+' · '+regSorted.length+'개 권역', rBars + '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」(단위: 톤 · 만톤).</div>');
+}
+/* ---- 양회사 점유율 : 2025 지역별 / 2016~2025 연도별 ---- */
+function ceShareBtnStyle(on){ return on ? 'background:#0f3d63;color:#fff;border-color:#0f3d63' : ''; }
+function ceShareRegTotals(){
+  var o = {};
+  CE_SHARE_REGIONS.forEach(function(r){ o[r] = 0; });
+  Object.keys(HANIL_STAT).forEach(function(k){
+    (HANIL_STAT[k].reg || []).forEach(function(e){ if (o[e.r] != null) o[e.r] += e.tot; });
+  });
+  return o;
+}
+function ceShareRegOf(k, r){
+  var s = HANIL_STAT[k];
+  if (!s || !s.reg) return 0;
+  for (var i=0;i<s.reg.length;i++){ if (s.reg[i].r === r) return s.reg[i].tot; }
+  return 0;
+}
+function ceSharePct(k, i){ return CE_SHARE_TOT[i] ? CE_SHARE_QTY[k][i]/CE_SHARE_TOT[i]*100 : 0; }
+/* 2025년 회사별 지역 내수에서 수도권(서울·인천·경기) 비중 — 분모는 해당 회사(들)의 전국 내수 합계 */
+function ceMetroShare(keys){
+  var tot = 0, metro = 0;
+  (keys || []).forEach(function(k){
+    var s = HANIL_STAT[k];
+    if (!s || !s.reg) return;
+    s.reg.forEach(function(e){ tot += e.tot; if (e.r === '수도권') metro += e.tot; });
+  });
+  return {tot: tot, metro: metro, pct: tot ? metro / tot * 100 : 0};
+}
+function ceMetroLine(keys){
+  return (keys || []).map(function(k){
+    var nm = k, s = ceMetroShare([k]);
+    CE_SHARE_CO.forEach(function(c){ if (c.k === k) nm = c.name; });
+    return nm + ' ' + (s.tot ? pct1(s.pct) + '%' : '—');
+  }).join(' · ');
+}
+/* 지정 지역(들)이 차지하는 비중 — 그룹 합산 · 자사 전국 내수 대비 */
+function ceRegShareGroup(keys, regions){
+  var tot = 0, v = 0;
+  (keys || []).forEach(function(k){
+    var s = HANIL_STAT[k];
+    if (!s || !s.reg) return;
+    tot += s.sum;
+    s.reg.forEach(function(e){ if (regions.indexOf(e.r) >= 0) v += e.tot; });
+  });
+  return {tot: tot, v: v, pct: tot ? v / tot * 100 : 0};
+}
+/* 회사 k의 한 지역에서 月 구간(from~to) 합계 */
+function ceRegMonthSum(k, regName, from, to){
+  var s = HANIL_STAT[k];
+  if (!s || !s.reg) return 0;
+  for (var i = 0; i < s.reg.length; i++){
+    if (s.reg[i].r === regName){
+      return (s.reg[i].m || []).slice(from, to).reduce(function(a, b){ return a + b; }, 0);
+    }
+  }
+  return 0;
+}
+function ceDecIsYearMax(k){
+  var t = HANIL_STAT[k] && HANIL_STAT[k].tot;
+  if (!t || t.length < 12) return false;
+  var mx = Math.max.apply(null, t);
+  return mx > 0 && t[11] === mx;
+}
+function setCeShareRegion(r){
+  ceShareRegion = r;
+  var el = $('ceRegShareBody');
+  if (el) el.innerHTML = ceRegShareBody();
+}
+function setCeShareMode(m){
+  ceShareMode = m;
+  var el = $('ceShareBody');
+  if (el) el.innerHTML = ceCompanyShareBody();
+}
+function ceRegShareBody(){
+  var totals = ceShareRegTotals();
+  var reg = ceShareRegion, total = totals[reg] || 0;
+  var list = CE_SHARE_CO.map(function(c){ return {c:c, v:ceShareRegOf(c.k, reg)}; })
+    .sort(function(a,b){ return b.v - a.v; });
+  var sum7 = list.reduce(function(s,x){ return s + (x.v||0); }, 0);
+  var active = list.filter(function(x){ return x.v > 0; });
+  var zeros = list.filter(function(x){ return !(x.v > 0); });
+  var max = Math.max.apply(null, active.map(function(x){ return x.v || 0; }).concat([1]));
+  var sh = function(v){ return total ? pct1(v/total*100) : '0.0'; };
+  var chips = CE_SHARE_REGIONS.map(function(r){
+    return '<button type="button" class="ybBtn" onclick="setCeShareRegion(\''+r+'\')" style="'+ceShareBtnStyle(r===reg)+'">'+r+'</button>';
+  }).join('');
+  var bars = active.map(function(x){
+    return '<div class="bar"><span class="n">'+esc(x.c.name)+'</span>'+
+      '<span class="t"><i style="width:'+Math.max(2, Math.round((x.v||0)/max*100))+'%;background:'+x.c.color+'"></i></span>'+
+      '<span class="v">'+nf(x.v)+'<em>'+sh(x.v||0)+'%</em></span></div>';
+  }).join('');
+  /* 참고용 합산 : 한일 + 한일현대 (2025년 11월 합병 전 물량 포함, 11~12월 한일현대는 한일 쪽에 잡혀 중복 없음) */
+  var refV = ceShareRegOf('hanil', reg) + ceShareRegOf('hyundai', reg);
+  var refRow = '<div class="shareRef"><span class="lb"><em>참고</em> 한일+현대(합산)</span>'+
+    '<span class="v">'+(refV > 0 ? (nf(refV)+'톤 · <b>'+sh(refV)+'%</b>') : ('0톤 · <span style="color:#94a3b8">해당 지역 출하 없음</span>'))+'</span></div>';
+  var a = active[0] || {c:{name:'—'}, v:0}, b = active[1] || {c:{name:'—'}, v:0}, d = active[2] || {c:{name:'—'}, v:0};
+  var top3 = (a.v||0) + (b.v||0) + (d.v||0);
+  var ins = '<div class="insight">'+esc(reg)+' 2025년 내수는 <b>'+nf(total)+'톤</b>이고, 1위 <b>'+esc(a.c.name)+'</b> '+nf(a.v||0)+'톤(<b>'+sh(a.v||0)+'%</b>)'+
+    (b.v ? ', 2위 <b>'+esc(b.c.name)+'</b> '+sh(b.v)+'%' : '')+
+    (d.v ? ' · 3위 <b>'+esc(d.c.name)+'</b> '+sh(d.v)+'%' : '')+'입니다. '+
+    (active.length>3 ? '상위 3사 합계 <b>'+sh(top3)+'%</b>, ' : '')+'7개사 합계 <b>'+sh(sum7)+'%</b>.</div>';
+  /* 참고 — 내륙사·해안사의 수도권 집중도와 남부 해안권·연말 출하 (2025년 지역·월별 내수에서 직접 계산) */
+  var metroInland = ceMetroShare(CE_METRO_INLAND), metroCoast = ceMetroShare(CE_METRO_COAST);
+  var midIn = ceRegShareGroup(CE_METRO_INLAND, ['수도권','강원','충북','충남']);
+  var southCo = ceRegShareGroup(CE_METRO_COAST, ['부산','경남','전남']);
+  var gyH1 = ceRegMonthSum('sampyo', '경남', 0, 6), gyH2 = ceRegMonthSum('sampyo', '경남', 6, 12);
+  var decSp = (HANIL_STAT.sampyo.tot || [])[11] || 0, decHa = (HANIL_STAT.halla.tot || [])[11] || 0;
+  var m1 = function(v){ return (Math.round((v || 0) / 1000) / 10).toFixed(1); };   /* 만톤 · 소수 1자리 고정 */
+  var decTopTxt = (ceDecIsYearMax('sampyo') && ceDecIsYearMax('halla'))
+    ? '12월 내수는 삼표 ' + m1(decSp) + '만톤·한라 ' + m1(decHa) + '만톤으로 두 회사 모두 연중 최고였습니다.'
+    : '12월 내수는 삼표 ' + m1(decSp) + '만톤·한라 ' + m1(decHa) + '만톤입니다.';
+  var metroBox = '<div class="shareRef" style="display:block;line-height:1.5;margin-top:8px">'+
+    '<span class="lb"><em>참고</em> 수도권 집중도 · 자사 내수 중 수도권(서울·인천·경기) 비중</span>'+
+    '<div style="margin-top:4px">2025년 자사 내수 가운데 수도권 출하 비중은 <b>내륙사(한일·한일현대·성신·아세아) '+pct1(metroInland.pct)+'%</b>, <b>해안사(쌍용·삼표·한라) '+pct1(metroCoast.pct)+'%</b>입니다. 내륙사는 수도권·중부(수도권·강원·충북·충남)가 '+pct1(midIn.pct)+'%인 반면, 해안사는 부산·경남·전남 등 남부 해안권이 '+pct1(southCo.pct)+'%를 차지해 해안·지방 분산 비중이 높습니다.</div>'+
+    '<div style="margin-top:4px">2025년 하반기 경남 출하가 늘면서(삼표 상반기 '+m1(gyH1)+'만톤 → 하반기 '+m1(gyH2)+'만톤) 연말 출하가 방어되었고, '+decTopTxt+'</div>'+
+    '<div style="margin-top:2px;font-size:10.5px;opacity:.65">분모는 회사별 2025년 전국 내수 합계(한일은 11~12월 합병분 포함, 한일현대는 1~10월).</div></div>';
+  return '<div class="ybLinks" style="margin:0 0 10px">'+chips+'</div>'+
+    '<div class="stH" style="margin:2px 0 6px"><h2 style="font-size:12.5px">'+esc(reg)+' 회사별 내수·점유율</h2><span>톤 · %</span></div>'+
+    '<div class="bars">'+bars+'</div>'+
+    refRow +
+    (zeros.length ? '<div class="src" style="margin-top:6px">이 지역 내수 0톤: '+zeros.map(function(x){ return esc(x.c.name); }).join(' · ')+'</div>' : '')+
+    ins + metroBox +
+    '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」 지역별·회사별 내수(단위 톤). <b>점유율(%)의 분모는 해당 지역 내수 합계(2025년 '+nf(total)+'톤, 전체 회사)</b>입니다. 막대는 한일·한일현대·삼표·아세아·쌍용·한라·성신 7개사만 표시하며 한국C&amp;T·대한 등 나머지 회사는 분모에는 포함되고 막대에서는 빠집니다. 2025년 11월부터 한일현대 물량이 한일시멘트로 합산 집계되어, 2025년 한일 값에는 11~12월 한일현대 물량이 포함됩니다. <b>참고 줄의 한일+현대(합산)</b>은 한일과 한일현대를 더한 값(합병 전 1~10월 한일현대 포함, 중복 없음)입니다.</div>';
+}
+function ceRegShareCard(){
+  return stCard('지역별 양회사 점유율', '2025 · 10개 지역 · 내수 기준',
+    '<div id="ceRegShareBody">'+ceRegShareBody()+'</div>');
+}
+function ceCompanyShareBody(){
+  var n = CE_SHARE_YEARS.length, last = n-1, y0 = CE_SHARE_YEARS[0], y1 = CE_SHARE_YEARS[last];
+  var isPct = (ceShareMode === 'pct');
+  var sw = '<div class="ybLinks" style="margin:0 0 10px">'+
+    '<button type="button" class="ybBtn" onclick="setCeShareMode(\'pct\')" style="'+ceShareBtnStyle(isPct)+'">점유율 %</button>'+
+    '<button type="button" class="ybBtn" onclick="setCeShareMode(\'qty\')" style="'+ceShareBtnStyle(!isPct)+'">물량(만톤)</button></div>';
+  var head = ['회사'].concat(CE_SHARE_YEARS).concat([isPct ? '10년 %p' : '10년']);
+  var rows = [], rowAttrs = [];
+  var combQ = CE_SHARE_YEARS.map(function(y, i){ return CE_SHARE_QTY.hanil[i] + CE_SHARE_QTY.hyundai[i]; });
+  var combPct = function(i){ return CE_SHARE_TOT[i] ? combQ[i]/CE_SHARE_TOT[i]*100 : 0; };
+  CE_SHARE_CO.forEach(function(c){
+    var q = CE_SHARE_QTY[c.k], cells = [c.name];
+    for (var i=0;i<n;i++){ cells.push(isPct ? ceSharePct(c.k, i).toFixed(1) : man(q[i])); }
+    var g = isPct ? (ceSharePct(c.k, last) - ceSharePct(c.k, 0))
+                  : (q[0] ? (q[last]-q[0])/q[0]*100 : null);
+    cells.push(g==null ? '—' : '<span class="'+(g>=0?'up':'down')+'">'+(g>=0?'+':'')+g.toFixed(1)+(isPct?'%p':'%')+'</span>');
+    rows.push(cells); rowAttrs.push('');
+    /* 한일현대 바로 아래에 참고용 한일+현대(합산) 행 */
+    if (c.k === 'hyundai'){
+      var cc = ['한일+현대(합산)'];
+      for (var ci=0;ci<n;ci++){ cc.push(isPct ? combPct(ci).toFixed(1) : man(combQ[ci])); }
+      var cg = isPct ? (combPct(last) - combPct(0)) : (combQ[0] ? (combQ[last]-combQ[0])/combQ[0]*100 : null);
+      cc.push(cg==null ? '—' : '<span class="'+(cg>=0?'up':'down')+'">'+(cg>=0?'+':'')+cg.toFixed(1)+(isPct?'%p':'%')+'</span>');
+      rows.push(cc); rowAttrs.push('class="refRow"');
+    }
+  });
+  var totRow = ['전체 내수(만톤)'];
+  for (var j=0;j<n;j++){ totRow.push(man(CE_SHARE_TOT[j])); }
+  var tg = (CE_SHARE_TOT[last]-CE_SHARE_TOT[0])/CE_SHARE_TOT[0]*100;
+  totRow.push('<span class="'+(tg>=0?'up':'down')+'">'+(tg>=0?'+':'')+tg.toFixed(1)+'%</span>');
+  rows.push(totRow); rowAttrs.push('');
+  var dl = CE_SHARE_CO.map(function(c){
+    return {c:c, d: ceSharePct(c.k, last) - ceSharePct(c.k, 0), p25: ceSharePct(c.k, last)};
+  }).sort(function(a,b){ return b.d - a.d; });
+  var up = dl[0], down = dl[dl.length-1];
+  var rank = CE_SHARE_CO.map(function(c){ return {c:c, p:ceSharePct(c.k, last)}; }).sort(function(a,b){ return b.p - a.p; });
+  var ins = '<div class="insight">'+y0+'→'+y1+' 점유율(전체 내수 대비)은 <b>'+esc(up.c.name)+'</b> '+ceSharePct(up.c.k,0).toFixed(1)+'% → '+ceSharePct(up.c.k,last).toFixed(1)+'% (<b>'+(up.d>=0?'+':'')+up.d.toFixed(1)+'%p</b>)로 가장 크게 올랐고, '+
+    '<b>'+esc(down.c.name)+'</b> '+ceSharePct(down.c.k,0).toFixed(1)+'% → '+ceSharePct(down.c.k,last).toFixed(1)+'% ('+(down.d>=0?'+':'')+down.d.toFixed(1)+'%p)로 가장 크게 내렸습니다. '+
+    y1+'년 순위는 <b>'+esc(rank[0].c.name)+'</b> '+pct1(rank[0].p)+'% · <b>'+esc(rank[1].c.name)+'</b> '+pct1(rank[1].p)+'% · <b>'+esc(rank[2].c.name)+'</b> '+pct1(rank[2].p)+'% 순입니다.</div>';
+  return sw +
+    '<div class="stH" style="margin:2px 0 6px"><h2 style="font-size:12.5px">연도별 '+(isPct?'점유율(%)':'내수 물량(만톤)')+' 표</h2><span>'+y0+'~'+y1+' · 표는 옆으로 밀어서</span></div>'+
+    sTable(head, rows, 'compact', rowAttrs) + ins +
+    '<div class="src">출처 · 한국시멘트협회 「2025 시멘트산업 통계」 <b>연도별, 회사별, 품종별 내수</b>(p.175) · <b>수요별 내수</b>(p.176)의 계 값(단위 톤, 10개년 모두 회사 합계 = 계 검산 완료). <b>점유율(%)의 분모는 연도별 전체 내수 합계</b>이고, 표시는 한일·한일현대·삼표·아세아·쌍용·한라·성신 7개사만입니다(한국C&amp;T·대한·기타는 분모에 포함, 표에서 제외). 2025년 11월 한일현대가 한일시멘트로 합병되어 2025년 한일 값에 11~12월 한일현대 물량이 포함됩니다. <b>한일+현대(합산)</b> 행은 한일과 한일현대를 더한 참고 값이며(중복 없음), 표는 7개사 그대로입니다.</div>';
+}
+function ceCompanyShareCard(){
+  return stCard('양회사별 전국 점유율 추이', '2016~2025 · 내수 기준 · 7개사',
+    '<div id="ceShareBody">'+ceCompanyShareBody()+'</div>');
+}
+function renderStats(){
+  renderYearChips();
+  var html;
+  var isComp = (typeof statsYear === 'string' && HANIL_STAT[statsYear]);
+  if (!YR.length && !YS.length){
+    html = '<div class="stCard"><div class="empty">연도별 통계 자료를 불러오지 못했습니다.<br>잠시 뒤 새로고침해 주세요.</div></div>';
+  } else if (isComp){
+    html = hanilTabHtml(statsYear);
+  } else if (statsYear===null){
+    html = trendHtml();
+  } else {
+    var y = statsYear;
+    html = ceYearCard(findY(YS, y), y) + rmYearCard(findY(YR, y), y) +
+      glanceCard(findY(YR, y), findY(YS, y), y);
+  }
+  $('statsBody').innerHTML = html;
+}
+function openStats(){
+  statsYear = null;   /* 열면 항상 '전체 추이' — 연도 상세는 칩에서 고른다 */
+  statsPicked = true;
+  renderStats();
+  enterOverlay('statsView');
+  $('statsBody').scrollTop = 0;
+}
+function closeStats(){ exitOverlay(); }
+
+
+
+/* ================= events ================= */
+$('types').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  var t = b.getAttribute('data-type');
+  var mapOn = !$('mapView').classList.contains('hidden');
+  state.type = t; state.q = ''; state.brand = 'all'; state.mapCe = null; if (t === 'rm') state.mapRmx = true;
+  if (mapOn){
+    /* 지도를 보고 있는 중에 탭을 바꾸면 지도는 그대로, 마커만 새 탭으로 */
+    state.view = 'home'; state.group = null;
+    renderHomeView();
+    drawMarkers(state.type, null);
+    return;
+  }
+  state.group = null;
+  showHome();
+  window.scrollTo(0,0);
+});
+
+/* 홈: 검색 → 결과 리스트로 바로 진입 */
+var qHome = $('qHome');
+qHome.addEventListener('input', function(){
+  state.q = qHome.value;
+  $('qHomeClr').classList.toggle('hidden', !qHome.value);
+  clearTimeout(qTimer);
+  if (!state.q.trim()) return;
+  qTimer = setTimeout(function(){ openList('__all__', true); }, 240);
+});
+$('qHomeClr').addEventListener('click', function(){
+  qHome.value=''; state.q=''; $('qHomeClr').classList.add('hidden'); qHome.focus();
+});
+qHome.addEventListener('keydown', function(e){
+  if (e.key==='Enter' && state.q.trim()){ clearTimeout(qTimer); e.preventDefault(); openList('__all__', true); }
+});
+
+/* 리스트: 검색은 지금 화면 안에서만 */
+var qList = $('qList');
+qList.addEventListener('input', function(){
+  state.q = qList.value;
+  $('qListClr').classList.toggle('hidden', !qList.value);
+  clearTimeout(qTimer);
+  qTimer = setTimeout(function(){
+    if (state.group==='__all__' && !state.q.trim() && state.brand==='all'){ goHome(); return; }
+    renderList();
+  }, 140);
+});
+$('qListClr').addEventListener('click', function(){
+  qList.value=''; state.q=''; $('qListClr').classList.add('hidden');
+  if (state.group==='__all__' && state.brand==='all'){ goHome(); return; }
+  renderList();
+});
+
+/* 칩 — 홈에서는 결과 리스트로 진입, 리스트에서는 그 자리에서 필터 */
+['brandsHome','brandsList'].forEach(function(id){
+  $(id).addEventListener('click', function(e){
+    var cb = e.target.closest('button[data-cg]');
+    if (cb){ state.q=''; qList.value=''; $('qListClr').classList.add('hidden'); openList(cb.getAttribute('data-cg')); return; }
+    var b = e.target.closest('button'); if (!b) return;
+    var v = b.getAttribute('data-b');
+    if (id==='brandsHome'){
+      state.brand = v;
+      if (v==='all'){ showHome(); return; }
+      state.q = '';
+      openList('__all__');
+    } else {
+      state.brand = v;
+      if (state.group==='__all__' && v==='all' && !state.q.trim()){ goHome(); return; }
+      renderChips(); renderList();
+    }
+  });
+});
+
+/* 권역 라인 → 리스트 */
+$('homeRegions').addEventListener('click', function(e){
+  var b = e.target.closest('.reg, .reg-all'); if (!b) return;
+  state.q = ''; state.brand = 'all';
+  $('qHome').value = ''; $('qHomeClr').classList.add('hidden');
+  openList(b.getAttribute('data-g'));
+});
+
+/* ← 홈 */
+$('btnBack').addEventListener('click', function(){
+  if (history.state && history.state.v==='list') history.back();
+  else goHome();
+});
+window.addEventListener('popstate', function(){
+  if (state.view==='list') goHome();
+});
+$('lReset').addEventListener('click', function(){
+  state.q=''; state.brand='all'; qList.value=''; $('qListClr').classList.add('hidden');
+  if (state.group==='__all__'){ goHome(); return; }
+  renderChips(); renderList();
+});
+
+/* 공장 카드의 지도 버튼 */
+$('list').addEventListener('click', function(e){
+  var b = e.target.closest('.js-map'); if (!b) return;
+  openMap(b.getAttribute('data-lat'), b.getAttribute('data-lng'), b.getAttribute('data-n'));
+});
+
+$('lMapBtn').addEventListener('click', function(){
+  openMap(null,null,null, state.group==='__all__' ? null : state.group);
+});
+$('btnHomeTop').addEventListener('click', goHomeTop);
+$('btnMap').addEventListener('click', function(){ openMap(); });
+$('btnStats').addEventListener('click', openStats);
+$('btnCloseStats').addEventListener('click', closeStats);
+$('yrChips').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  var v = b.getAttribute('data-y');
+  statsYear = (v==='trend') ? null : +v;
+  statsPicked = true;
+  renderStats();
+  $('statsBody').scrollTop = 0;
+});
+$('hanilChipRow').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  statsYear = b.getAttribute('data-y');
+  statsPicked = true;
+  renderStats();
+  $('statsBody').scrollTop = 0;
+});
+$('btnCloseMap').addEventListener('click', closeMap);
+$('btnDist').addEventListener('click', function(){
+  if (distMode) clearDist();
+  else { distMode = true; distA = null; distB = null; renderDistBar(); }
+});
+/* 연도별 실적 — 권역 점유율 '사유' 접었다 펴기 */
+$('statsBody').addEventListener('click', function(e){
+  var btn = e.target.closest('.whyBtn'); if (!btn) return;
+  var ins = btn.closest('.insight');
+  var box = ins ? ins.nextElementSibling : null;
+  if (!box || !box.classList.contains('whyBox')) return;
+  var open = box.classList.contains('hidden');
+  box.classList.toggle('hidden', !open);
+  btn.innerHTML = open ? '(분석 ▴)' : '(분석 ▾)';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+window.addEventListener('resize', syncHd);
+if (window.ResizeObserver){ try { new ResizeObserver(syncHd).observe(document.querySelector('header.hd')); } catch(e){} }
+
+/* ---- boot ---- */
+function onData(txt){
+  String(txt||'').split('###').forEach(function(sec){
+    var i = sec.indexOf('\n');
+    var tag = (i<0? sec : sec.slice(0,i)).trim();
+    var body = (i<0? '' : sec.slice(i+1)).replace(/\s+$/,'');
+    if (tag==='RM') RM_RAW = body;
+    else if (tag==='CE') CE_RAW = body;
+    else if (tag==='TM') TM_RAW = body;
+    else if (tag==='YR') YR_RAW = body;
+    else if (tag==='YS') YS_RAW = body;
+    else if (tag==='CR') CR_RAW = body;
+    else if (tag==='CS') CS_RAW = body;
+    else if (tag==='VER') VER_RAW = body;
+  });
+  if (!RM_RAW){ onFail(); return; }
+  RM = parseRM(); CE = parseCE(); TM = parseTM();
+  YR = parseYR(); YS = parseYS(); CR = parseCR(); CS = parseCS();
+  $('loading').classList.add('hidden');
+  /* 헤더 부제는 고정 문구(uiCopy) — 자료 건수로 덮어쓰지 않습니다 */
+  var ui = !forceBoot ? readUiState() : null;
+  if (ui){
+    restoringUi = true;
+    state.type = ui.type || 'rm';
+    state.mapCe = ui.mapCe || null;
+    state.mapRmx = (ui.mapRmx !== undefined) ? !!ui.mapRmx : true;
+    renderTypes();
+    if (ui.view === 'list' && ui.group){
+      state.brand = ui.brand || 'all';
+      openList(ui.group);
+    } else {
+      showHome();
+    }
+    if (ui.overlay === 'map'){
+      openMap(ui.mapLat || null, ui.mapLng || null, ui.mapName || null, ui.group === '__all__' ? null : ui.group);
+    } else if (ui.overlay === 'stats'){
+      openStats();
+    }
+    restoringUi = false;
+  } else {
+    renderTypes();
+    showHome();
+  }
+  syncHd();
+}
+function onFail(){
+  $('loading').innerHTML =
+    '<p style="max-width:19em;line-height:1.7">자료를 불러오지 못했습니다.<br>잠시 뒤 새로고침해 주세요.</p>';
+}
+var DATA_CACHE_KEY = 'rc_map_data_v1', DATA_TS_KEY = 'rc_map_ts_v1', UI_CACHE_KEY = 'rc_map_ui_v1', DATA_TTL_MS = 30 * 60 * 1000;
+var forceBoot = false, restoringUi = false;
+function saveUiState(){
+  try {
+    var ov = !$('mapView').classList.contains('hidden') ? 'map' : (!$('statsView').classList.contains('hidden') ? 'stats' : null);
+    localStorage.setItem(UI_CACHE_KEY, JSON.stringify({
+      ts: Date.now(), type: state.type, view: state.view, group: state.group,
+      brand: state.brand, mapCe: state.mapCe, overlay: ov,
+      mapLat: lastMapFocus ? lastMapFocus.lat : null,
+      mapLng: lastMapFocus ? lastMapFocus.lng : null,
+      mapName: lastMapFocus ? lastMapFocus.name : null
+    }));
+  } catch (e) {}
+}
+function readUiState(){
+  try {
+    var raw = localStorage.getItem(UI_CACHE_KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || !s.ts || (Date.now() - s.ts) >= DATA_TTL_MS) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function readDataCache(){
+  try {
+    var ts = +(localStorage.getItem(DATA_TS_KEY) || 0);
+    if (!ts || (Date.now() - ts) >= DATA_TTL_MS) return null;
+    return localStorage.getItem(DATA_CACHE_KEY) || null;
+  } catch (e) { return null; }
+}
+function writeDataCache(payload){
+  try {
+    if (payload && payload.length > 1000){
+      localStorage.setItem(DATA_CACHE_KEY, payload);
+      localStorage.setItem(DATA_TS_KEY, String(Date.now()));
+    }
+  } catch (e) {}
+}
+function boot(){
+  forceBoot = /(?:^|[?&])refresh=1(?:&|$)/.test(location.search);
+  if (!forceBoot){
+    var cached = readDataCache();
+    if (cached){ onData(cached); return; }
+  }
+  var handleData = function(payload){ writeDataCache(payload); onData(payload); };
+  if (window.google && google.script && google.script.run){
+    google.script.run.withSuccessHandler(handleData).withFailureHandler(onFail).getData(forceBoot);
+  } else {
+    fetch('nationwide_data.txt', {cache: forceBoot ? 'no-store' : 'default'}).then(function(r){ return r.text(); }).then(handleData).catch(onFail);
+  }
+}
+boot();
+</script>
+</body>
+</html>
