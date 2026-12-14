@@ -2844,6 +2844,34 @@ function ceMetroLine(keys){
     return nm + ' ' + (s.tot ? pct1(s.pct) + '%' : '—');
   }).join(' · ');
 }
+/* 지정 지역(들)이 차지하는 비중 — 그룹 합산 · 자사 전국 내수 대비 */
+function ceRegShareGroup(keys, regions){
+  var tot = 0, v = 0;
+  (keys || []).forEach(function(k){
+    var s = HANIL_STAT[k];
+    if (!s || !s.reg) return;
+    tot += s.sum;
+    s.reg.forEach(function(e){ if (regions.indexOf(e.r) >= 0) v += e.tot; });
+  });
+  return {tot: tot, v: v, pct: tot ? v / tot * 100 : 0};
+}
+/* 회사 k의 한 지역에서 月 구간(from~to) 합계 */
+function ceRegMonthSum(k, regName, from, to){
+  var s = HANIL_STAT[k];
+  if (!s || !s.reg) return 0;
+  for (var i = 0; i < s.reg.length; i++){
+    if (s.reg[i].r === regName){
+      return (s.reg[i].m || []).slice(from, to).reduce(function(a, b){ return a + b; }, 0);
+    }
+  }
+  return 0;
+}
+function ceDecIsYearMax(k){
+  var t = HANIL_STAT[k] && HANIL_STAT[k].tot;
+  if (!t || t.length < 12) return false;
+  var mx = Math.max.apply(null, t);
+  return mx > 0 && t[11] === mx;
+}
 function setCeShareRegion(r){
   ceShareRegion = r;
   var el = $('ceRegShareBody');
@@ -2882,12 +2910,19 @@ function ceRegShareBody(){
     (b.v ? ', 2위 <b>'+esc(b.c.name)+'</b> '+sh(b.v)+'%' : '')+
     (d.v ? ' · 3위 <b>'+esc(d.c.name)+'</b> '+sh(d.v)+'%' : '')+'입니다. '+
     (active.length>3 ? '상위 3사 합계 <b>'+sh(top3)+'%</b>, ' : '')+'7개사 합계 <b>'+sh(sum7)+'%</b>.</div>';
-  /* 참고 — 내륙사·해안사의 수도권 집중도 (2025년 지역별 내수에서 직접 계산) */
+  /* 참고 — 내륙사·해안사의 수도권 집중도와 남부 해안권·연말 출하 (2025년 지역·월별 내수에서 직접 계산) */
   var metroInland = ceMetroShare(CE_METRO_INLAND), metroCoast = ceMetroShare(CE_METRO_COAST);
+  var midIn = ceRegShareGroup(CE_METRO_INLAND, ['수도권','강원','충북','충남']);
+  var southCo = ceRegShareGroup(CE_METRO_COAST, ['부산','경남','전남']);
+  var gyH1 = ceRegMonthSum('sampyo', '경남', 0, 6), gyH2 = ceRegMonthSum('sampyo', '경남', 6, 12);
+  var decSp = (HANIL_STAT.sampyo.tot || [])[11] || 0, decHa = (HANIL_STAT.halla.tot || [])[11] || 0;
+  var decTopTxt = (ceDecIsYearMax('sampyo') && ceDecIsYearMax('halla'))
+    ? '12월 내수는 삼표 ' + man1(decSp) + '만톤·한라 ' + man1(decHa) + '만톤으로 두 회사 모두 연중 최고였습니다.'
+    : '12월 내수는 삼표 ' + man1(decSp) + '만톤·한라 ' + man1(decHa) + '만톤입니다.';
   var metroBox = '<div class="shareRef" style="display:block;line-height:1.5;margin-top:8px">'+
     '<span class="lb"><em>참고</em> 수도권 집중도 · 자사 내수 중 수도권(서울·인천·경기) 비중</span>'+
-    '<div style="margin-top:4px">2025년 자사 내수 가운데 수도권 출하 비중은 <b>내륙사(한일·한일현대·성신·아세아) '+pct1(metroInland.pct)+'%</b>, <b>해안사(쌍용·삼표·한라) '+pct1(metroCoast.pct)+'%</b>입니다. 해안사는 수도권 밖 분산 출하 비중이 상대적으로 높습니다.</div>'+
-    '<div style="margin-top:4px;font-size:10.5px;opacity:.8">회사별 · 내륙사 '+ceMetroLine(CE_METRO_INLAND)+' / 해안사 '+ceMetroLine(CE_METRO_COAST)+'</div>'+
+    '<div style="margin-top:4px">2025년 자사 내수 가운데 수도권 출하 비중은 <b>내륙사(한일·한일현대·성신·아세아) '+pct1(metroInland.pct)+'%</b>, <b>해안사(쌍용·삼표·한라) '+pct1(metroCoast.pct)+'%</b>입니다. 내륙사는 수도권·중부(수도권·강원·충북·충남)가 '+pct1(midIn.pct)+'%인 반면, 해안사는 부산·경남·전남 등 남부 해안권이 '+pct1(southCo.pct)+'%를 차지해 해안·지방 분산 비중이 높습니다.</div>'+
+    '<div style="margin-top:4px">2025년 하반기 경남 출하가 늘면서(삼표 상반기 '+man1(gyH1)+'만톤 → 하반기 '+man1(gyH2)+'만톤) 연말 출하가 방어되었고, '+decTopTxt+'</div>'+
     '<div style="margin-top:2px;font-size:10.5px;opacity:.65">분모는 회사별 2025년 전국 내수 합계(한일은 11~12월 합병분 포함, 한일현대는 1~10월).</div></div>';
   return '<div class="ybLinks" style="margin:0 0 10px">'+chips+'</div>'+
     '<div class="stH" style="margin:2px 0 6px"><h2 style="font-size:12.5px">'+esc(reg)+' 회사별 내수·점유율</h2><span>톤 · %</span></div>'+
