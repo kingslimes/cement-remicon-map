@@ -23,6 +23,7 @@
 <!-- V3.12 · 2026-12-14 · 지도 모달 상단 제목(#mapTitle)에만 레미콘 공장이 협회 회원사 기준임을 표기: `레미콘 공장(협회 회원사) 1,074곳` (탭 이름·다른 화면 문구는 그대로) -->
 <!-- V3.13 · 2026-12-14 · 회사 묶음(brandOf)을 지배구조 기준으로 바로잡음: 쌍용레미콘(정선레미콘 제외)과 정선그룹 9곳을 따로 — 정선산업·정선·정선레미콘(안양)·삼기레미콘·정선기업·만아·장원산업·장원·평화산업. 강원 (주)정선레미콘은 동명이인 별개 회사로 유지 -->
 <!-- V3.14 · 2026-12-14 · 회사 묶음을 없애고 『2025년 통계연보』 회사명 그대로 표시: 쌍용레미콘(주) 18곳만 한 업체, (주)쌍용산업(강릉)·(유)쌍용레미콘(부안)·정선 계열 9곳은 각자 회사명으로 · 회사 칩을 상위 8곳에서 10곳으로 -->
+<!-- V3.15 · 2026-12-14 · 거리재기 주소·장소 검색을 첫 결과 1곳 자동 핀 대신 후보 리스트(최대 10곳)로: 지도 안 공장·기지 매칭 3곳 + 네이버 지오코드(최대 5) + Nominatim(최대 8)을 50m 중복 정리해 보여 주고, 고른 항목에만 핀을 찍는다. 버튼 문구 `주소 찍기`→`검색` -->
 <!-- 아이콘 · 2026-12-11 · 새 파란 카드 아이콘(지도+공장+핀). 바깥 흰 여백은 투명 처리 -->
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="shortcut icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
@@ -571,6 +572,15 @@ footer b{color:var(--ink2);font-weight:700}
 .distbar .db-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .distbar .db-nav{padding:7px 11px;border-radius:8px;background:#03c75a;color:#fff;font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap}
 .distbar .db-btn{padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;font-size:12px;cursor:pointer}
+.distbar .db-cand{width:100%;margin-top:6px;max-height:36vh;overflow-y:auto;border:1px solid #cbd5e1;border-radius:9px;background:#fff;-webkit-overflow-scrolling:touch}
+.distbar .db-cand .dc-hd{position:sticky;top:0;padding:6px 9px;border-bottom:1px solid #dbeafe;background:#eef4fa;color:#1e40af;font-size:11px;font-weight:800}
+.distbar .db-cand button{display:block;width:100%;padding:7px 9px;border:0;border-bottom:1px solid #eef2f6;background:#fff;text-align:left;font:inherit;color:#0f172a;cursor:pointer}
+.distbar .db-cand button:last-child{border-bottom:0}
+.distbar .db-cand button:hover{background:#f6f9fd}
+.distbar .db-cand .dc-b{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:#eef4fa;color:#1e40af;font-size:10px;font-weight:800;vertical-align:1px}
+.distbar .db-cand .dc-t{font-size:12px;font-weight:800;line-height:1.35}
+.distbar .db-cand .dc-s{display:block;margin-top:1px;color:#64748b;font-size:11px;line-height:1.35;word-break:break-all}
+.distbar .db-cand .dc-empty{padding:8px 9px;color:#64748b;font-size:11.5px;font-weight:600;line-height:1.45}
 .pop .lnk{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .pop .pdist{padding:5px 9px;border-radius:7px;border:1px solid #1e40af;background:#eef4fa;color:#1e40af;font-weight:800;font-size:11.5px;cursor:pointer}
 </style>
@@ -1422,8 +1432,9 @@ function naverRouteApp(a, b){
 }
 function distAddrFormHtml(){
   return '<div class="db-act" style="width:100%;margin-top:2px">'+
-    '<input id="distAddr" type="text" placeholder="주소·장소 입력 (예: 경기 화성시 남양읍)" style="flex:1 1 160px;min-width:140px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:8px;font:600 12px Pretendard,sans-serif" onkeydown="if(event.key===\'Enter\')searchDistAddr()">'+
-    '<button type="button" class="db-btn" id="distAddrBtn" onclick="searchDistAddr()" style="background:#1e40af;color:#fff;border-color:#1e40af">주소 찍기</button></div>';
+    '<input id="distAddr" type="text" placeholder="주소·장소 입력 (예: 부천시청, 학의로 322)" style="flex:1 1 160px;min-width:140px;padding:6px 9px;border:1px solid #cbd5e1;border-radius:8px;font:600 12px Pretendard,sans-serif" onkeydown="if(event.key===\'Enter\')searchDistAddr()">'+
+    '<button type="button" class="db-btn" id="distAddrBtn" onclick="searchDistAddr()" style="background:#1e40af;color:#fff;border-color:#1e40af">검색</button></div>'+
+    '<div id="distCandidates" class="db-cand" style="display:none"></div>';
 }
 function renderDistBar(){
   var bar = $('distBar'), btn = $('btnDist');
@@ -1521,6 +1532,7 @@ function drawDistVisual(){
   }
 }
 function setDistPoint(lat, lng, name){
+  distCandReset();   /* 후보를 골라 찍었거나 지도에서 직접 짚었으면 리스트는 닫는다 ─ V3.15 */
   var pt = {lat:+lat, lng:+lng, name:name};
   if (!distA){ distA = pt; distB = null; distRoute = null; }
   else { distB = pt; }
@@ -1529,6 +1541,7 @@ function setDistPoint(lat, lng, name){
   else renderDistBar();
 }
 function startDistFrom(lat, lng, name){
+  distCandReset();
   closeInfoWin();
   distMode = true;
   distA = {lat:+lat, lng:+lng, name:name};
@@ -1540,47 +1553,167 @@ function startDistFrom(lat, lng, name){
 function onDistPick(x, t){
   setDistPoint(x.lat, x.lng, itemLabel(x, t));
 }
+/* ---- 주소·장소 검색 후보 리스트 (V3.15) ----
+   검색어를 넣으면 바로 핀을 찍지 않고, ①지도 안 공장·기지 ②네이버 지오코드 ③Nominatim
+   세 곳의 결과를 모아 후보로 보여 준다. 고른 항목에만 핀을 찍는다. */
+var distCand = [], distCandSeq = 0, DIST_CAND_MAX = 10, DIST_CAND_DUP_KM = 0.05;   /* 50m */
+function distCandReset(){ distCand = []; distCandSeq++; }
+function distKey(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+function distOk(lat, lng){ return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && lat !== 0 && lng !== 0; }
+function distCandAdd(c){
+  if (distCand.length >= DIST_CAND_MAX) return;
+  var lat = +c.lat, lng = +c.lng;
+  if (!distOk(lat, lng)) return;
+  for (var i = 0; i < distCand.length; i++){
+    if (haversineKm({lat: lat, lng: lng}, distCand[i]) < DIST_CAND_DUP_KM) return;   /* 반경 50m 안은 같은 곳으로 본다 */
+  }
+  distCand.push({lat: lat, lng: lng, badge: c.badge || '', title: c.title || '', sub: c.sub || ''});
+}
+/* 지도에 이미 있는 레미콘 공장·시멘트 공장·유통기지 중 검색어가 이름·공장명·회사·주소에 들어간 곳 (최대 3곳) */
+function distLocalCandidates(q){
+  var toks = String(q).toLowerCase().split(/\s+/).filter(Boolean), out = [], i, x;
+  if (!toks.length) return out;
+  function hit(str){ var h = distKey(str); for (var k = 0; k < toks.length; k++){ if (h.indexOf(toks[k]) < 0) return false; } return true; }
+  for (i = 0; i < RM.length && out.length < 3; i++){
+    x = RM[i];
+    if (!distOk(+x.lat, +x.lng) || !hit(x.n + ' ' + x.pl + ' ' + x.a)) continue;
+    out.push({lat: +x.lat, lng: +x.lng, badge: '레미콘', title: (x.n + ' ' + x.pl).trim(), sub: x.a || ''});
+  }
+  for (i = 0; i < CE.length && out.length < 3; i++){
+    x = CE[i];
+    if (!distOk(+x.lat, +x.lng) || !hit(x.co + ' ' + x.pl + ' ' + x.a)) continue;
+    out.push({lat: +x.lat, lng: +x.lng, badge: '시멘트', title: (x.co + ' ' + x.pl).trim(), sub: x.a || ''});
+  }
+  for (i = 0; i < TM.length && out.length < 3; i++){
+    x = TM[i];
+    if (!distOk(+x.lat, +x.lng) || !hit(x.n + ' ' + x.co + ' ' + x.anchor)) continue;
+    out.push({lat: +x.lat, lng: +x.lng, badge: '유통기지', title: '유통기지 ' + x.n, sub: [x.anchor, x.co].filter(Boolean).join(' · ')});
+  }
+  return out;
+}
+/* Nominatim 결과를 화면용 제목·부제로. addressdetails의 행정구역을 큰 단위→작은 단위로 이어
+   `경기도 · 부천시 · 원미구 · 중동 · 길주로`처럼 읽히게 한다(display_name 순서는 지역 설정에 따라 달라진다). */
+function distCleanNominatim(it){
+  var a = (it && it.address) || {};
+  var nm = String((it && it.name) || '').trim();
+  var segs = [], seen = {};
+  function add(v){
+    v = String(v == null ? '' : v).trim();
+    if (v && v !== '대한민국' && v !== 'South Korea' && !seen[v]){ seen[v] = 1; segs.push(v); }
+  }
+  add(a.province || a.state);
+  add(a.city || a.town || a.municipality || a.county);
+  add(a.borough || a.city_district || a.district);
+  add(a.suburb || a.neighbourhood || a.quarter || a.village || a.hamlet);
+  add(a.road || a.pedestrian || a.footway);
+  add(a.house_number);
+  if (!segs.length){
+    segs = String((it && it.display_name) || '').replace(/\s*,\s*/g, ', ').split(',')
+      .map(function(s){ return s.trim(); })
+      .filter(function(s){ return s && s !== '대한민국' && s !== 'South Korea'; });
+  }
+  var title = nm || segs[segs.length - 1] || String((it && it.display_name) || '');
+  var sub = segs.filter(function(s){ return s !== title; }).join(' · ');
+  if (!sub) sub = String((it && it.display_name) || '');
+  return {title: title, sub: sub};
+}
+function renderDistCand(note){
+  var box = $('distCandidates');
+  if (!box) return;
+  var n = distCand.length;
+  if (!n){
+    box.innerHTML = note ? '<div class="dc-empty">' + note + '</div>' : '';
+    box.style.display = note ? 'block' : 'none';
+    return;
+  }
+  var h = '<div class="dc-hd">검색 후보 ' + n + '곳 · 누르면 그 위치에 핀을 찍습니다</div>';
+  for (var i = 0; i < n; i++){
+    var c = distCand[i];
+    h += '<button type="button" onclick="pickDistCand(' + i + ')">' +
+      '<span class="dc-t">' + (c.badge ? '<span class="dc-b">' + esc(c.badge) + '</span>' : '') + esc(c.title) + '</span>' +
+      (c.sub ? '<span class="dc-s">' + esc(c.sub) + '</span>' : '') + '</button>';
+  }
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+function distCandPaint(q){
+  renderDistCand(distCand.length ? '' : '‘' + esc(q) + '’ 검색 중…');
+}
+function pickDistCand(i){
+  var c = distCand[i];
+  if (!c) return;
+  if (map && window.naver) map.panTo(new naver.maps.LatLng(c.lat, c.lng));
+  /* setDistPoint가 distCandReset으로 리스트를 닫고 출발/도착 핀을 찍는다 */
+  setDistPoint(c.lat, c.lng, c.title || (c.lat.toFixed(4) + ', ' + c.lng.toFixed(4)));
+}
 function searchDistAddr(){
   var inp = $('distAddr'), btn = $('distAddrBtn');
   var q = (inp ? inp.value : '').trim();
   if (!q) return;
+  var seq = ++distCandSeq;
+  distCand = [];
   if (btn){ btn.disabled = true; btn.textContent = '찾는 중…'; }
-  var done = function(lat, lng, label){
-    if (map && window.naver) map.panTo(new naver.maps.LatLng(lat, lng));
-    setDistPoint(lat, lng, label);
-  };
-  var fail = function(){
-    alert('주소를 찾지 못했어요. 시·군·구와 도로명/동 이름을 조금 더 구체적으로 입력해 주세요.');
-    if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; }
-  };
+  /* ① 지도 안 공장·기지 — 바로 모아 보여 준다 */
+  var locals = distLocalCandidates(q), i;
+  for (i = 0; i < locals.length; i++) distCandAdd(locals[i]);
+  distCandPaint(q);
+  /* ②·③이 둘 다 끝나면 버튼을 되돌리고, 아무 후보도 없을 때만 안내를 남긴다 */
+  var pending = 2;
+  function settle(){
+    if (seq !== distCandSeq) return;
+    if (--pending > 0){ distCandPaint(q); return; }
+    if (btn){ btn.disabled = false; btn.textContent = '검색'; }
+    renderDistCand(distCand.length ? '' : '‘' + esc(q) + '’에 맞는 곳을 찾지 못했어요. 시·군·구와 도로명·동 이름을 조금 더 구체적으로 입력해 주세요.');
+  }
+  /* ② 네이버 지오코드(주소) — items 배열(최대 5) 또는 기존 단건 응답 */
   fetch(NAVER_API_BASE + '?action=geocode&query=' + encodeURIComponent(q))
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if (d && d.ok && d.lat && d.lng){ done(d.lat, d.lng, d.address || q); return; }
-      return fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=' + encodeURIComponent(q))
-        .then(function(r){ return r.json(); })
-        .then(function(arr){
-          if (arr && arr.length) done(+arr[0].lat, +arr[0].lon, q);
-          else fail();
-        });
+      if (seq !== distCandSeq) return;
+      var arr = [], it, la, ln;
+      if (d && d.ok){
+        if (d.items && d.items.length){
+          for (i = 0; i < d.items.length && arr.length < 5; i++){
+            it = d.items[i] || {};
+            la = +it.lat; ln = +it.lng;
+            if (!distOk(la, ln)) continue;
+            arr.push({lat: la, lng: ln, badge: '네이버 주소', title: it.road || it.jibun || it.address || q,
+              sub: (it.road && it.jibun) ? '지번 ' + it.jibun : ''});
+          }
+        } else if (d.lat && d.lng){
+          arr.push({lat: +d.lat, lng: +d.lng, badge: '네이버 주소', title: d.address || q, sub: ''});
+        }
+      }
+      for (i = 0; i < arr.length; i++) distCandAdd(arr[i]);
+      settle();
     })
-    .catch(function(){
-      fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=' + encodeURIComponent(q))
-        .then(function(r){ return r.json(); })
-        .then(function(arr){
-          if (arr && arr.length) done(+arr[0].lat, +arr[0].lon, q);
-          else fail();
-        })
-        .catch(function(){ alert('주소 검색 중 오류가 발생했어요.'); if (btn){ btn.disabled = false; btn.textContent = '주소 찍기'; } });
-    });
+    .catch(function(){ settle(); });
+  /* ③ Nominatim(장소·주소) — 최대 8건 */
+  fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=8&addressdetails=1&accept-language=ko&q=' + encodeURIComponent(q))
+    .then(function(r){ return r.json(); })
+    .then(function(arr){
+      if (seq !== distCandSeq) return;
+      if (arr && arr.length){
+        for (i = 0; i < arr.length && i < 8; i++){
+          var it = arr[i] || {}, la = +it.lat, ln = +it.lon;
+          if (!distOk(la, ln)) continue;
+          var nm = distCleanNominatim(it);
+          distCandAdd({lat: la, lng: ln, badge: '장소·주소', title: nm.title, sub: nm.sub});
+        }
+      }
+      settle();
+    })
+    .catch(function(){ settle(); });
 }
 function resetDist(){
   distMode = true; distA = null; distB = null; distRoute = null;
+  distCandReset();
   clearDistLayers();
   renderDistBar();
 }
 function clearDist(){
   distMode = false; distA = null; distB = null; distRoute = null;
+  distCandReset();
   clearDistLayers();
   renderDistBar();
 }
