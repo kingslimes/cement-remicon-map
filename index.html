@@ -1564,8 +1564,10 @@ function distCandAdd(c){
   if (distCand.length >= DIST_CAND_MAX) return;
   var lat = +c.lat, lng = +c.lng;
   if (!distOk(lat, lng)) return;
+  var key = distKey(c.title) + '|' + distKey(c.sub);
   for (var i = 0; i < distCand.length; i++){
     if (haversineKm({lat: lat, lng: lng}, distCand[i]) < DIST_CAND_DUP_KM) return;   /* 반경 50m 안은 같은 곳으로 본다 */
+    if (distKey(distCand[i].title) + '|' + distKey(distCand[i].sub) === key) return;   /* 이름·주소가 같은 항목은 하나만 */
   }
   distCand.push({lat: lat, lng: lng, badge: c.badge || '', title: c.title || '', sub: c.sub || ''});
 }
@@ -1596,6 +1598,8 @@ function distLocalCandidates(q){
 function distCleanNominatim(it){
   var a = (it && it.address) || {};
   var nm = String((it && it.name) || '').trim();
+  var road = String(a.road || a.pedestrian || a.footway || '').trim();
+  var num = String(a.house_number || '').trim();
   var segs = [], seen = {};
   function add(v){
     v = String(v == null ? '' : v).trim();
@@ -1604,16 +1608,20 @@ function distCleanNominatim(it){
   add(a.province || a.state);
   add(a.city || a.town || a.municipality || a.county);
   add(a.borough || a.city_district || a.district);
-  add(a.suburb || a.neighbourhood || a.quarter || a.village || a.hamlet);
-  add(a.road || a.pedestrian || a.footway);
-  add(a.house_number);
+  add(a.suburb || a.village || a.hamlet);
+  add(a.quarter || a.neighbourhood);
+  add(road);
+  add(num);
   if (!segs.length){
     segs = String((it && it.display_name) || '').replace(/\s*,\s*/g, ', ').split(',')
       .map(function(s){ return s.trim(); })
       .filter(function(s){ return s && s !== '대한민국' && s !== 'South Korea'; });
   }
-  var title = nm || segs[segs.length - 1] || String((it && it.display_name) || '');
-  var sub = segs.filter(function(s){ return s !== title; }).join(' · ');
+  /* 제목: 장소 이름 → 도로명(+번지) → 가장 작은 행정구역 */
+  var title = nm || (road ? (road + (num ? ' ' + num : '')) : '') || segs[segs.length - 1] || String((it && it.display_name) || '');
+  /* 제목이 도로명(+번지)이면 부제에서 같은 값을 빼고, 장소 이름이면 도로·번지도 함께 보여 준다 */
+  var addrTitle = !nm && !!road;
+  var sub = segs.filter(function(s){ return s !== title && !(addrTitle && (s === road || s === num)); }).join(' · ');
   if (!sub) sub = String((it && it.display_name) || '');
   return {title: title, sub: sub};
 }
